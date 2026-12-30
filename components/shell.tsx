@@ -14,7 +14,7 @@ import {
 import Link from "next/link";
 import { DocsLogo } from "@/components/docs-logo";
 import { FrameworkSwitch } from "@/components/framework-switch";
-import { docHref, FRAMEWORK_INFO, type Framework } from "@/lib/framework";
+import { docHref, FRAMEWORK_INFO, isSupported, type Framework } from "@/lib/framework";
 import { getDocCategory, navigation, type NavItem } from "@/lib/navigation";
 import { TableOfContents } from "@/components/table-of-contents";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -361,7 +361,9 @@ export function DocsShell({
                         onClick={closeNav}
                       >
                         {child.title}
-                        {comingSoon.includes(child.slug) ? <span className="nav-soon">Soon</span> : null}
+                        {comingSoon.includes(child.slug) ? (
+                          <span className="nav-soon">{isSupported(framework, child.slug) ? "Soon" : "Not supported"}</span>
+                        ) : null}
                       </Link>
                     ))}
                   </div>

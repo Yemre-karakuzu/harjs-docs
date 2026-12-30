@@ -1,0 +1,53 @@
+---
+title: Progress
+description: Shows how much of a measurable task is done.
+---
+
+Progress draws `value` from `0` to `100` as a line or a circle. When the remaining part is unknown, use a [Spinner](/docs/react-native/components/feedback/spinner).
+
+## Import
+
+```tsx
+import { Progress } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+The line fills the width of its parent.
+
+<Example file="feedback/progress/basic" />
+
+## Examples
+
+### Sizes
+
+<Example file="feedback/progress/sizes" />
+
+### Circle
+
+`isVisibleValue` writes the percentage in the middle.
+
+<Example file="feedback/progress/circle" />
+
+### Color by value
+
+`config.autoColor` picks red, orange, blue or green from the value, and `reverse` turns the order around. `color` takes precedence over both.
+
+<Example file="feedback/progress/colors" />
+
+## Accessibility
+
+The value is announced as a percentage. Name what is being measured with `accessibilityLabel`.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `number` | — |
+| `type` | `"line" \| "circle"` | `"line"` |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"` | `"md"` |
+| `color` | [`Color`](/docs/react-native#shared-types) | `"primary"` |
+| `isVisibleValue` | `boolean` | `false` |
+| `reverse` | `boolean` | `false` |
+| `config.autoColor` | `boolean` | `false` |
+| `style` | `StyleProp<ViewStyle>` | — |

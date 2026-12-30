@@ -11,7 +11,7 @@ export function VueExample({ file }: { file: string }) {
   const source = fs.readFileSync(path.join(DEMOS_DIR, `${file}.vue`), "utf8").trim();
 
   return (
-    <ExampleView code={source} lang="vue">
+    <ExampleView code={source} lang="vue" framework="vue">
       <VuePreview code={compileVue(source, `${file}.vue`)} />
     </ExampleView>
   );

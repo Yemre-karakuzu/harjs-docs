@@ -1,0 +1,57 @@
+---
+title: Calendar
+description: Day, week, month, and year views for timed events.
+---
+
+Calendar takes a `data` array whose items have `start` and `end` dates. `trackedBy` is the field that identifies an event; its color is chosen from that value too. `renderItem` returns the content of an event.
+
+The header holds Today, previous, next and the view switcher. The day and week views scroll through 24 hours and mark the current time. The month view lists the events of the selected day under the grid. In the year view, tapping a month opens it.
+
+## Import
+
+```tsx
+import { Calendar } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+The date and view are kept by Calendar unless you pass `currentDate` or `view`.
+
+<Example file="data-display/calendar/basic" />
+
+## Examples
+
+### Overlapping events
+
+Events that share a time are drawn side by side. `height` sets the height of the calendar.
+
+<Example file="data-display/calendar/day" />
+
+## Accessibility
+
+- The title is announced when the date or the view changes.
+- Days are buttons that tell how many events they have. Events are buttons when `onEventPress` is given.
+
+## Best practices
+
+- On phones, start with the Day or Month view; a week leaves little room for event titles.
+- Keep `renderItem` short. Show the details with `onEventPress`.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `data` | `(T & { start: Date; end: Date })[]` | — |
+| `trackedBy` | `keyof T` | — |
+| `renderItem` | `(item: T, index: number) => ReactNode` | — |
+| `view` | `"Day" \| "Week" \| "Month" \| "Year"` | — |
+| `defaultView` | same as `view` | `"Week"` |
+| `onViewChange` | `(view) => void` | — |
+| `currentDate` | `Date` | — |
+| `defaultDate` | `Date` | today |
+| `onDateChange` | `(date: Date) => void` | — |
+| `onEventPress` | `(item: T, index: number) => void` | — |
+| `height` | `number` | `576` |
+| `config.weekStartsOn` | `number` (`0` is Sunday) | `1` |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+| `style` | `StyleProp<ViewStyle>` | — |

@@ -8,12 +8,12 @@ import { Playground } from "@/components/ds/playground";
 import { DesignGuidelines, getDesignEntry } from "@/components/ds/guidelines";
 import { PLAYGROUND_SLUGS } from "@/lib/playground-slugs";
 import { extractToc, getComingSoonSlugs, getDoc, getDocSlugs } from "@/lib/docs";
-import { docHref, FRAMEWORK_INFO, type Framework } from "@/lib/framework";
+import { docHref, FRAMEWORK_INFO, getAlternative, isSupported, type Framework } from "@/lib/framework";
 import { getDocCategory } from "@/lib/navigation";
 import { remarkExampleDemoName } from "@/lib/remark-example-demo";
 import { rehypeHeadingIds } from "@/lib/slug";
 
-/** app/docs altındaki framework sayfalarının ortak gövdesi. */
+/** app/docs/<framework> sayfalarının ortak gövdesi. */
 export type DocsPageProps = {
   params: Promise<{ slug?: string[] }>;
 };
@@ -30,7 +30,7 @@ export async function docsMetadata(framework: Framework, { params }: DocsPagePro
     title: `${doc.title} · ${FRAMEWORK_INFO[framework].label}`,
     description: doc.description,
     robots: doc.comingSoon ? { index: false } : undefined,
-    // Ortak sayfaların iki adresi var; arama motoruna React adresi bildirilir
+    // Ortak sayfaların birden fazla adresi var; arama motoruna React adresi bildirilir
     alternates: { canonical: doc.shared ? docHref("react", doc.slug) : doc.href },
   };
 }
@@ -83,7 +83,9 @@ export async function DocsPage({
         {doc.description ? <p className="doc-desc">{doc.description}</p> : null}
       </header>
 
-      {doc.comingSoon ? (
+      {!isSupported(framework, doc.slug) ? (
+        <NotSupported framework={framework} slug={doc.slug} title={doc.title} />
+      ) : doc.comingSoon ? (
         <div className="doc-coming-soon">
           <strong>{doc.title} is not in the {FRAMEWORK_INFO[framework].label} package yet.</strong>
           <p>
@@ -104,6 +106,26 @@ export async function DocsPage({
         </>
       )}
     </DocsShell>
+  );
+}
+
+/** Bu framework'te olmayacak bileşenin sayfası */
+function NotSupported({ framework, slug, title }: { framework: Framework; slug: string; title: string }) {
+  const { label, package: name } = FRAMEWORK_INFO[framework];
+  const alternativeSlug = getAlternative(slug);
+  const alternative = alternativeSlug ? getDoc(framework, alternativeSlug) : null;
+
+  return (
+    <div className="doc-coming-soon">
+      <strong>
+        {title} is not supported in {label}.
+      </strong>
+      <p>
+        It is made for a mouse or a wide screen, so <code>{name}</code> does not include it.
+      </p>
+      {alternative ? <Link href={alternative.href}>Use {alternative.title} instead</Link> : null}
+      <Link href={docHref("react", slug)}>Open {title} for React</Link>
+    </div>
   );
 }
 
