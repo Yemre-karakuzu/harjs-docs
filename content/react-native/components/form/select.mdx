@@ -1,0 +1,92 @@
+---
+title: Select
+description: Choose one or more options from a list that slides up from the bottom.
+---
+
+Select shows the chosen option in a field and opens the list in a bottom sheet, with a search field on top. Options are `{ value, text }` objects. `value` and `onChange` carry a whole option, or an array of options with `multiple`.
+
+## Import
+
+```tsx
+import { Select } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+`config.clear` adds a button that clears the selection.
+
+<Example file="form/select/basic" />
+
+## Examples
+
+### Multiple
+
+The sheet stays open while options are chosen and has a row that selects all of them. `selectionCount` shows how many are selected instead of their chips.
+
+<Example file="form/select/multiple" />
+
+### Sizes
+
+`config.search: false` hides the search field, which suits short lists.
+
+<Example file="form/select/sizes" />
+
+### Custom options
+
+`renderOption` draws the rows of the list. The field keeps showing `text`.
+
+<Example file="form/select/option" />
+
+### Creating options
+
+With `onCreate`, a search that finds nothing offers to create the option. Add it to `options` yourself.
+
+<Example file="form/select/create" />
+
+### Validation and disabled
+
+<Example file="form/select/states" />
+
+### Searching on the server
+
+Pass `onSearch` to load the matching options yourself. The list is then not filtered on the device.
+
+```tsx
+<Select options={results} onSearch={(text) => load(text)} value={person} onChange={setPerson} />
+```
+
+## Accessibility
+
+- The field is announced as a combo box with its label and the selected options. The clear button is also offered as an action of the field.
+- Rows are announced as radio buttons, or as checkboxes with `multiple`.
+- The Android back button closes the sheet.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `options` | `Option[]` (`{ value: string \| number \| null; text: string }`) | — |
+| `multiple` | `boolean` | `false` |
+| `value` | `Option`, or `Option[]` with `multiple` | — |
+| `defaultValue` | same as `value` | — |
+| `onChange` | `(option: Option \| undefined) => void`, or `(options: Option[]) => void` | — |
+| `onSearch` | `(searchText: string) => void` | — |
+| `onCreate` | `(option: Option) => void` | — |
+| `renderOption` | `(option: Option, selected: boolean) => ReactNode` | — |
+| `selectionCount` | `boolean` (with `multiple`) | `false` |
+| `status.selected` | `{ variant?, color?, size? }`, look of the chips (with `multiple`) | gray surface |
+| `label` | `string` | — |
+| `placeholder` | `string` | — |
+| `required` | `boolean` | `false` |
+| `variant` | same as [Input](/docs/react-native/components/form/input) | `"outlined"` |
+| `color` | [`Color`](/docs/react-native#shared-types) (focus color) | `"gray"` |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"` | `"md"` |
+| `border.radius` | [`BorderRadiuses`](/docs/react-native#shared-types) | `"4"` |
+| `validation` | `{ text?: string }` | — |
+| `readOnly` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `config.clear` | `boolean` | `false` |
+| `config.search` | `boolean` | `true` |
+| `config.validation.text` | `"visible" \| "hidden"` | `"visible"` |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+| `style` | `StyleProp<ViewStyle>` | — |

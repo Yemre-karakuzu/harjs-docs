@@ -1,0 +1,37 @@
+---
+title: Skeleton
+description: Placeholder shapes for content whose layout is known while data loads.
+---
+
+Skeleton draws a neutral shape with a highlight that moves across it. Match the size of the expected content, so that nothing jumps when it arrives.
+
+## Import
+
+```tsx
+import { Skeleton } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+Line is 120×10, Circle 32×32 and Block 96×48 by default.
+
+<Example file="feedback/skeleton/basic" />
+
+## Examples
+
+### Composition
+
+<Example file="feedback/skeleton/composition" />
+
+## Accessibility
+
+Skeletons are hidden from screen readers. Mark the loading area with `aria-busy`. When the device reduces motion, they stay still.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `shape` | `"line" \| "circle" \| "block"` | `"line"` |
+| `width` | `DimensionValue` | from `shape` |
+| `height` | `DimensionValue` | from `shape`; a circle is as tall as it is wide |
+| `style` | `StyleProp<ViewStyle>` | — |

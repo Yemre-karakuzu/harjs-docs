@@ -1,0 +1,68 @@
+---
+title: Switch
+description: Toggle a setting on or off.
+---
+
+Switch changes a setting as soon as it is touched. Control it with `checked` and `onChange`, or set `defaultChecked`. For a choice that is saved later with a form, use a [Checkbox](/docs/react-native/components/form/checkbox).
+
+## Import
+
+```tsx
+import { Switch } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+<Example file="form/switch/basic" />
+
+## Examples
+
+### Sizes
+
+<Example file="form/switch/sizes" />
+
+### Description
+
+`description` adds a line under the label, aligned with it.
+
+<Example file="form/switch/description" />
+
+### Icons
+
+`icon.checked` and `icon.unchecked` sit on the empty side of the track.
+
+<Example file="form/switch/icons" />
+
+### Disabled
+
+<Example file="form/switch/disabled" />
+
+### Validation
+
+`validation.text` shows an error message and paints the control red.
+
+<Example file="form/switch/validation" />
+
+## Accessibility
+
+- The switch is announced with its label, description and state. Without a visible `label`, pass an `accessibilityLabel`.
+- The label belongs to the touch area, which is at least 44 points high.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `checked` | `boolean` | — |
+| `defaultChecked` | `boolean` | `false` |
+| `onChange` | `(checked: boolean) => void` | — |
+| `label` | `string` | — |
+| `description` | `string` | — |
+| `size` | `"xs" \| "sm" \| "md"` | `"sm"` |
+| `icon` | `{ checked?: ReactElement; unchecked?: ReactElement }` | — |
+| `variant` | `"filled" \| "outlined" \| "dashed" \| "surface" \| "surface-borderless" \| "borderless"` | `"filled"` |
+| `color` | [`Color`](/docs/react-native#shared-types) | `"primary"` |
+| `border.radius` | [`BorderRadiuses`](/docs/react-native#shared-types) | `"full"` |
+| `upperCase` | `boolean` | `false` |
+| `validation` | `{ text?: string }` | — |
+| `disabled` | `boolean` | `false` |
+| `style` | `StyleProp<ViewStyle>` | — |

@@ -1,0 +1,60 @@
+---
+title: Modal
+description: A dialog in the middle of the screen for focused work.
+---
+
+Control Modal with `open={{ get, set }}`. It closes with the close button, by touching the area outside and with the Android back button. Notifications, confirmations and popovers opened from a modal appear above it.
+
+## Import
+
+```tsx
+import { Modal } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+`footer` is a row of buttons under the content. Long content scrolls between the title and the footer.
+
+<Example file="feedback/modal/basic" />
+
+## Examples
+
+### Full size
+
+On phones every size fills the width; `full` fills the height too. The other sizes set the width on tablets.
+
+<Example file="feedback/modal/full" />
+
+### Closing
+
+`disableCloseOnBackdrop` and `disableCloseOnBack` turn off closing by the outside area and the back button. `closePopover` asks before the close button closes the modal; call `open.set(false)` in its `onConfirm`.
+
+<Example file="feedback/modal/close" />
+
+## Accessibility
+
+- Screen readers stay inside the open modal.
+- The title is announced as a heading and names the modal.
+- The content moves up when the keyboard opens.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `open` | `{ get: boolean; set: Dispatch<SetStateAction<boolean>> }` | — |
+| `title` | `string` | — |
+| `description` | `string` | — |
+| `footer` | `ReactNode` | — |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl" \| "full"` | `"lg"` |
+| `border.radius` | [`BorderRadiuses`](/docs/react-native#shared-types) | `"8"` |
+| `onClose` | `() => void` | — |
+| `closePopover` | [Popover](/docs/react-native/components/feedback/popover) props without `children` | — |
+| `disableCloseOnBackdrop` | `boolean` | `false` |
+| `disableCloseOnBack` | `boolean` | `false` |
+| `config.freeContent` | `boolean` (no padding and scrolling) | `false` |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+| `style` | `StyleProp<ViewStyle>` | — |
+
+## Not supported
+
+`config.keepMounted` of the React package is not supported. The content is removed when the modal closes, so keep the state you need outside of it.

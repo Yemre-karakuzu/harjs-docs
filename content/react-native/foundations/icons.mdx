@@ -1,0 +1,41 @@
+---
+title: Icons
+description: The icons that come with the package, and how to use your own.
+---
+
+The components draw [Phosphor](https://phosphoricons.com) icons in the **regular** weight, the same set as the Figma library. To keep your app small, the package holds only the icons that its components use, as PNG files.
+
+## Usage
+
+Render an icon by name with `Icon`. Inside a `Button` it takes the color and size of the button; elsewhere it uses the primary icon color.
+
+```tsx
+import { Button, Icon } from "@harjs/react-native-ui";
+
+<Icon icon="MagnifyingGlass" size={20} />
+<Button icon={{ element: <Icon icon="ArrowLeft" /> }}>Back</Button>
+```
+
+- Set `color` with a value from `useTheme`, for example `color.iconSecondary`.
+- Give icon-only buttons an `accessibilityLabel`; screen readers skip the icon itself.
+
+## Your own icons
+
+Every `icon` prop that takes an element accepts any component: an image from your app or an icon of the library you already use.
+
+```tsx
+import { Image } from "react-native";
+import { Button } from "@harjs/react-native-ui";
+
+const heart = <Image source={require("./heart.png")} style={{ width: 20, height: 20 }} />;
+
+<Button icon={{ element: heart }}>Like</Button>
+```
+
+Your own element keeps its own color and size.
+
+## Library
+
+Search the icons in the package and click one to copy its code.
+
+<IconGallery />

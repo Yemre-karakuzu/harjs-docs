@@ -1,0 +1,53 @@
+---
+title: Pagination
+description: Moves through the pages of a list and sets how many records a page has.
+---
+
+Pagination needs only `totalRecords` and keeps the current page itself. To control it, pass `currentPage` and store what `onChange(currentPage, perPage)` gives. In a narrow space it shows the current page between two arrows; from 576 points on, it lists the page numbers.
+
+For long lists on phones, loading more while scrolling often feels better. [Table](/docs/react-native/components/data-display/table) has its own `pagination` prop.
+
+## Import
+
+```tsx
+import { Pagination } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+Changing the page size returns to the first page.
+
+<Example file="navigation/pagination/basic" />
+
+## Examples
+
+### Go to page
+
+`showQuickJumper` adds a field for the page number. `defaultCurrent` is the page it starts on.
+
+<Example file="navigation/pagination/jump" />
+
+### Loading and empty
+
+<Example file="navigation/pagination/states" />
+
+## Accessibility
+
+- The arrows are named in the language of `config.locale`.
+- The new page is announced when it changes.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `currentPage` | `number` | — |
+| `defaultCurrent` | `number` | `1` |
+| `totalRecords` | `number` | — |
+| `onChange` | `(currentPage: number, perPage: number) => void` | — |
+| `perPage` | `number` | `10` |
+| `showTotal` | `boolean` | `true` |
+| `showQuickJumper` | `boolean` | `false` |
+| `showFirstLast` | `boolean` (when the page numbers fit) | `true` |
+| `loading` | `boolean` | `false` |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+| `style` | `StyleProp<ViewStyle>` | — |
