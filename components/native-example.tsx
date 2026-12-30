@@ -16,11 +16,12 @@ function screenTitle(file: string) {
 
 export function NativeExample({ file }: { file: string }) {
   // variables
+  const title = screenTitle(file);
   const source = fs.readFileSync(path.join(DEMOS_DIR, `${file}.tsx`), "utf8").trim();
 
   return (
-    <ExampleView code={source} framework="react-native">
-      <NativePreview code={compileNative(source)} title={screenTitle(file)} />
+    <ExampleView code={source} name={title} framework="react-native">
+      <NativePreview code={compileNative(source)} title={title} />
     </ExampleView>
   );
 }
