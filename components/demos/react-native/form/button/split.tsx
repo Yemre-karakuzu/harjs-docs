@@ -6,7 +6,7 @@ export default function Demo() {
 
   return (
     <View style={{ alignItems: "center", gap: 12 }}>
-      <Button.Split onPress={() => notification.success("Saved")} config={{ menuLabel: "More save options" }}>
+      <Button.Split onPress={() => notification.success("Saved")} config={{ locale: "en" }}>
         Save
         <Button onPress={() => notification.success("Saved as draft")}>Save as draft</Button>
         <Button onPress={() => notification.success("Saved and closed")}>Save and close</Button>

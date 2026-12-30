@@ -6,9 +6,9 @@ export default function Demo() {
     <View style={{ width: "100%" }}>
       <Tabs
         tabs={[
-          { title: "Inbox", icon: { element: <Icon icon="Envelope" /> }, content: "Two unread messages." },
-          { title: "Alerts", icon: { element: <Icon icon="Bell" /> }, content: "Nothing new." },
-          { title: "Billing", icon: { element: <Icon icon="CreditCard" /> }, content: "", disabled: true },
+          { title: "Profile", icon: { element: <Icon icon="User" /> }, content: "Your name and photo." },
+          { title: "Schedule", icon: { element: <Icon icon="Calendar" /> }, content: "Nothing planned today." },
+          { title: "Files", icon: { element: <Icon icon="File" /> }, content: "", disabled: true },
         ]}
       />
     </View>

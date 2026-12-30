@@ -37,7 +37,7 @@ import { Wizard } from "@harjs/react-native-ui";
 | Prop | Type | Default |
 | --- | --- | --- |
 | `data` | `{ get: Partial<T>; set: Dispatch<SetStateAction<Partial<T>>> }` | — |
-| `steps` | `{ key: string; title: string; content: ReactNode; description?: string; icon?: Icons }[]` | — |
+| `steps` | `{ key: string; title: string; content: ReactNode; description?: string; icon?: Icons \| ReactElement }[]` | — |
 | `title` | `string` | from locale |
 | `description` | `string` | — |
 | `currentStep` | `number` | — |

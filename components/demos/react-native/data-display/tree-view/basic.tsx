@@ -1,5 +1,5 @@
-import { View } from "react-native";
-import { Icon, TreeView } from "@harjs/react-native-ui";
+import { Text, View } from "react-native";
+import { TreeView } from "@harjs/react-native-ui";
 
 type Item = { id: string; name: string; subitems?: Item[] };
 
@@ -23,7 +23,7 @@ export default function Demo() {
         itemKey={(item) => item.id}
         renderItem={(item, { group }) => (
           <>
-            <Icon icon={group ? "Folder" : "File"} />
+            <Text>{group ? "📁" : "📄"}</Text>
             {item.name}
           </>
         )}

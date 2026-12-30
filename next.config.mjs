@@ -30,21 +30,23 @@ const config = {
         global: "globalThis",
       }),
     );
-    // React Native önizlemeleri tarayıcıda react-native-web ile çalışır; kütüphaneler web sürümünü
-    // .web uzantılı dosyalarda tutar
+    // Paket ikonları üç boyutta verir; tarayıcı yalnız adı yazılanı alır, bu yüzden en keskin olanı seçilir
+    config.plugins.push(
+      new webpack.NormalModuleReplacementPlugin(/^\.\/[\w/-]+\.png$/, (resource) => {
+        if (/@harjs[\\/]react-native-ui[\\/]/.test(resource.context)) {
+          resource.request = resource.request.replace(/\.png$/, "@3x.png");
+        }
+      }),
+    );
+    // React Native önizlemeleri tarayıcıda react-native-web ile çalışır
     config.resolve.alias = {
       ...config.resolve.alias,
       "react-native$": path.join(import.meta.dirname, "lib/native/react-native.tsx"),
-      "react-native-safe-area-context$": path.join(import.meta.dirname, "lib/native/safe-area.tsx"),
-      "@react-native/assets-registry/registry$": "react-native-web/dist/modules/AssetRegistry",
     };
-    config.resolve.extensions = [".web.js", ".web.tsx", ".web.ts", ...config.resolve.extensions];
     // Tarayıcı derlemesi, yolu önceden bilinemeyen bir require içerir; örneklerde bu yola girilmez
     config.ignoreWarnings = [
       ...(config.ignoreWarnings ?? []),
       { module: /compiler-sfc\.esm-browser/ },
-      // Yalnız cihazda kullanılan SVG ses modülü; web'de çağrılmaz
-      { module: /react-native-svg.*NativeSvgSoundModule/ },
     ];
     return config;
   },

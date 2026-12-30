@@ -26,7 +26,7 @@ const pick = async () => {
 
 ## Usage
 
-The examples on this page use a stand-in picker that returns the same file.
+The examples on this page use a stand-in picker. A different file with a name that is already in the list is added as `report (1).pdf`.
 
 <Example file="form/upload/basic" />
 
@@ -64,6 +64,7 @@ The examples on this page use a stand-in picker that returns the same file.
 
 - The remove and preview buttons are named with the file, for example "Remove report.pdf".
 - File errors are announced when they appear.
+- When `onPick` fails, a message appears under the field.
 
 ## Props
 

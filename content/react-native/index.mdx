@@ -11,32 +11,14 @@ description: Install @harjs/react-native-ui, add the provider, and render a comp
 |---|---|---|
 | `react-native` | `>=0.88.0` | `peerDependencies` |
 | `react` | `>=19.2.0` | `peerDependencies` |
-| `react-native-reanimated` | `>=4.7.0` | `peerDependencies` |
-| `react-native-svg` | `>=15.0.0` | `peerDependencies` |
-| `react-native-safe-area-context` | `>=5.0.0` | `peerDependencies` |
 
 ## Install
 
-With Expo, let the CLI pick the versions that match your SDK:
-
 ```bash
-npx expo install @harjs/react-native-ui react-native-reanimated react-native-worklets react-native-svg react-native-safe-area-context
+npm install @harjs/react-native-ui
 ```
 
-Without Expo, install the packages with npm:
-
-```bash
-npm install @harjs/react-native-ui react-native-reanimated react-native-worklets react-native-svg react-native-safe-area-context
-```
-
-Then add the Worklets plugin as the last plugin in `babel.config.js` and run `pod install` in the `ios` folder:
-
-```js
-module.exports = {
-  presets: ["module:@react-native/babel-preset"],
-  plugins: ["react-native-worklets/plugin"],
-};
-```
+The package has no native code. It needs no Babel plugin or `pod install`, and it works in Expo and in bare React Native apps.
 
 ## First component
 
@@ -64,7 +46,7 @@ import { HarProvider, LoadingProvider, NotificationProvider } from "@harjs/react
 export default function App() {
   return (
     <HarProvider>
-      <LoadingProvider>
+      <LoadingProvider locale="en">
         <NotificationProvider locale="en">
           <Screens />
         </NotificationProvider>
@@ -73,6 +55,36 @@ export default function App() {
   );
 }
 ```
+
+## Safe area
+
+React Native does not report the size of the notch and the home indicator. Pass them to `HarProvider`, so that Modal, Drawer, Notification and other overlays stay clear of them. For example, with `react-native-safe-area-context`:
+
+```tsx
+import { HarProvider } from "@harjs/react-native-ui";
+import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
+
+function Providers({ children }) {
+  const insets = useSafeAreaInsets();
+  return <HarProvider insets={insets}>{children}</HarProvider>;
+}
+
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <Providers>
+        <Screens />
+      </Providers>
+    </SafeAreaProvider>
+  );
+}
+```
+
+`insets` takes `top`, `right`, `bottom` and `left`. Without it, only the height of the Android status bar is counted.
+
+## Icons
+
+`Icon` holds the icons that the components draw themselves. For your own icons, pass any element. See [Icons](/docs/react-native/foundations/icons).
 
 ## Language
 

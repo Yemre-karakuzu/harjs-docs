@@ -67,13 +67,13 @@ Pass an `Icon` as `icon.element` with `position: "start"` or `"end"`. To show a 
 
 ## Button.Action
 
-`Button.Action` collects less used actions in a menu behind one button. Its children are `Button` elements. Give it an `accessibilityLabel` when it has no `title`.
+`Button.Action` collects less used actions in a menu behind one button. Its children are `Button` elements. Without a `title`, screen readers read "More actions" in the language of `config.locale`; `accessibilityLabel` replaces it.
 
 <Example file="form/button/action" />
 
 ## Button.Split
 
-`Button.Split` pairs a main action with a menu of related ones. Text children label the main button, `Button` children become the menu items. Name the arrow with `config.menuLabel`.
+`Button.Split` pairs a main action with a menu of related ones. Text children label the main button, `Button` children become the menu items. `config.menuLabel` replaces the name of the arrow for screen readers.
 
 <Example file="form/button/split" />
 
@@ -121,7 +121,8 @@ Takes the props of Button and passes them to its children. `variant` is `"outlin
 | `_icon` | `{ element: ReactElement; position?: "start" \| "end" }` (icon of the trigger) | three dots |
 | `size` | Button `size` | `"md"` |
 | `color`, `icon`, `upperCase` | defaults for the menu items | — |
-| `accessibilityLabel` | `string` | — |
+| `accessibilityLabel` | `string` | from locale, without a `title` |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
 
 ### Button.Split
 
@@ -129,4 +130,5 @@ Takes the props of Button except `shape` and `position`. `variant` is `"outlined
 
 | Prop | Type | Default |
 | --- | --- | --- |
-| `config.menuLabel` | `string` | — |
+| `config.menuLabel` | `string` | from locale |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |

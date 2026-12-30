@@ -21,7 +21,7 @@ Site arayüzü ve sayfa metinleri İngilizce, kod açıklamaları Türkçe yazı
 
 1. `content/react-native/components/<kategori>/<ad>.mdx`. React sayfasıyla aynı yolu kullanır; dosya eklenince menüdeki "Soon" etiketi kendiliğinden kalkar.
 2. Her örnek için `components/demos/react-native/<kategori>/<ad>/<örnek>.tsx` (`export default`). Kayıt gerekmez, MDX'te `<Example file="<kategori>/<ad>/<örnek>" />` yazılır.
-3. Örnekler yalnız `react`, `react-native` ve `@harjs/react-native-ui` import eder. Önizleme telefon çerçevesinde, `react-native-web` ile çalışır; `HarProvider` hazırdır.
+3. Örnekler yalnız `react`, `react-native` ve `@harjs/react-native-ui` import eder. Önizleme telefon çerçevesinde, `react-native-web` ile çalışır; `HarProvider` hazırdır. `Icon` yalnız paketteki 50 ikonu bilir; başka ikon gerekiyorsa örnek kendi öğesini verir.
 4. Metinde React Native karşılıkları kullanılır: `onPress`, `style`, `accessibilityLabel`. Mobilde desteklenmeyen bileşenler `lib/framework.ts` içindeki `NOT_ON_NATIVE` listesindedir; menüde "Not supported" etiketi alır ve sayfası bunu yazar.
 
 ## Kurallar
