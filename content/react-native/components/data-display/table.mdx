@@ -5,7 +5,7 @@ description: Rows and columns that scroll sideways, with sorting, search, paging
 
 Table takes a typed `data` array and a list of `columns`. Columns that do not fit are reached by scrolling sideways. `trackBy` returns a stable id of a row and is needed for selection.
 
-The desktop tools of the React package (column filters, inline editing, sticky columns, drag and drop, the column manager and subrows) are not part of the React Native table.
+It is a simple table for small screens. The desktop tools of the React package are [not supported](#not-supported).
 
 ## Import
 
@@ -62,6 +62,21 @@ With `config.isServerSide` the rows are shown as they come. Load the new rows wh
   config={{ isServerSide: true, isProperties: true, globalSearch: { onChange: (text) => load({ text }) } }}
 />
 ```
+
+## Not supported
+
+These features of the React table are not supported in React Native:
+
+| Feature | React props |
+| --- | --- |
+| Column search and filters | `config.isSearchable`, `searchedParams`, `filterDataType`, `filters` |
+| Inline editing | `editable`, `onEditable`, `config.validation` |
+| Subrows and tree view | `config.subrow`, `config.isTreeView` |
+| Drag and drop | `onDnD`, `config.dnd` |
+| Column groups | `group` |
+| Sticky columns | `config.sticky` |
+| Column manager and PDF export | `config.columnManagement`, `pdfExport`, `onPdfColumnsChange` |
+| Header actions | `actions` (use `extra` for your own buttons) |
 
 ## Accessibility
 

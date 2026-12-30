@@ -6,7 +6,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { docHref, isInScope, type Framework } from "@/lib/framework";
+import { docHref, type Framework } from "@/lib/framework";
 import { parseFrontmatter } from "@/lib/frontmatter";
 import { Slugger } from "@/lib/slug";
 
@@ -18,7 +18,7 @@ export type Doc = {
   description?: string;
   href: string;
   content: string;
-  /** Sayfa yalnızca React'te var; bileşen bu framework'ün paketine henüz eklenmedi. */
+  /** Sayfa yalnızca React'te var; bileşen bu framework'ün paketinde yok. */
   comingSoon: boolean;
   /** Bütün framework'lerde aynı dosyadan gelir (content/shared). */
   shared: boolean;
@@ -36,11 +36,11 @@ function walk(dir: string, base: string[] = []): string[] {
 
 const slugsOf = (folder: Framework | "shared") => walk(path.join(CONTENT_DIR, folder));
 
-/** React'te olup bu framework'te henüz sayfası olmayan, kapsamdaki bileşenler. */
+/** React'te olup bu framework'te sayfası olmayan bileşenler: henüz eklenmeyenler ve desteklenmeyenler. */
 export function getComingSoonSlugs(framework: Framework): string[] {
   if (framework === "react") return [];
   const own = new Set(slugsOf(framework));
-  return slugsOf("react").filter((slug) => !own.has(slug) && isInScope(framework, slug));
+  return slugsOf("react").filter((slug) => !own.has(slug));
 }
 
 export function getDocSlugs(framework: Framework): string[] {
@@ -54,7 +54,6 @@ function readDoc(folder: Framework | "shared", slug: string): string | null {
 }
 
 export function getDoc(framework: Framework, slug: string): Doc | null {
-  if (!isInScope(framework, slug)) return null;
   const own = readDoc(framework, slug);
   const shared = own === null ? readDoc("shared", slug) : null;
   const raw = own ?? shared ?? readDoc("react", slug);

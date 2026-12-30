@@ -14,7 +14,7 @@ import {
 import Link from "next/link";
 import { DocsLogo } from "@/components/docs-logo";
 import { FrameworkSwitch } from "@/components/framework-switch";
-import { docHref, FRAMEWORK_INFO, isInScope, type Framework } from "@/lib/framework";
+import { docHref, FRAMEWORK_INFO, isSupported, type Framework } from "@/lib/framework";
 import { getDocCategory, navigation, type NavItem } from "@/lib/navigation";
 import { TableOfContents } from "@/components/table-of-contents";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -149,11 +149,8 @@ export function DocsShell({
   if (navOpen) _rootClassName.push("nav-open");
   const category = getDocCategory(slug);
   const needle = query.trim().toLocaleLowerCase("en");
-  const scopedNavigation = navigation.map((item): NavItem =>
-    item.type === "link" ? item : { ...item, items: item.items.filter((child) => isInScope(framework, child.slug)) },
-  );
   const visibleNavigation = needle
-    ? scopedNavigation.flatMap((item): NavItem[] => {
+    ? navigation.flatMap((item): NavItem[] => {
         if (item.type === "link")
           return item.title.toLocaleLowerCase("en").includes(needle)
             ? [item]
@@ -163,7 +160,7 @@ export function DocsShell({
         );
         return items.length > 0 ? [{ ...item, items }] : [];
       })
-    : scopedNavigation;
+    : navigation;
 
   // methods
   const closeNav = useCallback(() => setNavOpen(false), []);
@@ -364,7 +361,9 @@ export function DocsShell({
                         onClick={closeNav}
                       >
                         {child.title}
-                        {comingSoon.includes(child.slug) ? <span className="nav-soon">Soon</span> : null}
+                        {comingSoon.includes(child.slug) ? (
+                          <span className="nav-soon">{isSupported(framework, child.slug) ? "Soon" : "Not supported"}</span>
+                        ) : null}
                       </Link>
                     ))}
                   </div>

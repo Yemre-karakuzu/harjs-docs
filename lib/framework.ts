@@ -25,25 +25,28 @@ export const FRAMEWORK_INFO: Record<
   },
 };
 
-/** Geniş ekran ve fare için tasarlanan, React Native paketine alınmayan bileşenler. */
-const NOT_ON_NATIVE = [
-  "data-display/diagram",
-  "data-display/dnd",
-  "data-display/kanban-board",
-  "data-display/tour",
-  "data-display/transfer-list",
-  "feedback/tooltip",
-  "form/text-editor",
-  "navigation/breadcrumb",
-  "navigation/menu",
-  "layout/layout",
-  "layout/splitter",
-  "charts/gantt",
-].map((slug) => `components/${slug}`);
+/** Geniş ekran ve fare için tasarlanan, React Native paketinde desteklenmeyen bileşenler. Değer, yerine kullanılabilecek sayfadır. */
+const NOT_ON_NATIVE: Record<string, string | null> = {
+  "components/data-display/diagram": null,
+  "components/data-display/dnd": null,
+  "components/data-display/kanban-board": null,
+  "components/data-display/tour": null,
+  "components/data-display/transfer-list": "components/form/select",
+  "components/feedback/tooltip": "components/feedback/toggle-tip",
+  "components/form/text-editor": "components/form/input",
+  "components/navigation/breadcrumb": null,
+  "components/navigation/menu": null,
+  "components/layout/layout": "components/layout/grid-system",
+  "components/layout/splitter": null,
+  "components/charts/gantt": null,
+};
 
-/** Sayfa bu framework'ün kapsamında mı? Kapsam dışındakiler menüde "Soon" olarak da görünmez. */
-export const isInScope = (framework: Framework, slug: string) =>
-  framework !== "react-native" || !NOT_ON_NATIVE.includes(slug);
+/** Bileşen bu framework'te destekleniyor mu? Desteklenmeyenler menüde "Not supported" etiketiyle görünür. */
+export const isSupported = (framework: Framework, slug: string) =>
+  framework !== "react-native" || !(slug in NOT_ON_NATIVE);
+
+/** Desteklenmeyen bileşenin yerine kullanılabilecek sayfa. */
+export const getAlternative = (slug: string) => NOT_ON_NATIVE[slug] ?? null;
 
 /** `components/form/button` → `/docs/vue/components/form/button` */
 export function docHref(framework: Framework, slug = "") {

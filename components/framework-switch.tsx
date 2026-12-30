@@ -3,13 +3,13 @@
 import { useOptimistic, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { SegmentedControl } from "@harjs/react-ui";
-import { docHref, FRAMEWORK_COOKIE, FRAMEWORK_INFO, FRAMEWORKS, isInScope, type Framework } from "@/lib/framework";
+import { docHref, FRAMEWORK_COOKIE, FRAMEWORK_INFO, FRAMEWORKS, type Framework } from "@/lib/framework";
 
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
 const MARKS: Record<Framework, () => React.JSX.Element> = { react: ReactMark, vue: VueMark, "react-native": NativeMark };
 
-/** Üst çubuktaki framework seçici: aynı sayfanın diğer framework'teki adresine, sayfa orada yoksa girişe gider. */
+/** Üst çubuktaki framework seçici: aynı sayfanın diğer framework'teki adresine. */
 export function FrameworkSwitch({ framework, slug }: { framework: Framework; slug: string }) {
   // states
   const [, startTransition] = useTransition();
@@ -26,7 +26,7 @@ export function FrameworkSwitch({ framework, slug }: { framework: Framework; slu
     document.cookie = `${FRAMEWORK_COOKIE}=${next}; path=/; max-age=${ONE_YEAR}; samesite=lax`;
     startTransition(() => {
       setSelected(next);
-      router.push(docHref(next, isInScope(next, slug) ? slug : ""));
+      router.push(docHref(next, slug));
     });
   }
 
