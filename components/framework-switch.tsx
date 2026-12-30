@@ -1,32 +1,47 @@
 "use client";
 
-import Link from "next/link";
+import { useOptimistic, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { SegmentedControl } from "@harjs/react-ui";
 import { docHref, FRAMEWORK_COOKIE, FRAMEWORK_INFO, FRAMEWORKS, type Framework } from "@/lib/framework";
 
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
+const MARKS: Record<Framework, () => React.JSX.Element> = { react: ReactMark, vue: VueMark };
+
 /** Üst çubuktaki React | Vue seçici: aynı sayfanın diğer framework'teki adresine gider. */
 export function FrameworkSwitch({ framework, slug }: { framework: Framework; slug: string }) {
+  // states
+  const [, startTransition] = useTransition();
+  // Seçim, yeni sayfa yüklenirken hemen kayar; geçiş bitince adresteki framework geçerli olur
+  const [selected, setSelected] = useOptimistic(framework);
+
+  // hooks
+  const router = useRouter();
+
   // methods
-  // `/docs` adresi son seçime yönlenir (next.config.mjs → redirects)
-  function remember(next: Framework) {
+  function select(value: string) {
+    const next = value as Framework;
+    // `/docs` adresi son seçime yönlenir (next.config.mjs → redirects)
     document.cookie = `${FRAMEWORK_COOKIE}=${next}; path=/; max-age=${ONE_YEAR}; samesite=lax`;
+    startTransition(() => {
+      setSelected(next);
+      router.push(docHref(next, slug));
+    });
   }
 
   return (
-    <nav className="framework-switch" aria-label="Framework">
-      {FRAMEWORKS.map((item) => (
-        <Link
-          key={item}
-          href={docHref(item, slug)}
-          aria-current={item === framework ? "true" : undefined}
-          onClick={() => remember(item)}
-        >
-          {item === "react" ? <ReactMark /> : <VueMark />}
-          <span>{FRAMEWORK_INFO[item].label}</span>
-        </Link>
-      ))}
-    </nav>
+    <SegmentedControl
+      className="framework-switch"
+      aria-label="Framework"
+      size="sm"
+      value={selected}
+      onChange={select}
+      options={FRAMEWORKS.map((item) => {
+        const Mark = MARKS[item];
+        return { value: item, label: FRAMEWORK_INFO[item].label, icon: <Mark /> };
+      })}
+    />
   );
 }
 
