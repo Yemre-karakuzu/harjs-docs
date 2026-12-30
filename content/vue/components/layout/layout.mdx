@@ -1,0 +1,196 @@
+---
+title: Layout
+description: Page shell with header, sider, content, and footer. Nest Layout to mix a top bar with a sidebar. Below 768px a sider becomes a drawer.
+---
+
+`Layout` is a flex container. **Column** by default. **Row** when a `Layout.Sider` is a direct child. Nest a second `Layout` when you need both directions.
+
+## Import
+
+```vue
+<script setup lang="ts">
+import { Layout, Menu } from "@harjs/vue-ui";
+
+const data = [{ key: "dashboard", render: "Dashboard" }];
+</script>
+
+<template>
+  <Layout name="app">
+    <Layout.Sider>
+      <template #logo>HarJS</template>
+      <Menu :data="data" />
+    </Layout.Sider>
+    <Layout.Content>
+      <Layout.Header>Workspace</Layout.Header>
+      <Layout.Section>Page content</Layout.Section>
+      <Layout.Footer>© HarJS</Layout.Footer>
+    </Layout.Content>
+  </Layout>
+</template>
+```
+
+## Usage
+
+Four ways to place the regions. Copy the snippet that matches the preview.
+
+### Header / content / footer
+
+No sider. Outer `Layout` stays a column.
+
+<Example file="layout/layout/structure-top" />
+
+### Header + left sider
+
+Header is full width. Nest a `Layout` under it so the sider and content sit **side by side**.
+
+<Example file="layout/layout/structure-header-sider" />
+
+### Header + right sider
+
+Same as above. Put `Sider` after `Content`, or set `position="right"`.
+
+<Example file="layout/layout/structure-header-sider-right" />
+
+### Sider + app column
+
+`Sider` is a **direct** child of the outer `Layout`, so that `Layout` is a row and the sider is full height. Header / content / footer go in a nested `Layout`.
+
+<Example file="layout/layout/structure-side" />
+
+This last pattern is the usual app shell. A filled example:
+
+<Example file="layout/layout/basic" />
+
+## Examples
+
+### Header-content-footer
+
+Top navigation only. First-level menu lives in the header.
+
+<Example file="layout/layout/header-content-footer" />
+
+### Header-sider
+
+Documentation-site pattern: full-width header, nested sider + content.
+
+<Example file="layout/layout/header-sider" />
+
+### Collapsed sider
+
+`default-collapsed` starts the rail narrow. Pin expands it. Hover peeks on desktop. `v-model:collapsed` makes it controlled. Give each shell a unique `name` so pin state does not collide across instances.
+
+<Example file="layout/layout/collapsed" />
+
+### Custom trigger
+
+Hide the pin with `:trigger="null"` and toggle `collapsed` from a header button.
+
+<Example file="layout/layout/custom-trigger" />
+
+### Collapsible overlay
+
+`mode="overlay"` expands over the content instead of pushing it.
+
+<Example file="layout/layout/overlay" />
+
+### Responsive
+
+Below 768px the sider becomes a drawer. Open it from the header menu button, the backdrop, Escape, or the in-panel close control.
+
+<Example file="layout/layout/responsive" />
+
+### Fixed header
+
+`sticky-header` (default `true`) keeps the header visible while the section scrolls.
+
+<Example file="layout/layout/fixed-header" />
+
+### Fixed sider
+
+`sticky-sider` (default `true`) keeps the rail in view beside long content.
+
+<Example file="layout/layout/fixed-sider" />
+
+### Header actions
+
+Leading content, such as the title and search, goes in the default slot. Trailing controls, such as notifications and the account menu, go in the `actions` slot. On narrow widths search collapses to an icon.
+
+<Example file="layout/layout/header-actions" />
+
+### Full width section
+
+`full-width` or `max-width` on `Layout.Section`.
+
+<Example file="layout/layout/full-width" />
+
+### Theme colors
+
+`theme` sets background, border, text, and lock-button tokens per region.
+
+<Example file="layout/layout/theme" />
+
+### Selected menu colors
+
+Selected styles come from `Menu` `theme.selected`. Put `Menu` inside `Layout.Sider` so labels follow the expanded state.
+
+<Example file="layout/layout/selected-colors" />
+
+## Accessibility
+
+The sider is an `aside` labeled “Main navigation”. The pin control is a real button with `aria-pressed`. The logo is a button only when `logo.onClick` is set in the `logo` prop. Overlay mode: hamburger in the header, Escape, backdrop click, and an in-panel close button. `prefers-reduced-motion: reduce` turns off width and transform transitions. Header-content-footer has no sider, so the hamburger is omitted.
+
+## Props
+
+### Layout
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | — | Storage key segment. Omit to use the global menu-lock key. |
+| `has-sider` | `boolean` | auto | Force row layout. Omit to detect a direct `Layout.Sider`. Set it when the sider is inside your own component. |
+| `sider-width` | `number \| string` | `280` | Expanded sider width |
+| `collapsed-width` | `number \| string` | `4.85rem` | Collapsed sider width |
+| `header-height` | `number \| string` | `4.5rem` | Sticky header / logo row height |
+| `sticky-header` | `boolean` | `true` | Sticky header |
+| `sticky-sider` | `boolean` | `true` | Sticky sider |
+| `theme` | `ILayoutTheme` | — | Region color tokens |
+| `slots` | `ILayoutSlots` | — | Extra class/style per region |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` | Language of the button names in `Layout.Header` and `Layout.Sider`: `tr`, `en`. Nested layouts inherit it. |
+
+### Layout.Sider
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `logo` | `{ default?, mini?, onClick? }` | — | Expanded / collapsed logo |
+| `footer` | `VNodeChild` | — | Sider footer. Omitted when empty. |
+| `default-collapsed` | `boolean` | `false` | Uncontrolled start. Storage wins on refresh. |
+| `v-model:collapsed` | `boolean` | — | Controlled rail. `true` is narrow. |
+| `collapsible` | `boolean` | `true` | Show the pin control on desktop |
+| `trigger` | `VNodeChild \| null` | — | Custom pin control. `null` hides it. |
+| `mode` | `"push" \| "overlay"` | `"push"` | Overlay expands over content |
+| `width` | `number \| string` | — | Local width override |
+| `collapsed-width` | `number \| string` | — | Local collapsed override |
+| `position` | `"left" \| "right"` | `"left"` | Edge; also used for the overlay |
+| `reverse-arrow` | `boolean` | `false` | Flip the pin chevron (right sider flips by default) |
+
+| Slot | Content |
+| --- | --- |
+| `default` | Navigation, usually a `Menu` |
+| `logo`, `logo-mini` | Expanded and collapsed logo |
+| `footer` | Sider footer |
+| `trigger` | Content of the pin control |
+
+### Layout.Header
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `actions` | `VNodeChild` | — | Trailing actions |
+| `menu-button` | `boolean` | `true` | Overlay hamburger when a sider exists. Hide it if you drive collapse from a custom control. |
+
+| Slot | Content |
+| --- | --- |
+| `default` | Leading header content |
+| `actions` | Trailing actions |
+
+### Layout.Content / Section / Footer
+
+`Content` is the main column. `Section` takes `full-width` and `max-width`. `Footer` is the page footer. Header, Content, and Footer can be direct children of `Layout` when there is no sider.

@@ -1,0 +1,79 @@
+---
+title: Modal
+description: A centered dialog for focused work. Control it with v-model:open. The header close control is always present. Footer is optional.
+---
+
+Modal is a centered overlay portaled to `document.body`. Bind it with `v-model:open`, the same way as Drawer. Default `size` is `"lg"`. Escape and backdrop click close it unless you opt out. Focus moves into the dialog on open and returns to the trigger on close. Body scroll locks while it is open.
+
+## Import
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { Button, Modal } from "@harjs/vue-ui";
+
+const open = ref(false);
+</script>
+
+<template>
+  <Button @click="open = true">Open</Button>
+  <Modal v-model:open="open" title="Release notes">Sprint 24 is on track.</Modal>
+</template>
+```
+
+## Usage
+
+The default size is `lg` (640px). The example below uses `md` so the preview stays readable. `description` sits under the title and sets `aria-describedby`.
+
+<Example file="feedback/modal/basic" />
+
+## Examples
+
+### Size
+
+`xs`–`2xl` are fixed widths. `full` fills the viewport minus padding. Default is `lg`. Below `768px`, every size except `full` stretches to the overlay padding.
+
+<Example file="feedback/modal/size" />
+
+### Footer
+
+The `footer` slot sits under the body. Put actions there, typically Cancel and a primary Button.
+
+<Example file="feedback/modal/footer" />
+
+### Close behavior
+
+`disable-close-on-backdrop` and `disable-close-on-esc` keep the overlay up until the header close control, or your own button, closes it. The close control renders even without a `title`.
+
+<Example file="feedback/modal/close" />
+
+### Confirm close
+
+`close-popover` wraps the header close control in a Popover. Set `open` to `false` in its `onConfirm`. Button labels go through `config.buttons`. Escape closes the Popover first.
+
+<Example file="feedback/modal/close-popover" />
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `v-model:open` | `boolean` | — |
+| `title` | `string` | — |
+| `description` | `string` | — |
+| `footer` | `VNodeChild` | — |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl" \| "full"` | `"lg"` |
+| `border.radius` | `"0" \| "2" \| "4" \| "6" \| "8" \| "12" \| "16" \| "20" \| "40" \| "full"` | `"4"` |
+| `@close` | `() => void` | — |
+| `close-popover` | `{ title?: string; message?: string; content?: VNode; onConfirm?: (confirm: boolean) => void; config?: { buttons?: { okay?: string; cancel?: string }; locale?: Intl.LocalesArgument }; windowBlur?: boolean; fullWidth?: boolean }` | — |
+| `disable-close-on-backdrop` | `boolean` | `false` |
+| `disable-close-on-esc` | `boolean` | `false` |
+| `config.freeContent` | `boolean` | `false` |
+| `config.keepMounted` | `boolean` | `false` |
+| `config.locale` | `Intl.LocalesArgument` (name of the close button: `tr`, `en`) | `"tr"` |
+
+| Slot | Content |
+| --- | --- |
+| `default` | Body |
+| `footer` | Actions under the body. Replaces the `footer` prop. |
+
+`class`, `style`, `id` and other attributes go to the dialog. `open` is required. `role` defaults to `"dialog"` with `aria-modal`. The dialog unmounts after the close animation unless `config.keepMounted` is set.

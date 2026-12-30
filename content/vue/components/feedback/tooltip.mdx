@@ -5,7 +5,7 @@ description: Short, contextual help on hover or focus. Use it for a hint, not fo
 
 Tooltip is a hint, not a panel. The element in the default slot is the trigger. Hover or keyboard focus opens it. Mouse leave, blur, or Escape closes it. The layer portals to `document.body` and stays inside the viewport. Prefer `top`. It flips to the opposite side when that side does not fit, then to the roomiest side if nothing fits.
 
-Keep the copy short. A tooltip closes as soon as the pointer or focus leaves it, so it cannot hold controls.
+Keep the copy short. A tooltip closes as soon as the pointer or focus leaves it, so it cannot hold controls. Popover is the richer sibling: titles, custom content, and confirm actions.
 
 ## Import
 
@@ -62,6 +62,18 @@ Icon-only controls need an accessible name as well as a tooltip. The tooltip is 
 
 <Example file="feedback/tooltip/icon" />
 
+### Form
+
+Place a hint next to a field when the label is not enough.
+
+<Example file="feedback/tooltip/form" />
+
+### Real-world example
+
+A settings field with a short “what is this for?” hint.
+
+<Example file="feedback/tooltip/real-world" />
+
 ### Keyboard
 
 Focus opens the tooltip. Blur closes it. Escape dismisses it without bubbling to a parent overlay.
@@ -78,10 +90,22 @@ Triggers near the viewport edge flip or clamp so the layer stays on screen. Resi
 
 The layer is `role="tooltip"`. While it is open the trigger receives `aria-describedby`. Decorative bullets are `aria-hidden`. Keyboard focus shows the same content as hover. `prefers-reduced-motion: reduce` skips the enter animation.
 
+## Tooltip vs Popover
+
+| | Tooltip | Popover |
+| --- | --- | --- |
+| Purpose | Short hint | Richer, interactive content |
+| Open | Hover or focus | Click |
+| Content | String or bullet list | Title, message, custom nodes, actions |
+| Dismiss | Leave, blur, Escape | Click outside, Escape, confirm |
+
+Use Tooltip for “what is this?”. Use Popover when the user must read more or confirm an action.
+
 ## Best practices
 
 - Keep the copy short and tied to the trigger.
 - Do not put primary actions inside a tooltip.
+- Use Popover for long or interactive content.
 - Do not make the tooltip the only way to get the information.
 - Make sure keyboard users can reach the same hint.
 - Avoid covering a screen with many tooltips.

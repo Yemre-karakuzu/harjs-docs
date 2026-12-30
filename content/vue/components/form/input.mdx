@@ -1,0 +1,271 @@
+---
+title: Input
+description: Collect text, compose addons, or use specialized decimal, phone, and PIN fields.
+---
+
+Input is a styled text field. Compose prefixes and suffixes with `Input.AddonBefore` and `Input.AddonAfter`, place icons with `Input.Icon`, or switch to `Input.Pin`, `Input.Decimal`, `Input.FormattedDecimal`, `Input.Phone`, and `Input.Tags`. Import `Input` once; the parts are on the same export. Bind the text with `v-model`, which also takes the `.number` and `.trim` modifiers.
+
+## Import
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { Input } from "@harjs/vue-ui";
+
+const email = ref("");
+const message = ref("");
+const code = ref("");
+const tags = ref<string[]>([]);
+</script>
+
+<template>
+  <Input v-model="email" label="Email" placeholder="name@example.com" />
+  <Input placeholder="website">
+    <Input.AddonBefore>https://</Input.AddonBefore>
+    <Input.AddonAfter>.com</Input.AddonAfter>
+  </Input>
+  <Input.Textarea v-model="message" label="Message" />
+  <Input.Pin v-model="code" :character="4" />
+  <Input.Tags v-model="tags" label="Skills" />
+</template>
+```
+
+## Usage
+
+The design system has three text fields. **Standard** keeps `label` fixed above the field; add `required` to show the marker.
+
+<Example file="form/input/basic" />
+
+## Examples
+
+### Floating label
+
+Without `label`, the `placeholder` becomes a floating label that moves up when the field has focus or a value.
+
+<Example file="form/input/floating" />
+
+### Textarea
+
+`Input.Textarea` is the multi-line field. It takes `label`, `required` and `validation` like Input.
+
+<Example file="form/input/textarea" />
+
+### Password
+
+`type="password"` adds an eye button on the right that shows or hides the value (`config.passwordToggle: false` turns it off). Put a lock icon on the left with `Input.Icon`.
+
+<Example file="form/input/password" />
+
+### Sizes
+
+`size` changes the field height. The default is `md`.
+
+<Example file="form/input/sizes" />
+
+### Icons
+
+`Input.Icon` sits inside the field. Set `position` to `"start"` or `"end"`.
+
+<Example file="form/input/icons" />
+
+### Addons
+
+`Input.AddonBefore` and `Input.AddonAfter` attach text prefixes and suffixes. They share the field height and join the corners.
+
+<Example file="form/input/addons" />
+
+### With Button
+
+Put a `Button` in an addon for search, submit, or copy actions. The addon goes transparent so the button sits flush with the field.
+
+<Example file="form/input/addon-button" />
+
+### With Select
+
+Put a `Select` in an addon for protocols, currencies, or units. Disable `config.clear` when the prefix should stay compact.
+
+<Example file="form/input/addon-select" />
+
+### Disabled
+
+`disabled` prevents editing and mutes the field.
+
+<Example file="form/input/disabled" />
+
+### Validation
+
+`validation.text` shows an error message and paints the field red. Clear it when the value is valid. With `validation.scrollTo` the page scrolls to the field when the message appears; if several fields fail together, it scrolls to the first one.
+
+<Example file="form/input/validation" />
+
+## Input.Pin
+
+`Input.Pin` renders a row of boxes for OTP-style entry. `character` is the number of digits.
+
+<Example file="form/input/pin" />
+
+## Input.Decimal
+
+`Input.Decimal` accepts locale-aware decimal input and emits a normalized value with `.` as the decimal separator.
+
+<Example file="form/input/decimal" />
+
+## Input.FormattedDecimal
+
+`Input.FormattedDecimal` formats the value with locale grouping while typing (`1.234,56` in `tr-TR`). `v-model` still holds a normalized number string. Use `digits` to lock fraction length.
+
+<Example file="form/input/formatted-decimal" />
+
+## Input.Phone
+
+`Input.Phone` formats a phone number. Pass `options` for the country select. `v-model` holds the number and `v-model:option` holds the selected country code.
+
+<Example file="form/input/phone" />
+
+## Input.Tags
+
+`Input.Tags` collects a list of short values as a `string[]`. Type and press `Enter` or a comma to add a tag; pasted text is split at the delimiter. The arrow keys select tags, `Backspace` and `Delete` remove them, and with `config.editable` a double-click or `Enter` edits the selected tag. Use `max`, `sanitize` and `validate` to limit what is accepted.
+
+<Example file="form/input/tags" />
+
+### Limits
+
+`max` is the number of tags and `maxlength` is the number of characters in one tag. Text over a limit is not added. It stays in the field so the user can fix it.
+
+<Example file="form/input/tags-limit" />
+
+### Validate
+
+`validate` returns `false` for a value that must not be added. `@reject` receives the value with the reason, so you can show a message.
+
+<Example file="form/input/tags-validate" />
+
+### Add on blur
+
+`config.blur` decides what happens to unfinished text when the field loses focus: `"add"` adds it as a tag, `"clear"` removes it. `config.delimiter` changes the separator, here to a semicolon.
+
+<Example file="form/input/tags-blur" />
+
+## Props
+
+### Input
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `label` | `string` (fixed label above the field; without it the placeholder floats) | — |
+| `required` | `boolean` (shows the `*` marker next to the label) | — |
+| `config.passwordToggle` | `boolean` (eye button for `type="password"`) | `true` |
+| `config.locale` | `Intl.LocalesArgument` (eye button label) | `"tr"` |
+| `variant` | `"outlined"` (design system). `filled`, `dashed`, `borderless` remain for compatibility. | `"outlined"` |
+| `color` | `"blue" \| "purple" \| "pink" \| "red" \| "orange" \| "yellow" \| "green" \| "teal" \| "cyan" \| "gray" \| "white"` | `"gray"` |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"` | `"md"` |
+| `border.radius` | `"0" \| "2" \| "4" \| "6" \| "8" \| "12" \| "16" \| "20" \| "40" \| "full"` | `"4"` |
+| `placeholder` | `string` | — |
+| `v-model` (`model-value`) | `string \| number` | — |
+| `default-value` | `string \| number` (start value without `v-model`) | — |
+| `upper-case` | `boolean` | — |
+| `disabled` | `boolean` | — |
+| `validation` | `{ text?: string; scrollTo?: boolean }` | — |
+
+| Slot | Content |
+| --- | --- |
+| `default` | `Input.Icon`, `Input.AddonBefore` and `Input.AddonAfter` |
+
+Also accepts standard `input` HTML attributes, except `size` and `color`. A template ref gives `input`, `focus()` and `select()`.
+
+### Input.Textarea
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `v-model` (`model-value`) | `string` | — |
+| `default-value` | `string` | — |
+| `label` | `string` | — |
+| `required` | `boolean` | — |
+| `validation` | `{ text?: string; scrollTo?: boolean }` | — |
+
+Also accepts standard `textarea` HTML attributes.
+
+### Input.AddonBefore / Input.AddonAfter
+
+| Slot | Content |
+| --- | --- |
+| `default` | Text, `Button`, `Select`, or another field |
+
+Controls inside the addon sit flush with the input.
+
+### Input.Icon
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `position` | `"start" \| "end"` | — |
+
+| Slot | Content |
+| --- | --- |
+| `default` | The icon |
+
+### Input.Pin
+
+Accepts the same props as `Input`, plus `character`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `character` | `number` | — |
+| `v-model` (`model-value`) | `string`, the digits of all boxes | — |
+
+### Input.Decimal
+
+Accepts the same props as `Input`. `v-model` holds a normalized decimal string.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `locale` | `Intl.LocalesArgument` | `"tr-TR"` |
+
+### Input.FormattedDecimal
+
+Accepts the same props as `Input`. Displays grouped digits, while `v-model` holds a normalized decimal string.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `locale` | `Intl.LocalesArgument` | `"tr-TR"` |
+| `digits` | `{ minimum?: number; maximum?: number }` | `{ minimum: 0; maximum: 2 }` |
+
+### Input.Phone
+
+Accepts the same props as `Input`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `v-model` (`model-value`) | `string \| number` | — |
+| `v-model:option` | `string` (country code, such as `+90`) | — |
+| `options` | `{ value: string \| number \| null; text: string }[]` | — |
+
+### Input.Tags
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `label` | `string` | — |
+| `v-model` (`model-value`) | `string[]` | — |
+| `default-value` | `string[]` | `[]` |
+| `v-model:input-value` | `string` (controls the typed text) | — |
+| `default-input-value` | `string` | `""` |
+| `max` | `number` | — |
+| `maxlength` | `number` (characters per tag) | — |
+| `sanitize` | `(value: string) => string` | trims the text |
+| `validate` | `(value: string, tags: string[]) => boolean` (`tags` are the other tags) | — |
+| `@reject` | `(rejection: { value: string; reason: "max" \| "duplicate" \| "invalid" }) => void` | — |
+| `@highlight` | `(tag: { index: number; value: string } \| undefined) => void` | — |
+| `tag` | `{ variant, color, size, border, icon }` or `(value, index) => …` | `outlined`, `primary` |
+| `config.delimiter` | `string \| RegExp` | `","` |
+| `config.paste` | `boolean` | `true` |
+| `config.blur` | `"add" \| "clear"` | — |
+| `config.duplicates` | `boolean` | `false` |
+| `config.overflow` | `boolean` | `false` |
+| `config.editable` | `boolean` | `false` |
+| `config.clear` | `boolean` (clear all button) | `true` |
+| `config.locale` | `Intl.LocalesArgument` (button labels and announcements) | `"tr"` |
+| `name` | `string` (one form value per tag) | — |
+| `required` | `boolean` | — |
+| `disabled` / `readonly` | `boolean` | — |
+| `validation` | `{ text?: string; scrollTo?: boolean }` | — |
+
+`variant`, `color`, `size`, `border`, `upper-case` and `placeholder` work as in `Input`. Other `input` HTML attributes go to the text field, except `type`, `min` and `step`. `class` and `style` go to the root element. Addons and `Input.Icon` are not supported.
