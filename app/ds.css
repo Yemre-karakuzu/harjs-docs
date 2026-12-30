@@ -1072,12 +1072,8 @@
   }
 }
 
-/* Vue uygulaması sayfa açıldıktan sonra bağlanır; o ana kadar bir düğmelik yer tutulur. */
-.vue-preview {
-  width: 100%;
-  min-height: var(--size-control-md);
-}
-
+/* Kapsayıcılar kutu oluşturmaz: örnek, React'teki gibi doğrudan .preview grid'ine yerleşir. */
+.vue-preview,
 .vue-preview-root {
   display: contents;
 }
