@@ -5,6 +5,8 @@ description: Page through a dataset. Use it under a table or a list, not as a br
 
 Pagination is controlled data navigation. Bind the page with `v-model`, the page size with `v-model:per-page`, and pass `total-records`. It does not fetch, route, or store the page; the parent is the source of truth.
 
+Table already prints “Showing x to y of z” in its footer, so Table turns Pagination’s own total off. Standalone Pagination shows the range by default.
+
 Breadcrumb is the page trail. Menu is app navigation. Steps and Wizard are process flows.
 
 ## Import
@@ -106,7 +108,7 @@ The root is `<nav>` with a translated label. First, previous, next, last, and pa
 | `total-records` | `number` | — | Total rows in the set. |
 | `v-model:per-page` | `number` | `perPage` of `ConfigProvider` (`5`) | Page size. The page-size button stays in sync when this changes. |
 | `@change` | `(page: number, perPage: number) => void` | — | Fires on page or size change. Size change always sends page `1`. |
-| `show-total` | `boolean` | `true` | Record range (`21–30 of 250`). |
+| `show-total` | `boolean` | `true` | Record range (`21–30 of 250`). Table and Gantt set this `false`. |
 | `show-quick-jumper` | `boolean` | `false` | Direct page input. |
 | `show-first-last` | `boolean` | `true` | First and last page buttons. |
 | `loading` | `boolean` | `false` | Disables controls. No layout shift. |
