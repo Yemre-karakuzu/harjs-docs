@@ -1,0 +1,51 @@
+---
+title: Search Field
+description: Text field for filtering or finding content, with a clear action.
+---
+
+Search Field has a leading magnifying glass and a clear button that appears with the first letter. It works controlled (`value` and `onChange`) or uncontrolled (`defaultValue`). `onChange` receives the text.
+
+## Import
+
+```tsx
+import { SearchField } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+<Example file="form/search-field/basic" />
+
+## Examples
+
+### Sizes
+
+Sm, Md and Lg are 44, 52 and 60 points high.
+
+<Example file="form/search-field/sizes" />
+
+### Icon and disabled
+
+`icon` replaces the magnifying glass.
+
+<Example file="form/search-field/states" />
+
+## Accessibility
+
+- The field is named by `placeholder` or `accessibilityLabel`, and the clear button has its own name in the language of `config.locale`.
+- Clearing keeps the keyboard open.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string` | — |
+| `defaultValue` | `string` | `""` |
+| `onChange` | `(value: string) => void` | — |
+| `onClear` | `() => void` | — |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` |
+| `icon` | `ReactNode` | magnifying glass |
+| `disabled` | `boolean` | `false` |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+| `style` | `StyleProp<ViewStyle>` | — |
+
+Other `TextInput` props, such as `placeholder`, `onSubmitEditing` and `autoFocus`, go to the text input.

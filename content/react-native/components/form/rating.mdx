@@ -1,0 +1,82 @@
+---
+title: Rating
+description: Let users give a score with stars, or show an existing one.
+---
+
+Rating works with plain numbers: `value` and `onChange` carry the score, and `0` means not rated yet. Tap an item or slide across the row. The number of items, half steps and the icon are set under `config`.
+
+## Import
+
+```tsx
+import { Rating } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+`defaultValue` sets the first score when you do not control the value.
+
+<Example file="form/rating/basic" />
+
+## Examples
+
+### Sizes
+
+<Example file="form/rating/sizes" />
+
+### Controlled
+
+With `config.clear`, tapping the selected score again returns it to `0`.
+
+<Example file="form/rating/controlled" />
+
+### Half
+
+With `config.half`, each item has two halves to choose from.
+
+<Example file="form/rating/half" />
+
+### Read only
+
+`readOnly` shows a score without letting users change it. Averages such as `4.3` fill the last item partially.
+
+<Example file="form/rating/read-only" />
+
+### Custom icon
+
+`config.icon` replaces the star. Pass a function to give each item its own icon. `config.highlight: "single"` colors only the selected one.
+
+<Example file="form/rating/icons" />
+
+### Disabled and validation
+
+<Example file="form/rating/states" />
+
+## Accessibility
+
+- Rating is an adjustable control: with a screen reader on, swipe up or down to change the score.
+- The score is read as "3 out of 5" in the language of `config.locale`. Change it with `config.texts.value`, above all for emojis.
+- Without a `label`, pass an `accessibilityLabel`.
+- A read-only rating is announced as an image with its score.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `number` | — |
+| `defaultValue` | `number` | `0` |
+| `onChange` | `(value: number) => void` | — |
+| `label` | `string` | — |
+| `description` | `string` | — |
+| `size` | `"xs" \| "sm" \| "md" \| "lg"` | `"md"` |
+| `color` | [`Color`](/docs/react-native#shared-types) | `"primary"` |
+| `readOnly` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `validation` | `{ text?: string }` | — |
+| `config.count` | `number` | `5` |
+| `config.half` | `boolean` | `false` |
+| `config.clear` | `boolean` | `false` |
+| `config.icon` | `ReactNode \| ((item: number) => ReactNode)` | star |
+| `config.highlight` | `"fill" \| "single"` | `"fill"` |
+| `config.texts.value` | `(value: number, count: number) => string` | from locale |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+| `style` | `StyleProp<ViewStyle>` | — |

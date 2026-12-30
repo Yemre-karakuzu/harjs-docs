@@ -1,0 +1,72 @@
+---
+title: Tabs
+description: Switch between panels of the same screen.
+---
+
+Tabs takes a `tabs` array with a title and the content of each panel. When the titles do not fit, the row scrolls and keeps the open tab in view. It keeps the open tab itself; pass `activeTab` and `onChange` to control it.
+
+## Import
+
+```tsx
+import { Tabs } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+<Example file="data-display/tabs/basic" />
+
+## Examples
+
+### Variants
+
+<Example file="data-display/tabs/variants" />
+
+### Icons and disabled
+
+Set `icon.position` to `"end"` to place the icon after the title.
+
+<Example file="data-display/tabs/icons" />
+
+### Closable
+
+`config.canBeClosed` adds a close button to a tab. Keep the list in state and remove the index that `onClose` gives.
+
+<Example file="data-display/tabs/closable" />
+
+### Vertical
+
+On phones, keep the titles of vertical tabs short.
+
+<Example file="data-display/tabs/vertical" />
+
+## Accessibility
+
+Titles are announced as tabs with their state. The close button has its own name in the language of `config.locale`.
+
+## Best practices
+
+To change a setting rather than a panel, use a [Segmented Control](/docs/react-native/components/form/segmented-control). To move between the main screens of an app, use the tab bar of your navigation library.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `tabs` | `TabProps[]` | `[]` |
+| `activeTab` | `number` | — |
+| `defaultActiveTab` | `number` | `0` |
+| `onChange` | `(currentTab: number) => void` | — |
+| `onClose` | `(closeTab: number) => void` | — |
+| `variant` | `"underline" \| "pill" \| "segmented" \| "folder" \| "minimal"` | `"underline"` |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+| `style` | `StyleProp<ViewStyle>` | — |
+
+### Tab
+
+| Field | Type |
+| --- | --- |
+| `title` | `string` |
+| `content` | `ReactNode` |
+| `icon` | `{ element: ReactElement; position?: "start" \| "end" }` |
+| `disabled` | `boolean` |
+| `config.canBeClosed` | `boolean` |

@@ -1,0 +1,85 @@
+---
+title: Notification
+description: Short messages that appear over the screen and close by themselves.
+---
+
+Notifications are opened with the `useNotification` hook. They stack on an edge of the screen, stop their timer while touched, and are dismissed with a sideways swipe. When there are more than five, they collapse into a stack; tap it to open the list.
+
+## Import
+
+Wrap the app once with `NotificationProvider`, inside `HarProvider`:
+
+```tsx
+import { HarProvider, NotificationProvider } from "@harjs/react-native-ui";
+
+<HarProvider>
+  <NotificationProvider direction="top-right" duration={3000} locale="en">
+    <App />
+  </NotificationProvider>
+</HarProvider>
+```
+
+Then call the hook in any component below it:
+
+```tsx
+import { useNotification } from "@harjs/react-native-ui";
+
+const notification = useNotification();
+```
+
+## Usage
+
+<Example file="feedback/notification/basic" />
+
+## Examples
+
+### Status
+
+When the status comes from data, use `notification.show({ title, status })`. HTTP status codes work too: `200` is a success and `500` an error.
+
+<Example file="feedback/notification/status" />
+
+### Promise
+
+`notification.promise` shows one message while the promise is pending and updates it with the result. It returns the promise, so catch the error yourself.
+
+<Example file="feedback/notification/promise" />
+
+### Duration
+
+`duration` is in milliseconds and `0` keeps the message open. Every method returns an id that `notification.dismiss` closes.
+
+<Example file="feedback/notification/duration" />
+
+## Accessibility
+
+- Messages are announced when they appear. `warning` and `error` interrupt what is being read.
+- When the device reduces motion, messages appear without sliding.
+
+## Best practices
+
+- Do not put the only copy of important information in a notification. Use an [Alert](/docs/react-native/components/feedback/alert).
+- For a question, use [Popup Confirm](/docs/react-native/components/feedback/popup-confirm).
+
+## Props
+
+### NotificationProvider
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `direction` | `"top-left" \| "top-right" \| "bottom-left" \| "bottom-right"` | `"bottom-left"` |
+| `duration` | `number` | `3000` |
+| `locale` | `Intl.LocalesArgument` | `"tr"` |
+
+On phones a message fills the width, so only the top or bottom of `direction` matters.
+
+### useNotification
+
+| Method | Type |
+| --- | --- |
+| `success`, `information`, `warning`, `error` | `(title: string, options?: { message?: string; duration?: number }) => string` |
+| `show` | `(options: { title: string; message?: string; status?: Status \| number; duration?: number }) => string` |
+| `promise` | `(source: Promise<T> \| (() => Promise<T>), { loading, success, error }) => Promise<T>` |
+| `dismiss` | `(id: string) => void` |
+
+`loading`, `success` and `error` are a title or `{ title, message, status, duration }`. The last two can also be functions of the result.

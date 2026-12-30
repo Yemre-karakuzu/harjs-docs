@@ -19,16 +19,33 @@ const config = {
   outputFileTracingRoot: __dirname,
   // Vue örnekleri sayfa üretilirken derlenir; derleyici sunucu paketine katılmaz.
   serverExternalPackages: ["@vue/compiler-sfc"],
-  webpack: (config, { webpack }) => {
+  webpack: (config, { webpack, dev }) => {
     config.plugins.push(
       new webpack.DefinePlugin({
         __VUE_OPTIONS_API__: "true",
         __VUE_PROD_DEVTOOLS__: "false",
         __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: "false",
+        // React Native paketleri bu iki değişkeni Metro'dan bekler
+        __DEV__: JSON.stringify(dev),
+        global: "globalThis",
       }),
     );
+    // React Native önizlemeleri tarayıcıda react-native-web ile çalışır; kütüphaneler web sürümünü
+    // .web uzantılı dosyalarda tutar
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      "react-native$": path.join(import.meta.dirname, "lib/native/react-native.tsx"),
+      "react-native-safe-area-context$": path.join(import.meta.dirname, "lib/native/safe-area.tsx"),
+      "@react-native/assets-registry/registry$": "react-native-web/dist/modules/AssetRegistry",
+    };
+    config.resolve.extensions = [".web.js", ".web.tsx", ".web.ts", ...config.resolve.extensions];
     // Tarayıcı derlemesi, yolu önceden bilinemeyen bir require içerir; örneklerde bu yola girilmez
-    config.ignoreWarnings = [...(config.ignoreWarnings ?? []), { module: /compiler-sfc\.esm-browser/ }];
+    config.ignoreWarnings = [
+      ...(config.ignoreWarnings ?? []),
+      { module: /compiler-sfc\.esm-browser/ },
+      // Yalnız cihazda kullanılan SVG ses modülü; web'de çağrılmaz
+      { module: /react-native-svg.*NativeSvgSoundModule/ },
+    ];
     return config;
   },
   async redirects() {
@@ -47,6 +64,12 @@ const config = {
         source: "/docs",
         has: [{ type: "cookie", key: "harjs-framework", value: "vue" }],
         destination: "/docs/vue",
+        permanent: false,
+      },
+      {
+        source: "/docs",
+        has: [{ type: "cookie", key: "harjs-framework", value: "react-native" }],
+        destination: "/docs/react-native",
         permanent: false,
       },
       { source: "/docs", destination: "/docs/react", permanent: false },

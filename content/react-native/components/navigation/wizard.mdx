@@ -1,0 +1,58 @@
+---
+title: Wizard
+description: A multi-step form with a title, progress and a button that completes it.
+---
+
+Wizard keeps a form that is filled in over several steps. The steps are in a strip that scrolls sideways, and the current one stays in view. For a lighter version without its own frame, use [Steps](/docs/react-native/components/navigation/steps).
+
+## Import
+
+```tsx
+import { Wizard } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+`data` is the state of the form. The content of each step is a component of yours that gets it in its `data` prop, and the messages of failed rules in `errors`. `step` of a rule starts at `1`.
+
+<Example file="navigation/wizard/basic" />
+
+## Examples
+
+### Drawer
+
+`Wizard.Drawer` opens the same flow in a [Drawer](/docs/react-native/components/feedback/drawer) that fills the screen from the bottom. Close it in `onCompleted`.
+
+<Example file="navigation/wizard/drawer" />
+
+## Accessibility
+
+- Steps are buttons that read their title and state.
+- The title of the new step is announced, and the progress is read as a percentage.
+
+## Props
+
+### Wizard
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `data` | `{ get: Partial<T>; set: Dispatch<SetStateAction<Partial<T>>> }` | — |
+| `steps` | `{ key: string; title: string; content: ReactNode; description?: string; icon?: Icons }[]` | — |
+| `title` | `string` | from locale |
+| `description` | `string` | — |
+| `currentStep` | `number` | — |
+| `onChange` | `(currentStep: number) => void` | — |
+| `onCompleted` | `() => void` | — |
+| `validation` | `{ data: T; rules: ValidationProps<T>[] }` | — |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+| `style` | `StyleProp<ViewStyle>` | — |
+
+### Wizard.Drawer
+
+Takes the props of Wizard, together with:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `open` | `{ get: boolean; set: Dispatch<SetStateAction<boolean>> }` | — |
+| `placement` | `"left" \| "right" \| "bottom"` | `"bottom"` |
+| `size` | same as Drawer | `"full"` |

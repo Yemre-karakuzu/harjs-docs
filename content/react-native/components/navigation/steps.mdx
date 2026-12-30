@@ -1,0 +1,69 @@
+---
+title: Steps
+description: Guide users through a process one step at a time.
+---
+
+Steps draws the path of a process, the content of the current step and the Back and Next buttons. It keeps the current step itself; pass `currentStep` and `onChange` to control it. For a flow with its own title and a button that completes it, use [Wizard](/docs/react-native/components/navigation/wizard).
+
+## Import
+
+```tsx
+import { Steps } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+<Example file="navigation/steps/basic" />
+
+## Examples
+
+### Vertical, icons and colors
+
+`icon` of a step is an icon name. `config.theme` takes a palette color or any color value.
+
+<Example file="navigation/steps/vertical" />
+
+### Header
+
+With many steps, `config.header` shows only the current one with a progress line.
+
+<Example file="navigation/steps/header" />
+
+### Validation
+
+Moving forward runs the rules of the current step; `step` starts at `1`. The content gets the messages in an `errors` prop. Going back is always allowed.
+
+<Example file="navigation/steps/validation" />
+
+### Automatic
+
+`config.isAutomatic` hides the buttons and blocks the steps. Move them with `currentStep`, for example while a server works through a queue.
+
+```tsx
+<Steps steps={steps} currentStep={job.step} config={{ isAutomatic: true }} />
+```
+
+## Accessibility
+
+Each step is a button that reads its number, title and state, for example "Step 2: Address, in progress".
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `steps` | `{ key: string; title: string; content: ReactNode; description?: string; icon?: Icons }[]` | — |
+| `currentStep` | `number` | — |
+| `onChange` | `(currentStep: number) => void` | — |
+| `validation` | `{ data: T; rules: ValidationProps<T>[] }` | — |
+| `variant` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `children` | `ReactNode` (between Back and Next) | — |
+| `labels` | `{ back?: string; next?: string; step?: string }` | from locale |
+| `config.header` | `boolean` | `false` |
+| `config.isAutomatic` | `boolean` | `false` |
+| `config.theme` | `{ current?: string; completed?: string; pending?: string }` | Brand and neutral |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+| `style` | `StyleProp<ViewStyle>` | — |
+
+## Not supported
+
+The `direction` alias of the React package is not supported. Use `variant`.

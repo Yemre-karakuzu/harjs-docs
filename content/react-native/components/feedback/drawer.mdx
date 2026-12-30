@@ -1,0 +1,70 @@
+---
+title: Drawer
+description: A panel that slides in from an edge of the screen.
+---
+
+Drawer holds a secondary task without leaving the screen. Control it with `open={{ get, set }}`, the same way as [Modal](/docs/react-native/components/feedback/modal). It closes by swiping toward its edge, touching the area outside, the close button and the Android back button.
+
+## Import
+
+```tsx
+import { Drawer } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+On phones, `placement="bottom"` is easy to reach. A bottom drawer is as tall as its content.
+
+<Example file="feedback/drawer/basic" />
+
+## Examples
+
+### Placement
+
+`size` is the width of a side drawer. From `3xl` on, it is a share of the screen.
+
+<Example file="feedback/drawer/placement" />
+
+### Tabs
+
+Pass two or more `tabs` to split the content. Change their look with `config.tabs`.
+
+<Example file="feedback/drawer/tabs" />
+
+### Validation
+
+With `validation`, the drawer stays open while a rule fails and its content gets the messages in an `errors` prop. With tabs, `step` of a rule is the number of its tab.
+
+<Example file="feedback/drawer/validation" />
+
+### Closing
+
+`disableCloseOnBackdrop`, `disableCloseOnBack` and `disableCloseOnSwipe` turn off each way of closing. The close button always stays.
+
+## Accessibility
+
+- Screen readers stay inside the open drawer.
+- The title is announced as a heading and names the drawer. Without a `title`, pass an `accessibilityLabel`.
+- When the device reduces motion, the drawer opens and closes at once.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `open` | `{ get: boolean; set: Dispatch<SetStateAction<boolean>> }` | — |
+| `title` | `string` | — |
+| `placement` | `"left" \| "right" \| "bottom"` | `"right"` |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl" \| "3xl" \| "4xl" \| "5xl" \| "6xl" \| "full"` | `"sm"` |
+| `border.radius` | [`BorderRadiuses`](/docs/react-native#shared-types) except `"full"` | `"16"` at the bottom, `"0"` at the sides |
+| `tabs` | [`TabProps[]`](/docs/react-native/components/data-display/tabs) | — |
+| `activeTab` | `number` | — |
+| `onChange` | `(currentTab: number) => void` | — |
+| `onClose` | `(currentTab: number) => void` | — |
+| `validation` | `{ data: T; rules: ValidationProps<T>[] }` | — |
+| `disableCloseOnBackdrop` | `boolean` | `false` |
+| `disableCloseOnBack` | `boolean` | `false` |
+| `disableCloseOnSwipe` | `boolean` | `false` |
+| `config.freeContent` | `boolean` (no padding and scrolling) | `false` |
+| `config.tabs` | `{ variant?, orientation?, defaultActiveTab?, config? }` | — |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+| `style` | `StyleProp<ViewStyle>` | — |

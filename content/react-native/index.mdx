@@ -1,0 +1,153 @@
+---
+title: Getting Started
+description: Install @harjs/react-native-ui, add the provider, and render a component.
+---
+
+`@harjs/react-native-ui` brings HARJS to iOS and Android. Component names, props and design tokens match `@harjs/react-ui`; styles are written for React Native instead of CSS. Components that only make sense with a mouse or on a wide screen, such as Tooltip, Menu and Kanban Board, are marked **Not supported** in the sidebar.
+
+## Requirements
+
+| Dependency | Version | Source |
+|---|---|---|
+| `react-native` | `>=0.88.0` | `peerDependencies` |
+| `react` | `>=19.2.0` | `peerDependencies` |
+| `react-native-reanimated` | `>=4.7.0` | `peerDependencies` |
+| `react-native-svg` | `>=15.0.0` | `peerDependencies` |
+| `react-native-safe-area-context` | `>=5.0.0` | `peerDependencies` |
+
+## Install
+
+With Expo, let the CLI pick the versions that match your SDK:
+
+```bash
+npx expo install @harjs/react-native-ui react-native-reanimated react-native-worklets react-native-svg react-native-safe-area-context
+```
+
+Without Expo, install the packages with npm:
+
+```bash
+npm install @harjs/react-native-ui react-native-reanimated react-native-worklets react-native-svg react-native-safe-area-context
+```
+
+Then add the Worklets plugin as the last plugin in `babel.config.js` and run `pod install` in the `ios` folder:
+
+```js
+module.exports = {
+  presets: ["module:@react-native/babel-preset"],
+  plugins: ["react-native-worklets/plugin"],
+};
+```
+
+## First component
+
+```tsx
+import { Button, HarProvider } from "@harjs/react-native-ui";
+
+export default function App() {
+  return (
+    <HarProvider>
+      <Button onPress={() => {}}>Save</Button>
+    </HarProvider>
+  );
+}
+```
+
+There is no stylesheet to import.
+
+## Notifications, confirmations and loading
+
+[Notification](/docs/react-native/components/feedback/notification), [Popup Confirm](/docs/react-native/components/feedback/popup-confirm) and [Loading](/docs/react-native/components/feedback/loading) are opened with hooks. Add their providers once, inside `HarProvider`:
+
+```tsx
+import { HarProvider, LoadingProvider, NotificationProvider } from "@harjs/react-native-ui";
+
+export default function App() {
+  return (
+    <HarProvider>
+      <LoadingProvider>
+        <NotificationProvider locale="en">
+          <Screens />
+        </NotificationProvider>
+      </LoadingProvider>
+    </HarProvider>
+  );
+}
+```
+
+## Language
+
+Texts inside the components, such as button names for screen readers, are Turkish by default. Pass `config={{ locale: "en" }}` for English.
+
+## Theme
+
+`HarProvider` follows the device theme. Pass `theme="light"` or `theme="dark"` to fix it. Read the active theme in your own components with `useTheme`:
+
+```tsx
+import { View } from "react-native";
+import { useTheme } from "@harjs/react-native-ui";
+
+function Screen() {
+  const { color } = useTheme();
+  return <View style={{ flex: 1, backgroundColor: color.backgroundDefault }} />;
+}
+```
+
+Color names follow the CSS variables on the [Colors](/docs/react-native/foundations/colors) page: `--color-text-primary` is `color.textPrimary`.
+
+## Fonts
+
+The design uses Inter and JetBrains Mono. Components use the system font until your app loads them and passes their names:
+
+```tsx
+<HarProvider
+  fonts={{
+    interface: {
+      "400": "Inter_400Regular",
+      "500": "Inter_500Medium",
+      "600": "Inter_600SemiBold",
+      "700": "Inter_700Bold",
+    },
+  }}
+>
+  <App />
+</HarProvider>
+```
+
+## Coming from the React package
+
+| React | React Native |
+|---|---|
+| `onClick={save}` | `onPress={save}` |
+| `className` | `style` |
+| `aria-label` | `accessibilityLabel` |
+| `styles.css` import | `HarProvider` |
+| `<html data-theme="dark">` | `<HarProvider theme="dark">` |
+
+## Shared types
+
+| Type | Values |
+|---|---|
+| `Color` | `"primary"` (Brand), `"gray"` (Neutral), `"red"` (Danger), `"white"`, `"blue"`, `"purple"`, `"pink"`, `"orange"`, `"yellow"`, `"green"`, `"teal"`, `"cyan"` |
+| `Sizes` | `"xs"`, `"sm"`, `"md"`, `"lg"`, `"xl"`, `"2xl"` |
+| `BorderRadiuses` | `"0"`, `"2"`, `"4"`, `"6"`, `"8"`, `"12"`, `"16"`, `"20"`, `"40"`, `"full"` |
+
+## Package exports
+
+| Import path | Contents |
+|---|---|
+| `@harjs/react-native-ui` | Components, providers and hooks |
+| `@harjs/react-native-ui/config` | Providers, theme context and its types |
+| `@harjs/react-native-ui/hooks` | `useTheme`, `useNotification`, `useConfirm`, `useLoading`, `useValidation` |
+| `@harjs/react-native-ui/types` | Shared TypeScript types |
+| `@harjs/react-native-ui/utils` | `createStyles`, `viewStyles`, `textStyles`, `COLOR` |
+
+## About the previews
+
+Previews on these pages run the real package in your browser through `react-native-web`, inside a phone frame. Fonts, scrolling and touch feedback can differ slightly on a device.
+
+<Cards>
+  <Card title="Button" href="/docs/react-native/components/form/button" description="Styles, sizes, icons, and loading state." />
+  <Card title="Typography" href="/docs/react-native/components/data-display/typography" description="Titles, paragraphs, quotes, and code." />
+  <Card title="Input" href="/docs/react-native/components/form/input" description="Text, number, phone, code and tag fields." />
+  <Card title="Drawer" href="/docs/react-native/components/feedback/drawer" description="A panel that slides in from an edge." />
+</Cards>

@@ -1,0 +1,43 @@
+---
+title: Pie
+description: Shows how the parts of a whole compare.
+---
+
+Pass `data` with raw values: every slice is drawn as a percentage of the total, so the values do not need to add up to 100.
+
+## Import
+
+```tsx
+import { Pie } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+The legend lists every item with its share.
+
+<Example file="charts/pie/basic" />
+
+## Examples
+
+### Size
+
+`size` is the diameter of the chart.
+
+<Example file="charts/pie/size" />
+
+## Accessibility
+
+The drawing is hidden from screen readers. They read the title and the legend, which holds the same data.
+
+## Best practices
+
+Slice colors follow the order of `data` and start over after ten items. Keep the list short, and group small values under one item.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `title` | `string` | — |
+| `data` | `{ text: string; value: number }[]` | — |
+| `size` | `number` | `200` |
+| `style` | `StyleProp<ViewStyle>` | — |

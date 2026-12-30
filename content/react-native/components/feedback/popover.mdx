@@ -1,0 +1,54 @@
+---
+title: Popover
+description: A small panel attached to the element that opens it.
+---
+
+Popover opens when its child is tapped, and closes with another tap, a touch outside or the Android back button. It opens under the trigger, or above it when there is no room.
+
+## Import
+
+```tsx
+import { Popover } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+<Example file="feedback/popover/basic" />
+
+## Examples
+
+### Confirmation
+
+`onConfirm` adds two buttons and is called with the answer.
+
+<Example file="feedback/popover/confirm" />
+
+### Custom content
+
+`content` takes any element and scrolls when it is long. The trigger can be any element, such as an Avatar.
+
+<Example file="feedback/popover/content" />
+
+## Accessibility
+
+- The trigger tells whether the panel is open.
+- Screen readers stay inside the open panel, which is named by `title` or `message`.
+
+## Best practices
+
+- For a form or long content, use a [Drawer](/docs/react-native/components/feedback/drawer) or a [Modal](/docs/react-native/components/feedback/modal).
+- For a line of help next to a label, use a [Toggle Tip](/docs/react-native/components/feedback/toggle-tip).
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `ReactNode` (the trigger) | — |
+| `title` | `string` | — |
+| `message` | `string` | — |
+| `content` | `ReactNode` | — |
+| `onConfirm` | `(confirm: boolean) => void` | — |
+| `fullWidth` | `boolean` | `false` |
+| `config.buttons` | `{ okay?: string; cancel?: string }` | from locale |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+| `style` | `StyleProp<ViewStyle>` (the panel) | — |

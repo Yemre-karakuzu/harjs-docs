@@ -1,0 +1,78 @@
+---
+title: Typography
+description: Titles, paragraphs, quotes, keys, and code.
+---
+
+Typography applies the Figma text sizes, weights and colors to React Native text.
+
+## Import
+
+```tsx
+import { Typography } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+<Example file="data-display/typography/basic" />
+
+## Examples
+
+### Title
+
+Every title is announced as a heading.
+
+<Example file="data-display/typography/title" />
+
+### Paragraph
+
+<Example file="data-display/typography/paragraph" />
+
+### Blockquote
+
+<Example file="data-display/typography/blockquote" />
+
+### Code and keys
+
+Long lines of code scroll sideways.
+
+<Example file="data-display/typography/code" />
+
+## Props
+
+### Title and Paragraph
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"` | `"md"` |
+| `color` | Palette color, `"gray-50"` to `"gray-900"`, or any color string | primary text color |
+| `align` | `"left" \| "center" \| "right"` | `"left"` |
+| `fontWeight` | `"100"` to `"900"` | set by the size |
+| `upperCase` | `boolean` | `false` |
+
+Other props, such as `numberOfLines`, go to the underlying `Text`.
+
+### Blockquote
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `cite` | `string` | — |
+| `color` | Same as Title | `"gray"` |
+| `size`, `align`, `fontWeight` | Same as Paragraph | — |
+
+### Kbd
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `color` | Same as Title | `"gray"` |
+| `size` | Same as Title | `"md"` |
+| `fontWeight` | `"100"` to `"900"` | `"500"` |
+
+### Code
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `code` | `string`. Takes precedence over `children`. | — |
+| `lang` | `"tsx" \| "js" \| "html" \| "json" \| "bash"`, or a language you register | `"tsx"` |
+| `highlight` | `(code: string, lang: string) => CodeToken[]` | — |
+
+Add a language with `Typography.Code.registerHighlighter("python", highlighter)`.

@@ -1,0 +1,185 @@
+---
+title: Input
+description: Collect text, attach addons, or use the specialized decimal, phone, PIN and tag fields.
+---
+
+Input is a styled text field. Following React Native, it reports the text with `onChangeText`. `Input.Textarea`, `Input.Decimal`, `Input.FormattedDecimal`, `Input.Phone`, `Input.Pin` and `Input.Tags` come with the same import.
+
+## Import
+
+```tsx
+import { Input } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+`label` stays above the field, and `required` adds the marker.
+
+<Example file="form/input/basic" />
+
+## Examples
+
+### Floating label
+
+Without `label`, the `placeholder` moves onto the border when the field has a value.
+
+<Example file="form/input/floating-label" />
+
+### Types
+
+`type` sets the keyboard, autofill and capitalization. `password` adds a button that shows the text; turn it off with `config.passwordToggle: false`.
+
+<Example file="form/input/types" />
+
+### Sizes
+
+<Example file="form/input/sizes" />
+
+### Icons
+
+`Input.Icon` sits inside the field. With `onPress` it becomes a button; give it an `accessibilityLabel`.
+
+<Example file="form/input/icons" />
+
+### Addons
+
+`Input.AddonBefore` and `Input.AddonAfter` attach text, a `Button` or a `Select` to the field.
+
+<Example file="form/input/addons" />
+
+### Validation and disabled
+
+`validation.text` shows an error message and paints the field red. Clear it when the value is valid.
+
+<Example file="form/input/states" />
+
+## Input.Textarea
+
+`rows` is the number of visible lines. Longer text scrolls inside the field.
+
+<Example file="form/input/textarea" />
+
+## Input.Pin
+
+`character` is the number of digits. A code that arrives by SMS can be filled in from the keyboard, and pasting works too. `secureTextEntry` hides the digits.
+
+<Example file="form/input/pin" />
+
+## Input.Decimal and Input.FormattedDecimal
+
+`locale` sets the decimal separator. `Input.FormattedDecimal` also groups the thousands while typing, and `digits` completes the decimals when the field loses focus. `onChangeText` always uses a dot, such as `"1234.5"`.
+
+<Example file="form/input/decimal" />
+
+## Input.Phone
+
+The number is formatted for the selected country. `onChangeText` receives only the digits. Leave out `options` when there is a single country.
+
+<Example file="form/input/phone" />
+
+## Input.Tags
+
+A tag is added with the return key or a comma, and pasted text is split. With `config.editable`, tapping a tag edits it. `max`, `sanitize` and `validate` limit what can be added, and `onReject` tells why a tag was refused.
+
+<Example file="form/input/tags" />
+
+## Accessibility
+
+- The field is named by `label`, or by `placeholder` when there is no label.
+- Error messages are announced when they appear.
+- Added, removed and refused tags are announced.
+
+## Props
+
+### Input
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string` | — |
+| `defaultValue` | `string` | `""` |
+| `onChangeText` | `(text: string) => void` | — |
+| `type` | `"text" \| "password" \| "number" \| "email" \| "tel" \| "url"` | `"text"` |
+| `label` | `string` | — |
+| `placeholder` | `string` | — |
+| `required` | `boolean` | `false` |
+| `variant` | `"outlined" \| "filled" \| "surface" \| "surface-borderless" \| "dashed" \| "borderless"` | `"outlined"` |
+| `color` | [`Color`](/docs/react-native#shared-types) (focus color) | `"gray"` |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"` | `"md"` |
+| `border.radius` | [`BorderRadiuses`](/docs/react-native#shared-types) | `"4"` |
+| `upperCase` | `boolean` | `false` |
+| `validation` | `{ text?: string }` | — |
+| `disabled` | `boolean` | `false` |
+| `config.passwordToggle` | `boolean` | `true` |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+| `style` | `StyleProp<ViewStyle>` | — |
+
+Other `TextInput` props go to the text input, and `ref` gives access to it.
+
+### Input.Icon
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `position` | `"start" \| "end"` | — |
+| `onPress` | `() => void` | — |
+| `accessibilityLabel` | `string` | — |
+
+### Input.Textarea
+
+Takes the props of Input except `type`, `upperCase` and addons, together with `rows` (`number`, `4`).
+
+### Input.Pin
+
+Takes the look props of Input, together with:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `character` | `number` | — |
+| `secureTextEntry` | `boolean` | `false` |
+
+### Input.Decimal and Input.FormattedDecimal
+
+Take the props of Input, together with:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value`, `defaultValue` | `string \| number` | — |
+| `locale` | `Intl.LocalesArgument` | `"tr-TR"` |
+| `digits` (only `FormattedDecimal`) | `{ minimum?: number; maximum?: number }` | `{ minimum: 0, maximum: 2 }` |
+
+### Input.Phone
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `values` | `{ option?: string; value?: string \| number }` | — |
+| `options` | `{ value: string \| number \| null; text: string }[]` | — |
+| `onChangeText` | `(digits: string) => void` | — |
+| `onSelected` | `(option: Option \| undefined) => void` | — |
+
+### Input.Tags
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string[]` | — |
+| `defaultValue` | `string[]` | `[]` |
+| `onChange` | `(tags: string[]) => void` | — |
+| `inputValue`, `defaultInputValue` | `string` | — |
+| `onInputChange` | `(text: string) => void` | — |
+| `max` | `number` | — |
+| `maxLength` | `number` | — |
+| `sanitize` | `(value: string) => string` | trims the text |
+| `validate` | `(value: string, tags: string[]) => boolean` | — |
+| `onReject` | `({ value, reason: "max" \| "duplicate" \| "invalid" }) => void` | — |
+| `tag` | `{ variant, color, border, size, icon }`, or a function that returns it for each tag | — |
+| `readOnly` | `boolean` | `false` |
+| `config.delimiter` | `string \| RegExp` | `","` |
+| `config.paste` | `boolean` | `true` |
+| `config.blur` | `"add" \| "clear"` | — |
+| `config.duplicates` | `boolean` | `false` |
+| `config.overflow` | `boolean` | `false` |
+| `config.editable` | `boolean` | `false` |
+| `config.clear` | `boolean` | `true` |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+
+## Not supported
+
+`onHighlight` of the React `Input.Tags` is not supported.
