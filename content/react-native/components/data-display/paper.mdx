@@ -1,0 +1,35 @@
+---
+title: Paper
+description: A content sheet with an optional header and action slot.
+---
+
+Paper is a quiet surface with a shadow. For color, status and variants, use [Card](/docs/react-native/components/data-display/card).
+
+## Import
+
+```tsx
+import { Paper } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+`title` and `action` make up the header. Leave both out to draw only the content.
+
+<Example file="data-display/paper/basic" />
+
+## Examples
+
+### Elevation
+
+`elevation` sets the depth of the shadow.
+
+<Example file="data-display/paper/elevation" />
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `title` | `string` | — |
+| `action` | `ReactNode` | — |
+| `elevation` | `0 \| 1 \| 2 \| 3 \| 4 \| 6 \| 8 \| 12 \| 16 \| 24` | `1` |
+| `style` | `StyleProp<ViewStyle>` | — |

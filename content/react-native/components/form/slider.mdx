@@ -1,0 +1,110 @@
+---
+title: Slider
+description: Pick a number or a range by dragging along a track.
+---
+
+Slider selects one value, or several with `multiple`. The value, label and look are props; the scale, marks, thumb and formatting are under `config`. On a scrolling screen it starts to move only when the drag follows the track, so scrolling past it does not change the value.
+
+## Import
+
+```tsx
+import { Slider } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+The scale runs from `0` to `100` in steps of `1`. Change it with `config.min`, `config.max` and `config.step`.
+
+<Example file="form/slider/basic" />
+
+## Examples
+
+### Sizes
+
+<Example file="form/slider/sizes" />
+
+### Variants
+
+`outlined` has a white thumb with a colored border. `filled` colors the thumb and tints the track.
+
+<Example file="form/slider/variants" />
+
+### Range
+
+With `multiple`, `value` and `onChange` use an array and every value gets its own thumb. `config.thumb.minSteps` keeps them apart, and `config.thumb.collision` lets a thumb push its neighbor (`push`) or trade places with it (`swap`).
+
+<Example file="form/slider/range" />
+
+### Marks
+
+Pass numbers for plain dots, or `{ value, label }` to write something next to them. Add `config.format` when the values have names.
+
+<Example file="form/slider/marks" />
+
+### Tooltip
+
+`config.thumb.tooltip` shows the value in a bubble while dragging, so the finger does not hide it.
+
+<Example file="form/slider/tooltip" />
+
+### Origin
+
+`config.origin` sets where the filled part starts: `start`, `center` or `end`.
+
+<Example file="form/slider/origin" />
+
+### Change end
+
+`onChange` runs on every step. `onChangeEnd` runs once when the finger is lifted, which suits saving or fetching.
+
+<Example file="form/slider/change-end" />
+
+### Vertical
+
+A vertical slider is 200 points tall. Change it with `style`.
+
+<Example file="form/slider/vertical" />
+
+### States
+
+<Example file="form/slider/states" />
+
+## Accessibility
+
+- Each thumb is an adjustable control: with a screen reader on, swipe up or down to move it by `config.step`.
+- It is named by `label` or `accessibilityLabel`. With several thumbs, each one also has its own name; change them with `config.texts.thumb`.
+- Mark labels are not read, so use `config.format` when they carry meaning.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `multiple` | `boolean` | `false` |
+| `value` | `number`, or `number[]` with `multiple` | — |
+| `defaultValue` | `number`, or `number[]` with `multiple` | `min`, or `[min, max]` |
+| `onChange` | `(value) => void` | — |
+| `onChangeEnd` | `(value) => void` | — |
+| `label` | `string` | — |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` |
+| `variant` | `"outlined" \| "filled"` | `"outlined"` |
+| `color` | [`Color`](/docs/react-native#shared-types) | `"primary"` |
+| `border.radius` | [`BorderRadiuses`](/docs/react-native#shared-types) | `"full"` |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `readOnly` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `validation` | `{ text?: string }` | — |
+| `config.min` | `number` | `0` |
+| `config.max` | `number` | `100` |
+| `config.step` | `number` | `1` |
+| `config.origin` | `"start" \| "center" \| "end"` | `"start"` |
+| `config.marks` | `(number \| { value: number; label?: ReactNode })[]` | — |
+| `config.showValue` | `boolean` | `false` |
+| `config.format` | `(value: number) => string` | number in `config.locale` |
+| `config.thumb.alignment` | `"contain" \| "center"` | `"contain"` |
+| `config.thumb.collision` | `"none" \| "push" \| "swap"` | `"none"` |
+| `config.thumb.minSteps` | `number` | `0` |
+| `config.thumb.icon` | `ReactElement \| ((index: number) => ReactElement)` | — |
+| `config.thumb.tooltip` | `boolean` | `false` |
+| `config.texts.thumb` | `string \| ((index: number) => string)` | from locale |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+| `style` | `StyleProp<ViewStyle>` | — |

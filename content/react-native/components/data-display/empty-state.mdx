@@ -1,0 +1,40 @@
+---
+title: Empty State
+description: Explains an empty collection or a search with no results and suggests the next step.
+---
+
+Empty State centers an illustration, a title, a description and an optional action.
+
+## Import
+
+```tsx
+import { EmptyState } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+Keep the title short. Add an action only when it resolves the situation.
+
+<Example file="data-display/empty-state/basic" />
+
+## Examples
+
+### No results
+
+Use `illustration="search"` when a search finds nothing. Pass your own element to replace the drawing, or `null` to hide it.
+
+<Example file="data-display/empty-state/no-results" />
+
+## Accessibility
+
+The title is announced as a heading and the illustration is decorative.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `illustration` | `"inbox" \| "search" \| ReactNode` | `"inbox"` |
+| `title` | `ReactNode` | — |
+| `description` | `ReactNode` | — |
+| `action` | `ReactNode` | — |
+| `style` | `StyleProp<ViewStyle>` | — |

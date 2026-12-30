@@ -1,0 +1,60 @@
+---
+title: Alert
+description: Inline message with a status color and icon.
+---
+
+Alert stays in the page until you remove it. For a message that closes by itself, use [Notification](/docs/react-native/components/feedback/notification).
+
+## Import
+
+```tsx
+import { Alert } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+`heading` is a bold line above the message.
+
+<Example file="feedback/alert/basic" />
+
+## Examples
+
+### Status
+
+Each status brings its own color and icon.
+
+<Example file="feedback/alert/status" />
+
+### Variants
+
+<Example file="feedback/alert/variants" />
+
+### Colored line
+
+`config.bar` draws a line on one edge. Pass `true`, or choose the `side` and `size`.
+
+<Example file="feedback/alert/bar" />
+
+### Lists, emphasis and actions
+
+`message` can be a nested list. `emphasize` makes matching words stand out. Without a `message`, the children are drawn, so text can stand next to a button.
+
+<Example file="feedback/alert/content" />
+
+## Accessibility
+
+The message is announced when it appears. `warning` and `danger` interrupt what is being read; the others wait.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `status` | `"information" \| "success" \| "warning" \| "danger"` | `"information"` |
+| `heading` | `string` | — |
+| `message` | `string`, or a nested array of strings | — |
+| `emphasize` | `string[]` | — |
+| `variant` | `"surface" \| "outlined" \| "dashed" \| "filled" \| "surface-borderless" \| "borderless"` | `"surface"` |
+| `icon` | `{ element: ReactElement; position?: "start" \| "end" }` | icon of the status |
+| `border.radius` | [`BorderRadiuses`](/docs/react-native#shared-types) | `"8"` |
+| `config.bar` | `boolean \| { side?: "start" \| "end" \| "top" \| "bottom"; size?: "2" \| "3" \| "4" }` | `false` |
+| `style` | `StyleProp<ViewStyle>` | — |

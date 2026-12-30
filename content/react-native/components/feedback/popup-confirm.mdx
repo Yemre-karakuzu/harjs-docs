@@ -1,0 +1,65 @@
+---
+title: Popup Confirm
+description: Asks the user to accept or dismiss an action before it happens.
+---
+
+Popup Confirm is opened with the `useConfirm` hook. `confirm.ask` shows the question and returns a promise: `true` when it is accepted, `false` when it is cancelled, or dismissed with the outside area or the back button.
+
+## Import
+
+`useConfirm` needs the [`NotificationProvider`](/docs/react-native/components/feedback/notification) of your app.
+
+```tsx
+import { useConfirm } from "@harjs/react-native-ui";
+
+const confirm = useConfirm();
+```
+
+## Usage
+
+<Example file="feedback/popup-confirm/basic" />
+
+## Examples
+
+### Status
+
+The icon and the color of the confirm button follow the status. HTTP status codes work too.
+
+<Example file="feedback/popup-confirm/status" />
+
+### Custom buttons
+
+`buttons.okay` and `buttons.cancel` take [Button](/docs/react-native/components/form/button) props.
+
+```tsx
+confirm.ask({
+  title: "Publish the page?",
+  status: "information",
+  buttons: { okay: { children: "Publish", color: "primary" }, cancel: { children: "Not now" } },
+});
+```
+
+## Accessibility
+
+- The question is announced as an alert, and screen readers stay inside it.
+- Name the buttons after the action, such as "Delete", rather than "Yes".
+
+## Best practices
+
+- Ask before steps that cannot be undone, not before every save.
+- Do not ask two questions in a row. A new question closes the open one as `false`.
+
+## Props
+
+### confirm.ask
+
+| Option | Type | Default |
+| --- | --- | --- |
+| `title` | `string` | — |
+| `message` | `string` | — |
+| `status` | `"success" \| "save" \| "information" \| "warning" \| "error" \| "delete" \| number` | — |
+| `confirmText` | `string` | from the provider's `locale` |
+| `cancelText` | `string` | from the provider's `locale` |
+| `buttons` | `{ okay?: ButtonProps; cancel?: ButtonProps }` | — |
+
+`confirm.close()` closes the open question as `false`.
