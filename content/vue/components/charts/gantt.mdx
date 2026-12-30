@@ -1,0 +1,152 @@
+---
+title: Gantt
+description: Plan production orders, operations, and machines on a timeline.
+---
+
+Gantt is an SVG timeline for ERP / MES style planning. Bind the tasks with `v-model:data`. Optional `resources`, `dependencies`, `calendar`, and `zoom` unlock machine planning, links, working time, and scale levels.
+
+`config.locale` is `"tr"` by default. `"tr"`, `"tr-TR"`, `"en"`, and `"en-US"` are accepted. Timeline dates, the toolbar, filters, and status labels follow that language.
+
+## Import
+
+```vue
+<script setup lang="ts">
+import { Gantt } from "@harjs/vue-ui";
+import type { GanttTask, GanttTaskChangePayload } from "@harjs/vue-ui/types";
+
+const tasks = ref<GanttTask[]>([
+  { id: 1, name: "Design", start: "2026-09-28", end: "2026-09-30", status: "completed", progress: 100 },
+  { id: 2, name: "Prototype", start: "2026-10-01", end: "2026-10-04", status: "in-progress", progress: 45 },
+]);
+
+const handleTaskChange = ({ task, reason }: GanttTaskChangePayload) => {
+  // Save the task
+};
+</script>
+
+<template>
+  <Gantt v-model:data="tasks" default-zoom="day" :config="{ locale: 'en' }" @task-change="handleTaskChange" />
+</template>
+```
+
+## Usage
+
+Minimal schedule with drag, resize, zoom, and today line.
+
+<Example file="charts/gantt/basic" />
+
+## Examples
+
+### Production planning
+
+Multi-level production orders, setup / downtime, planned vs actual, and critical path.
+
+<Example file="charts/gantt/production-planning" />
+
+### Resource planning
+
+Plant → work center → machine hierarchy. Tasks sit on machine rows (`view-mode="resource"`). Drop a task on the row of another machine to assign it, which emits `@resource-change`.
+
+<Example file="charts/gantt/resource-planning" />
+
+### Dependencies
+
+Finish-to-Start (default) links render as SVG paths with arrowheads. Supported types: `FS`, `SS`, `FF`, `SF`.
+
+<Example file="charts/gantt/dependencies" />
+
+### Planned vs actual
+
+Planned baseline (top) and actual (bottom) bars make delay obvious.
+
+<Example file="charts/gantt/planned-vs-actual" />
+
+### Large dataset
+
+Row and timeline virtualization for 1000+ operations. Use pagination or server-side pages for ERP modules.
+
+<Example file="charts/gantt/large-dataset" />
+
+## Interaction
+
+- Drag a bar to reschedule; use edge handles to resize.
+- `Ctrl/Cmd + click` and `Shift + click` for multi-select.
+- `Ctrl/Cmd + wheel` changes zoom (`hour` → `quarter`).
+- `Ctrl/Cmd + Z` / `Y` undo and redo task changes. Text fields keep their own undo.
+- Right-click emits `@context-menu(task, event)`, so the menu stays in your app. Without a listener, the browser menu opens.
+
+## Working calendar
+
+```vue-html
+<Gantt
+  v-model:data="tasks"
+  :calendar="{
+    workingDays: [1, 2, 3, 4, 5],
+    shifts: [{ start: '08:00', end: '17:00' }],
+    holidays: ['2026-10-29'],
+  }"
+/>
+```
+
+Non-working days are striped on the timeline. Drag snap respects `snap` and working time when possible.
+
+## Props
+
+### Data
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `v-model:data` | `GanttTask[]` (`id`, `name`, `start` and `end` are required) | — |
+| `default-tasks` | `GanttTask[]` (uncontrolled initial tasks) | — |
+| `resources` | `GanttResource[]` | — |
+| `dependencies` | `{ fromId; toId; type?: "FS" \| "SS" \| "FF" \| "SF"; lagMs?: number }[]` | — |
+| `columns` | `GanttColumn[]` (left panel) | name and status |
+| `calendar` | `{ workingDays?; shifts?; holidays?; resourceCalendars? }` | Monday to Friday |
+| `pagination` | `{ totalRecords; perPage; currentPage?; onChange? }` | — |
+| `loading` | `boolean` | `false` |
+| `empty-text` | `string` | — |
+
+### View
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `title` / `description` | `string` | — |
+| `start-date` / `end-date` | `string \| Date \| number` | range of the tasks |
+| `v-model:zoom` / `default-zoom` | `"hour" \| "4hour" \| "day" \| "week" \| "month" \| "quarter"` | `"day"` |
+| `view-mode` | `"task" \| "resource"` | `"task"` |
+| `density` | `"compact" \| "comfortable" \| "spacious"` | `"comfortable"` |
+| `snap` | `"none" \| "15min" \| "30min" \| "1hour" \| "day"` | `"15min"` |
+| `min-duration-ms` | `number` | `900000` |
+| `show-toolbar` / `show-today` / `show-dependencies` | `boolean` | `true` |
+| `show-planned` / `show-actual` / `show-progress` | `boolean` | `true` |
+| `show-critical-path` | `boolean` | `false` |
+| `theme` | `GanttTheme` (task, dependency, grid and progress colors) | — |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+
+### Selection, filters and events
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `v-model:selected-ids` / `default-selected-ids` | `(string \| number)[]` | — |
+| `v-model:filters` | `{ statuses?; resourceIds?; priorities?; criticalOnly?; query? }` | — |
+| `v-model:search-query` | `string` | — |
+| `@task-click` / `@task-double-click` | `(task, event) => void` | — |
+| `@task-change` / `@task-move` / `@task-resize` | `({ task, previous, reason }) => void` | — |
+| `@selection-change` | `({ selectedIds, tasks }) => void` | — |
+| `@resource-change` | `(task, resourceId) => void` | — |
+| `@context-menu` | `(task \| null, event) => void` | — |
+| `@date-range-change` | `({ start, end }) => void`, on Fit | — |
+
+### Slots
+
+| Slot | Scope | Content |
+| --- | --- | --- |
+| `header` | — | Replaces the toolbar |
+| `task` | `{ bar }` | A whole task bar. Draw it with SVG elements |
+| `task-content` | `{ bar }` | The text in a task bar, as SVG |
+| `milestone` | `{ bar }` | A milestone, as SVG |
+| `dependency` | `{ path }` | A dependency line, as SVG |
+| `resource-row` | `{ row }` | A row of the left panel |
+| `tooltip` | `{ task }` | The tooltip of a task |
+
+`bar` carries the position (`x`, `y`, `width`, `height`), the `color` and the `task`.

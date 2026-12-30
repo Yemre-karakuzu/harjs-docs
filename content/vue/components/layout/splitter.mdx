@@ -1,0 +1,184 @@
+---
+title: Splitter
+description: Divide an area into panels that users resize by dragging the handle between them.
+---
+
+Put `Splitter.Panel` elements inside a `Splitter`; the handles between them are added for you. Limits and starting sizes belong to each panel's `config`, and everything about the handles is under the Splitter's own `config`.
+
+## Import
+
+```vue
+<script setup lang="ts">
+import { Splitter } from "@harjs/vue-ui";
+</script>
+
+<template>
+  <Splitter style="height: 240px">
+    <Splitter.Panel :config="{ defaultSize: 30, minSize: 20 }">A</Splitter.Panel>
+    <Splitter.Panel>B</Splitter.Panel>
+  </Splitter>
+</template>
+```
+
+## Usage
+
+Panels without a `defaultSize` share the free space equally. The Splitter fills its parent, so give it or its parent a height.
+
+<Example file="layout/splitter/basic" />
+
+## Examples
+
+### Vertical
+
+`orientation="vertical"` stacks the panels.
+
+<Example file="layout/splitter/vertical" />
+
+### Multiple panels
+
+When a panel reaches its limit, dragging continues with the next one.
+
+<Example file="layout/splitter/multiple" />
+
+### Minimum and maximum size
+
+`config.minSize` and `config.maxSize` limit a panel. The first panel's maximum of 60% also keeps the second one at 40% or more.
+
+<Example file="layout/splitter/limits" />
+
+### CSS units
+
+A number is a percentage. Sizes also accept `px`, `rem`, `vw` and `vh`. A panel sized with one of these keeps its size when the container resizes, and the other panels absorb the change.
+
+<Example file="layout/splitter/units" />
+
+### Collapsible
+
+With `config.collapsible`, a panel dragged halfway past its `minSize` snaps to `collapsedSize`, which is `0` by default. `@collapse` on the panel reports the change. In a component inside the Splitter, `useSplitter` also tells which panels are collapsed and can `collapse`, `expand` or `toggle` them by their order.
+
+<Example file="layout/splitter/collapsible" />
+
+### Controlled
+
+Bind the sizes with `v-model:sizes`. They follow the order of the panels on screen.
+
+<Example file="layout/splitter/controlled" />
+
+### Nested
+
+Use `variant="borderless"` on the inner Splitter so its border does not double.
+
+<Example file="layout/splitter/nested" />
+
+### Handle
+
+`config.handle` hides the line or the grip, or replaces the grip with your own icon, created with `h()`.
+
+<Example file="layout/splitter/handle" />
+
+### Colors
+
+`color` paints the handle while it is hovered, focused or dragged.
+
+<Example file="layout/splitter/colors" />
+
+### Disabled
+
+`config.resizable: false` turns off the handles next to a panel. `disabled` turns off every handle in the Splitter.
+
+<Example file="layout/splitter/disabled" />
+
+### Reset on double click
+
+With `config.resetOnDoubleClick`, double-clicking a handle returns all panels to their `defaultSize`.
+
+<Example file="layout/splitter/reset" />
+
+### Remembering sizes
+
+Save the sizes on `@resize-end`, which fires once per drag, and pass them back through `v-model:sizes`.
+
+<Example file="layout/splitter/storage" />
+
+### Showing and hiding panels
+
+Render a panel with `v-if` and give each panel a `key`. The others fill its place, and it comes back in proportion to its previous size.
+
+<Example file="layout/splitter/conditional" />
+
+### Adding and removing panels
+
+Give each panel a stable `key` so the remaining ones keep their proportions.
+
+<Example file="layout/splitter/dynamic" />
+
+### Workspace
+
+Nested Splitters with a file tree and a collapsible bottom panel.
+
+<Example file="layout/splitter/workspace" />
+
+## Accessibility
+
+Each handle is a focusable `separator` that exposes the size and limits of the panel before it. Its name comes from the locale; change it with `config.texts.handle`. The content of a panel collapsed to `0` leaves the tab order.
+
+| Key | Action |
+| --- | --- |
+| `←` `→` or `↑` `↓` | Move the handle by `config.keyboardStep` |
+| `Shift` + arrow | Move it ten times as far |
+| `Home` `End` | Shrink or grow the panel before the handle to its limit |
+| `Enter` | Collapse or expand the collapsible panel next to the handle |
+
+## Best practices
+
+- Set a `minSize` wherever a panel's content becomes unreadable when narrow.
+- Give a collapsible panel a `minSize`. Without one there is no point to snap from.
+- With fewer or more panels on screen, `sizes` changes length too. Keep that in mind when you store it.
+
+## Props
+
+### Splitter
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `variant` | `"outlined" \| "borderless"` | `"outlined"` |
+| `color` | `Color` | `"primary"` |
+| `border` | `{ radius }` | `{ radius: "8" }` |
+| `disabled` | `boolean` | `false` |
+| `v-model:sizes` | `SplitterSize[]` | — |
+| `@resize-start` | `(sizes: SplitterSize[]) => void` | — |
+| `@resize-end` | `(sizes: SplitterSize[]) => void` | — |
+| `config.handle.line` | `boolean` | `true` |
+| `config.handle.grip` | `boolean \| VNode` | `true` |
+| `config.keyboardStep` | `SplitterSize` | `1` |
+| `config.resetOnDoubleClick` | `boolean` | `false` |
+| `config.texts.handle` | `string \| ((index: number) => string)` | from locale |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+
+`SplitterSize` is a number (percentage) or a string such as `"25%"`, `"240px"`, `"15rem"`, `"20vw"` or `"30vh"`.
+
+| Slot | Content |
+| --- | --- |
+| `default` | `Splitter.Panel` elements |
+
+### Splitter.Panel
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `@collapse` | `(collapsed: boolean) => void` | — |
+| `config.defaultSize` | `SplitterSize` | equal share |
+| `config.minSize` | `SplitterSize` | `0` |
+| `config.maxSize` | `SplitterSize` | `100` |
+| `config.collapsible` | `boolean` | `false` |
+| `config.collapsedSize` | `SplitterSize` | `0` |
+| `config.resizable` | `boolean` | `true` |
+
+### useSplitter
+
+| Field | Type |
+| --- | --- |
+| `sizes` | `Ref<SplitterSize[]>` |
+| `collapsed` | `Ref<boolean[]>` |
+| `collapse` `expand` `toggle` | `(index: number) => void` |
+| `reset` | `() => void` |

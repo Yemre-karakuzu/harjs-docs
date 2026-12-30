@@ -1,0 +1,86 @@
+---
+title: Diagram
+description: A node-and-edge canvas with pan, zoom, and optional editing.
+---
+
+Pass `nodes` with positions and `edges` that connect ports. Put text or a VNode in `data`, or draw the node in the `node` slot. Nodes size to their content. Built-in classes: `node-box` + `node-box-icon` for labeled cards, `node-shape` for compact color blocks. Clicking a node without dragging emits `@node-click`. `v-model:nodes` and `v-model:edges` receive the next lists when the canvas edits itself.
+
+Interaction lives on `config`. Defaults are all on. Set `readOnly` for a display canvas, or turn individual flags off. Pan and zoom always stay available.
+
+## Import
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { Diagram } from "@harjs/vue-ui";
+
+const nodes = ref([
+  { id: "a", position: { x: 40, y: 40 }, data: "Start" },
+  { id: "b", position: { x: 240, y: 40 }, data: "End" },
+]);
+const edges = ref([
+  { id: "a-b", from: { id: "a", port: "right" as const }, to: { id: "b", port: "left" as const } },
+]);
+</script>
+
+<template>
+  <Diagram v-model:nodes="nodes" v-model:edges="edges" @node-click="(node) => console.log(node.id)" />
+  <Diagram :nodes="nodes" :edges="edges" :config="{ readOnly: true }" />
+</template>
+```
+
+## Usage
+
+The default canvas can move nodes, draw edges from ports, drop a port on empty canvas to add a node, and grab a wire to reconnect or disconnect.
+
+<Example file="data-display/diagram/basic" />
+
+## Examples
+
+### Read only
+
+`config.readOnly` hides ports and locks nodes and wires. Pan and zoom still work.
+
+<Example file="data-display/diagram/read-only" />
+
+### Connect
+
+Drag a **port** onto another port to add an edge. Grab a wire near either end to reconnect it, or drop it on empty canvas to remove it. Dropping a port on empty canvas does not add a node (`creatable` is off).
+
+<Example file="data-display/diagram/connect" />
+
+### Disconnect
+
+Ports are hidden. Grab a **wire** near either end and drop it on another port to reconnect, or drop it on empty canvas to remove it.
+
+<Example file="data-display/diagram/disconnect" />
+
+### With DnD
+
+Keep a reorderable queue beside the canvas. Drag items in the right rail. `DnD` writes the new order through `v-model:data`.
+
+<Example file="data-display/diagram/with-dnd" />
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `v-model:nodes` | `{ id: string \| number; position: { x: number; y: number }; data: VNodeChild }[]` | — |
+| `v-model:edges` | `{ id: string \| number; from: { id; port }; to: { id; port } }[]` | — |
+| `@node-click` | `(node, event) => void` | — |
+| `config.color` | `string` | — |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+| `config.readOnly` | `boolean` | — |
+| `config.draggable` | `boolean` | `true` |
+| `config.connectable` | `boolean` | `true` |
+| `config.creatable` | `boolean` | `true` |
+| `config.reconnectable` | `boolean` | `true` |
+| `config.disconnectable` | `boolean` | `true` |
+
+`nodes` and `edges` are required. Edge `port` is `"top" \| "right" \| "bottom" \| "left"`. `readOnly` turns the other interaction flags off. `disconnectable` only applies when `reconnectable` is on. A node added by dropping a port has a plain text `data`, so the list can be saved as JSON.
+
+### Slots
+
+| Slot | Scope | Content |
+| --- | --- | --- |
+| `node` | `{ node }` | The content of the node. It wins over `data` |

@@ -1,0 +1,117 @@
+---
+title: Pagination
+description: Page through a dataset. Use it under a table or a list, not as a breadcrumb or a wizard.
+---
+
+Pagination is controlled data navigation. Bind the page with `v-model`, the page size with `v-model:per-page`, and pass `total-records`. It does not fetch, route, or store the page; the parent is the source of truth.
+
+Table already prints “Showing x to y of z” in its footer, so Table turns Pagination’s own total off. Standalone Pagination shows the range by default.
+
+Breadcrumb is the page trail. Menu is app navigation. Steps and Wizard are process flows.
+
+## Import
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { Pagination } from "@harjs/vue-ui";
+
+const page = ref(1);
+const perPage = ref(10);
+
+const load = (nextPage: number, nextSize: number) => {
+  // Fetch the records of this page
+};
+</script>
+
+<template>
+  <Pagination v-model="page" v-model:per-page="perPage" :total-records="250" @change="load" />
+</template>
+```
+
+## Usage
+
+`v-model` and `total-records` are required. The page size falls back to `ConfigProvider` (`5` without a provider). Changing the size returns to page 1. `@change` fires once per change with both values, so use it to load data.
+
+<Example file="navigation/pagination/basic" />
+
+## Many pages
+
+The range is a fixed window: first page, last page, and siblings around the current page. Extra pages collapse to an ellipsis. Ten thousand pages still render a handful of buttons.
+
+<Example file="navigation/pagination/many" />
+
+## Total records
+
+Pagination shows `21–30 of 250`. The last page clips to the real end (`91–95 of 95`). All shows `1–95 of 95`. Zero records shows “No results” and hides the pager.
+
+<Example file="navigation/pagination/total" />
+
+## Page size
+
+Options are **5, 10, 15, 50, 75, 100**, plus **All**. The compact button next to the label opens the list and stays in sync when `per-page` changes. A size outside the list, such as `20`, is added to it.
+
+<Example file="navigation/pagination/page-size" />
+
+## Quick jump
+
+`show-quick-jumper` adds **Page [n] of N**. Enter submits. Escape and blur restore the current page. Invalid values (`0`, `abc`, out of range) change nothing.
+
+<Example file="navigation/pagination/quick-jump" />
+
+## Controlled pagination
+
+The parent owns the page and the page size. If it keeps the old values, the bar does not move.
+
+<Example file="navigation/pagination/playground" />
+
+## Loading
+
+`loading` blocks clicks, dims the bar, and sets `aria-busy`. Layout does not shift.
+
+<Example file="navigation/pagination/loading" />
+
+## Empty and single page
+
+Zero records: “No results”, no pager. One page: page size and total only — first/prev/next/last stay hidden.
+
+<Example file="navigation/pagination/empty" />
+
+<Example file="navigation/pagination/single" />
+
+## Responsive
+
+Below 768px the page-size label hides. Below 576px the pager collapses to **previous · current / total · next**. Hit targets stay at 32px. No JS breakpoint.
+
+<Example file="navigation/pagination/responsive" />
+
+## Accessibility
+
+The root is `<nav>` with a translated label. First, previous, next, last, and page buttons have translated `aria-label`s. The current page is `aria-current="page"`. Tab, Enter, and Space use `Button`. Arrow Left/Right on a pager button move one page. The page-size button opens a listbox: Arrow keys, Home and End move, Enter or Space selects, Escape closes and returns focus. Disabled controls use the native `disabled` attribute. `prefers-reduced-motion: reduce` turns off hover transitions.
+
+<Example file="navigation/pagination/keyboard" />
+
+## Best practices
+
+- Keep the page and the page size in the parent.
+- Bind `per-page` so the page-size button matches the size you query with.
+- Reset to page 1 in the parent when filters change. Pagination will follow.
+- Turn `show-quick-jumper` on when the page count is large.
+- Prefer **All** only when the full set can render.
+- Do not replace a breadcrumb or a wizard with Pagination.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `v-model` (`model-value`) | `number` | — | Active page. 1-based. |
+| `total-records` | `number` | — | Total rows in the set. |
+| `v-model:per-page` | `number` | `perPage` of `ConfigProvider` (`5`) | Page size. The page-size button stays in sync when this changes. |
+| `@change` | `(page: number, perPage: number) => void` | — | Fires on page or size change. Size change always sends page `1`. |
+| `show-total` | `boolean` | `true` | Record range (`21–30 of 250`). Table and Gantt set this `false`. |
+| `show-quick-jumper` | `boolean` | `false` | Direct page input. |
+| `show-first-last` | `boolean` | `true` | First and last page buttons. |
+| `loading` | `boolean` | `false` | Disables controls. No layout shift. |
+| `locale` | `Intl.LocalesArgument` | `"tr"` | `tr` / `en` copy. |
+
+`class`, `style` and other attributes go to the root element.

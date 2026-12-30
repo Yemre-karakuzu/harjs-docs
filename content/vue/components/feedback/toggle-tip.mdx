@@ -1,0 +1,149 @@
+---
+title: Toggle Tip
+description: A short explanation that opens on click. Looks like a tooltip, works like a popover.
+---
+
+`ToggleTip` shows a small panel when its trigger is clicked, so it also works on touch screens, where nothing can be hovered. Pass the text to `content`. With an empty default slot it renders an info button; everything else is set under `config`.
+
+## Import
+
+```vue
+<script setup lang="ts">
+import { ToggleTip } from "@harjs/vue-ui";
+</script>
+
+<template>
+  <ToggleTip content="Prices include VAT." />
+</template>
+```
+
+## Usage
+
+The info button opens the panel. Clicking it again, clicking outside or pressing Escape closes it.
+
+<Example file="feedback/toggle-tip/basic" />
+
+## Examples
+
+### Custom trigger
+
+Put a button in the default slot to use it as the trigger.
+
+<Example file="feedback/toggle-tip/trigger" />
+
+### Sizes
+
+`size` sets the panel and the default info button. Give your own trigger the same size.
+
+<Example file="feedback/toggle-tip/sizes" />
+
+### Directions
+
+`config.direction` is the preferred side. The panel opens on another side when that one does not fit.
+
+<Example file="feedback/toggle-tip/directions" />
+
+### Arrow
+
+`config.arrow` adds an arrow that points to the trigger.
+
+<Example file="feedback/toggle-tip/arrow" />
+
+### Gap
+
+`config.gap` sets the distance to the trigger in pixels.
+
+<Example file="feedback/toggle-tip/gap" />
+
+### Rich content
+
+The `content` slot takes anything, including buttons and links.
+
+<Example file="feedback/toggle-tip/rich-content" />
+
+### Controlled
+
+Use `v-model:open` to control the panel from outside.
+
+<Example file="feedback/toggle-tip/controlled" />
+
+### Close on Escape
+
+With `config.close.escape: false`, Escape leaves the panel open.
+
+<Example file="feedback/toggle-tip/close-on-escape" />
+
+### Close on outside click
+
+With `config.close.outside: false`, the rest of the page can be used while the panel stays open.
+
+<Example file="feedback/toggle-tip/close-on-outside" />
+
+### Focus
+
+Focus moves into the panel when it opens. Turn this off with `config.focus.auto`.
+
+<Example file="feedback/toggle-tip/focus" />
+
+### Icon
+
+`config.icon`, created with `h()`, replaces the icon of the info button, and `config.texts.trigger` its accessible name.
+
+<Example file="feedback/toggle-tip/icon" />
+
+### Form field
+
+An `xs` tip next to a label.
+
+<Example file="feedback/toggle-tip/form" />
+
+### In a modal
+
+Escape closes only the tip; the modal stays open.
+
+<Example file="feedback/toggle-tip/modal" />
+
+## Accessibility
+
+The panel is a non-modal `role="dialog"`, and the trigger gets `aria-expanded`, `aria-haspopup` and `aria-controls`. Plain text content is read out when the panel opens. Name the panel with `aria-label` or `config.texts.panel`.
+
+| Key | Action |
+| --- | --- |
+| `Enter` `Space` | Open or close the panel from the trigger |
+| `Escape` | Close the panel and return focus to the trigger |
+| `Tab` | Move through the panel, then on to what follows the trigger |
+| `Shift + Tab` | Go back from the panel to the trigger |
+
+## Best practices
+
+- Use a `ToggleTip` for help people need to read on any device, and a `Tooltip` for a hint that only repeats or names a control.
+- Use a `Popover` when the panel needs a title or a confirm action.
+- The trigger must be focusable. Use a `Button`, not plain text.
+- Keep `config.focus.auto` on for important content, so that screen readers announce it.
+
+## Props
+
+Other attributes, such as `class`, `style` and `aria-label`, are passed to the panel.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `content` | `VNodeChild` | — |
+| `size` | `"xs" \| "sm" \| "md" \| "lg"` | `"md"` |
+| `v-model:open` | `boolean` | — |
+| `default-open` | `boolean` | `false` |
+| `config.direction` | `"top" \| "right" \| "bottom" \| "left"` | `"top"` |
+| `config.arrow` | `boolean` | `false` |
+| `config.gap` | `number` | `8` |
+| `config.close.escape` | `boolean` | `true` |
+| `config.close.outside` | `boolean` | `true` |
+| `config.focus.auto` | `boolean` | `true` |
+| `config.focus.restore` | `boolean` | `true` |
+| `config.icon` | `VNode` | info icon |
+| `config.texts.trigger` | `string` | from locale |
+| `config.texts.panel` | `string` | from locale |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+
+| Slot | Content |
+| --- | --- |
+| `default` | Trigger. Leave it empty for the info button. |
+| `content` | Panel content. Replaces the `content` prop. |
