@@ -7,16 +7,22 @@ import type { Icons } from "@harjs/react-ui/types";
 
 const ICON_NAMES = Object.keys(ICON_PATHS).sort() as Icons[];
 
-// Foundations → Icons: kütüphanedeki tüm Phosphor (regular) ikonları, ada göre aranabilir.
+// Foundations → Icons: kütüphanedeki Phosphor (regular) ikonları, ada göre aranabilir. `names` verilmezse hepsi listelenir.
 /** `code`, tıklanınca kopyalanacak metindir; `{name}` yerine ikon adı gelir. */
-export function IconGallery({ code = '<Icon icon="{name}" />' }: { code?: string }) {
+export function IconGallery({
+  names = ICON_NAMES,
+  code = '<Icon icon="{name}" />',
+}: {
+  names?: Icons[];
+  code?: string;
+}) {
   const [query, setQuery] = useState("");
   const [copied, setCopied] = useState<string | null>(null);
 
   const visible = useMemo(() => {
     const text = query.trim().toLocaleLowerCase("en");
-    return text ? ICON_NAMES.filter((name) => name.toLocaleLowerCase("en").includes(text)) : ICON_NAMES;
-  }, [query]);
+    return text ? names.filter((name) => name.toLocaleLowerCase("en").includes(text)) : names;
+  }, [names, query]);
 
   const handleCopy = async (name: string) => {
     try {
@@ -34,7 +40,7 @@ export function IconGallery({ code = '<Icon icon="{name}" />' }: { code?: string
         size="sm"
         value={query}
         onChange={setQuery}
-        placeholder={`Search ${ICON_NAMES.length} icons`}
+        placeholder={`Search ${names.length} icons`}
         aria-label="Search icons"
         config={{ locale: "en" }}
       />

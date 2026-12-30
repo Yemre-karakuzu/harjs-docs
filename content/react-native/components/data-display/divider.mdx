@@ -1,0 +1,45 @@
+---
+title: Divider
+description: A rule for separating content, with an optional label.
+---
+
+Divider is a thin line between two blocks. Pass children for a label, or `orientation="vertical"` in a row.
+
+## Import
+
+```tsx
+import { Divider } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+<Example file="data-display/divider/basic" />
+
+## Examples
+
+### Variants
+
+`fade` softens both ends of the line.
+
+<Example file="data-display/divider/variants" />
+
+### Label position
+
+<Example file="data-display/divider/align" />
+
+### Vertical
+
+A vertical divider fills the height of its row.
+
+<Example file="data-display/divider/vertical" />
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `variant` | `"solid" \| "dashed" \| "fade"` | `"solid"` |
+| `align` | `"start" \| "center" \| "end"` | `"center"` |
+| `color` | [`Color`](/docs/react-native#shared-types) | `"gray"` |
+| `config.margin` | `ViewStyle["margin"]` | `24` above and below, `16` beside a vertical line |
+| `style` | `StyleProp<ViewStyle>` | — |

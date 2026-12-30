@@ -1,0 +1,110 @@
+---
+title: Checkbox
+description: Toggle a single option, group related choices, or select a card.
+---
+
+Checkbox turns an option on or off. Control it with `checked` and `onChange`, or set `defaultChecked` and let it keep its own state. `onChange` receives the new state, not an event. `Checkbox.Group` and `Checkbox.Card` come with the same import.
+
+## Import
+
+```tsx
+import { Checkbox } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+The label is part of the touch area.
+
+<Example file="form/checkbox/basic" />
+
+## Examples
+
+### Sizes
+
+<Example file="form/checkbox/sizes" />
+
+### Variants
+
+<Example file="form/checkbox/variants" />
+
+### Partial selection
+
+`indeterminate` shows a dash when only some of the related options are on. It has no effect while `checked` is `true`.
+
+<Example file="form/checkbox/indeterminate" />
+
+### Disabled
+
+<Example file="form/checkbox/disabled" />
+
+### Validation
+
+`validation.text` shows an error message and paints the control red. Clear it when the value is valid.
+
+<Example file="form/checkbox/validation" />
+
+## Checkbox.Group
+
+`Checkbox.Group` lays out its children and passes `color`, `size`, `variant`, `border`, `upperCase` and `disabled` to them. A child keeps its own value when both are set. `columns` splits the options into equal columns, and `validation` paints every option red with one message under the group.
+
+<Example file="form/checkbox/group" />
+
+## Checkbox.Card
+
+The whole card is the touch area. By default it is neutral with the checkbox on the left; with an `icon`, the checkbox moves to the top corner.
+
+<Example file="form/checkbox/card" />
+
+## Accessibility
+
+- The checkbox is announced with its label, state and description.
+- Without a visible `label`, pass an `accessibilityLabel`.
+- Small boxes keep their size on screen but accept touches in a 44 point area.
+
+## Props
+
+### Checkbox
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `checked` | `boolean` | — |
+| `defaultChecked` | `boolean` | `false` |
+| `onChange` | `(checked: boolean) => void` | — |
+| `label` | `string` | — |
+| `description` | `string` | — |
+| `indeterminate` | `boolean` | `false` |
+| `variant` | `"filled" \| "outlined" \| "dashed" \| "surface" \| "surface-borderless" \| "borderless"` | `"filled"` |
+| `color` | [`Color`](/docs/react-native#shared-types) | `"primary"` |
+| `size` | `"xs" \| "sm" \| "md"` | `"sm"` |
+| `border.radius` | [`BorderRadiuses`](/docs/react-native#shared-types) | `"4"` |
+| `upperCase` | `boolean` | `false` |
+| `validation` | `{ text?: string }` | — |
+| `disabled` | `boolean` | `false` |
+| `style` | `StyleProp<ViewStyle>` | — |
+
+### Checkbox.Group
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `title` | `string` | — |
+| `columns` | `number` | — |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` |
+| `validation` | `{ text?: string }` | — |
+| `variant`, `color`, `size`, `border`, `upperCase`, `disabled` | same as Checkbox | — |
+| `style` | `StyleProp<ViewStyle>` | — |
+
+### Checkbox.Card
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `checked`, `defaultChecked`, `onChange` | same as Checkbox | — |
+| `title` | `string` | — |
+| `description` | `string` | — |
+| `icon` | `ReactElement` | — |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` |
+| `variant` | same as Checkbox | `"outlined"` |
+| `color` | [`Color`](/docs/react-native#shared-types) | `"white"` (neutral) |
+| `size` | `"xs" \| "sm" \| "md"` | `"sm"` |
+| `border.radius` | [`BorderRadiuses`](/docs/react-native#shared-types) | `"6"` |
+| `validation` | `{ text?: string }` | — |
+| `disabled` | `boolean` | `false` |

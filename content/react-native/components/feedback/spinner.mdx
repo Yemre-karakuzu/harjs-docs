@@ -1,0 +1,40 @@
+---
+title: Spinner
+description: Show that something is loading.
+---
+
+Spinner is a small rotating ring for short waits.
+
+## Import
+
+```tsx
+import { Spinner } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+<Example file="feedback/spinner/basic" />
+
+## Examples
+
+### Sizes
+
+<Example file="feedback/spinner/sizes" />
+
+### Status
+
+<Example file="feedback/spinner/status" />
+
+## Accessibility
+
+Screen readers announce `label` and the busy state. Pass an empty `label` when nearby text already says that content is loading. The ring stops rotating when the device reduces motion.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"` | `"md"` |
+| `status` | `"primary" \| "secondary" \| "success" \| "danger" \| "warning" \| "information"` | `"primary"` |
+| `label` | `string` | `"Loading"` |
+
+Other props go to the underlying `View`.
