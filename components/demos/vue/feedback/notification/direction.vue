@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Button, Notification } from "@harjs/vue-ui";
+import { Button, GridSystem, Notification } from "@harjs/vue-ui";
+
+const { Flex } = GridSystem;
 
 const directions = ["top-left", "top-right", "bottom-left", "bottom-right"] as const;
 type Direction = (typeof directions)[number];
@@ -15,7 +17,7 @@ function show(next: Direction) {
 </script>
 
 <template>
-  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12)">
+  <Flex flex-wrap="wrap" align-items="center" gap="var(--space-8)">
     <Button
       v-for="item in directions"
       :key="item"
@@ -32,5 +34,5 @@ function show(next: Direction) {
       :direction="direction"
       :trigger="trigger"
     />
-  </div>
+  </Flex>
 </template>

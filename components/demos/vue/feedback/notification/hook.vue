@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { Button, useNotification } from "@harjs/vue-ui";
+import { Button, GridSystem, useNotification } from "@harjs/vue-ui";
+
+const { Flex } = GridSystem;
 
 const notification = useNotification();
 </script>
 
 <template>
-  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12)">
+  <Flex flex-wrap="wrap" align-items="center" gap="var(--space-8)">
     <Button
       variant="outlined"
       color="primary"
@@ -21,5 +23,5 @@ const notification = useNotification();
       Error
     </Button>
     <Button variant="outlined" color="primary" @click="notification.warning('Contracts drifted')">Warning</Button>
-  </div>
+  </Flex>
 </template>
