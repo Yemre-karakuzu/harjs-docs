@@ -1,0 +1,59 @@
+---
+title: Segmented Control
+description: Chooses one value from a small group of related options.
+---
+
+Segmented Control changes a setting in the same context, such as the period of a chart. Use it for two to five short options. To move between panels, use [Tabs](/docs/react-native/components/data-display/tabs).
+
+## Import
+
+```tsx
+import { SegmentedControl } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+The selected surface slides to the new option over 200ms.
+
+<Example file="form/segmented-control/basic" />
+
+## Examples
+
+### Icons
+
+Options can hold text, an icon, or both. Give icon-only options an `accessibilityLabel`.
+
+<Example file="form/segmented-control/icons" />
+
+### Sizes and disabled
+
+Sm is 36 and Md is 44 points high. Disable one option with `disabled` on it, or the whole control with the `disabled` prop.
+
+<Example file="form/segmented-control/sizes" />
+
+## Accessibility
+
+- The control is announced as a radio group; name it with `accessibilityLabel`.
+- When the device reduces motion, the surface moves at once.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `options` | `SegmentedControlOption[]` | — |
+| `value` | `string` | — |
+| `defaultValue` | `string` | first enabled option |
+| `onChange` | `(value: string) => void` | — |
+| `size` | `"sm" \| "md"` | `"md"` |
+| `disabled` | `boolean` | `false` |
+| `style` | `StyleProp<ViewStyle>` | — |
+
+### SegmentedControlOption
+
+| Field | Type |
+| --- | --- |
+| `value` | `string` |
+| `label` | `ReactNode` |
+| `icon` | `ReactElement` |
+| `disabled` | `boolean` |
+| `accessibilityLabel` | `string` |

@@ -34,7 +34,8 @@ const config = {
     // .web uzantılı dosyalarda tutar
     config.resolve.alias = {
       ...config.resolve.alias,
-      "react-native$": "react-native-web",
+      "react-native$": path.join(import.meta.dirname, "lib/native/react-native.tsx"),
+      "react-native-safe-area-context$": path.join(import.meta.dirname, "lib/native/safe-area.tsx"),
       "@react-native/assets-registry/registry$": "react-native-web/dist/modules/AssetRegistry",
     };
     config.resolve.extensions = [".web.js", ".web.tsx", ".web.ts", ...config.resolve.extensions];

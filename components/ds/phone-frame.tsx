@@ -1,10 +1,16 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useState, type ReactNode } from "react";
+import { PhoneScreenContext } from "@/components/ds/phone-screen";
 
 /** React Native örneklerini telefon ekranında gösterir: durum çubuğu, ekran başlığı ve ana ekran çizgisi. */
 export function PhoneFrame({ title, children }: { title?: string; children: ReactNode }) {
+  // states
+  const [screen, setScreen] = useState<HTMLElement | null>(null);
+
   return (
     <div className="phone">
-      <div className="phone-screen">
+      <div ref={setScreen} className="phone-screen">
         <div className="phone-status" aria-hidden>
           <span>9:41</span>
           <span className="phone-island" />
@@ -15,7 +21,9 @@ export function PhoneFrame({ title, children }: { title?: string; children: Reac
             {title}
           </div>
         ) : null}
-        <div className="phone-content">{children}</div>
+        <div className="phone-content">
+          <PhoneScreenContext.Provider value={screen}>{children}</PhoneScreenContext.Provider>
+        </div>
         <div className="phone-home" aria-hidden />
       </div>
     </div>

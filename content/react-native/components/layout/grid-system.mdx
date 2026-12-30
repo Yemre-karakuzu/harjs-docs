@@ -1,0 +1,90 @@
+---
+title: Grid System
+description: Flex, Grid, a 12-column row, and a one-line box for clustered actions.
+---
+
+Import `GridSystem` once and take the parts you need. `Row` and `Column` split the width into twelve. `Grid` places items in equal or weighted columns. `Flex` is a flex container, and `Box` lines up a few actions.
+
+## Import
+
+```tsx
+import { GridSystem } from "@harjs/react-native-ui";
+
+const { Row, Column, Grid, Flex, Box } = GridSystem;
+```
+
+## Usage
+
+`size` is `1` to `12`, or a value per breakpoint of the window width. A column without `size` shares the free space, and takes the full width on phones.
+
+<Example file="layout/grid-system/basic" />
+
+| Breakpoint | Window width |
+| --- | --- |
+| `xs` | below 576 |
+| `sm` | from 576 |
+| `md` | from 768 |
+| `lg` | from 992 |
+| `xl` | from 1200 |
+
+## Examples
+
+### Grid
+
+`columns` is a number, or shares such as `"1fr 2fr"`. `Grid.Item` spans several columns with `colSpan`; `"full"` takes the whole row. There is no `rowSpan` in React Native.
+
+<Example file="layout/grid-system/grid" />
+
+### Flex
+
+Flex properties are given as props.
+
+<Example file="layout/grid-system/flex" />
+
+### Box
+
+<Example file="layout/grid-system/box" />
+
+## Props
+
+Every part also takes `style` and the other `View` props.
+
+### Column
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `1` to `12`, or `{ xs?, sm?, md?, lg?, xl? }` | — |
+| `align` | `"left" \| "center" \| "right"` | — |
+
+### Grid
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `columns` | `number \| string` | `1` |
+| `gap` | `number` | `0` |
+| `rowGap`, `columnGap` | `number` | `gap` |
+| `alignItems` | `ViewStyle["alignItems"]` | `"stretch"` |
+| `width`, `height` | `DimensionValue` | — |
+
+### Grid.Item
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `colSpan` | `number \| "full"` | `1` |
+
+### Flex
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `flexDirection` | `ViewStyle["flexDirection"]` | `"row"` |
+| `flexWrap` | `ViewStyle["flexWrap"]` | `"nowrap"` |
+| `justifyContent` | `ViewStyle["justifyContent"]` | `"flex-start"` |
+| `alignItems` | `ViewStyle["alignItems"]` | `"stretch"` |
+| `alignContent`, `alignSelf`, `flex`, `flexGrow`, `flexShrink`, `flexBasis`, `gap`, `rowGap`, `columnGap`, `width`, `height` | same as `ViewStyle` | — |
+
+### Box
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `direction` | `"flex-start" \| "center" \| "flex-end"` | `"flex-start"` |
+| `gap` | `number \| string` | `8` |

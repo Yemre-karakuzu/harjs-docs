@@ -1,0 +1,94 @@
+---
+title: Radio
+description: Select a single option from a group, or pick a card.
+---
+
+Radio picks one option from a set. Give each option a `value` and let `Radio.Group` hold the selection with `value` and `onChange`, or with `defaultValue`. `Radio.Group` and `Radio.Card` come with the same import.
+
+## Import
+
+```tsx
+import { Radio } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+<Example file="form/radio/basic" />
+
+## Examples
+
+### Sizes
+
+`orientation="horizontal"` places the options in a row.
+
+<Example file="form/radio/sizes" />
+
+### Disabled
+
+Disable one option, or the whole group with `disabled` on `Radio.Group`.
+
+<Example file="form/radio/disabled" />
+
+### Validation
+
+`validation.text` on the group paints every option red and shows one message under them.
+
+<Example file="form/radio/validation" />
+
+## Radio.Card
+
+The whole card is the touch area. Use it when an option needs an icon or a line of explanation.
+
+<Example file="form/radio/card" />
+
+## Accessibility
+
+- The group is announced as a radio group with its `title`, or with `accessibilityLabel`.
+- Each option is announced with its label, state and description.
+
+## Props
+
+### Radio
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string` | — |
+| `checked` | `boolean` | — |
+| `defaultChecked` | `boolean` | `false` |
+| `onChange` | `(checked: true) => void` | — |
+| `label` | `string` | — |
+| `description` | `string` | — |
+| `variant` | `"filled" \| "outlined" \| "dashed" \| "surface" \| "surface-borderless" \| "borderless"` | `"filled"` |
+| `color` | [`Color`](/docs/react-native#shared-types) | `"primary"` |
+| `size` | `"xs" \| "sm" \| "md"` | `"sm"` |
+| `upperCase` | `boolean` | `false` |
+| `validation` | `{ text?: string }` | — |
+| `disabled` | `boolean` | `false` |
+| `style` | `StyleProp<ViewStyle>` | — |
+
+### Radio.Group
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string` | — |
+| `defaultValue` | `string` | — |
+| `onChange` | `(value: string) => void` | — |
+| `title` | `string` | — |
+| `columns` | `number` | — |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` |
+| `validation` | `{ text?: string }` | — |
+| `variant`, `color`, `size`, `border`, `upperCase`, `disabled` | same as Radio | — |
+
+### Radio.Card
+
+Takes `value`, `checked`, `onChange` and the look of Radio, together with:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `title` | `string` | — |
+| `description` | `string` | — |
+| `icon` | `ReactElement` | — |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` |
+| `variant` | same as Radio | `"outlined"` |
+| `color` | [`Color`](/docs/react-native#shared-types) | `"white"` (neutral) |
+| `border.radius` | [`BorderRadiuses`](/docs/react-native#shared-types) | `"6"` |

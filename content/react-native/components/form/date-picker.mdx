@@ -1,0 +1,73 @@
+---
+title: Date Picker
+description: Select a date, a time, or a date range in a bottom sheet.
+---
+
+Date Picker opens a calendar in a bottom sheet. Values are ISO strings and the time zone is ignored, so the day the user picks is the day you get.
+
+## Import
+
+```tsx
+import { DatePicker } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+`value` accepts `"2026-03-05"` as well as a full ISO string. `onChange` returns a full one, such as `"2026-03-05T00:00:00.000Z"`.
+
+<Example file="form/date-picker/basic" />
+
+## Examples
+
+### Time
+
+`config.isClock` adds a time to the date. `config.isOnlyClock` leaves only the clock and uses `"14:30"` as the value. `config.step.minutes` thins out the minutes.
+
+<Example file="form/date-picker/time" />
+
+### Range
+
+With `multiple`, the value is `{ start, end }`. The end cannot come before the start.
+
+<Example file="form/date-picker/range" />
+
+### Earliest date
+
+Days and times before `min` are disabled. `config.isShortcutButtons: false` hides the shortcuts such as Today.
+
+<Example file="form/date-picker/min" />
+
+### Validation and disabled
+
+<Example file="form/date-picker/states" />
+
+## Accessibility
+
+- The field is announced with its label and the selected date.
+- Days are read with the full date, and the month is announced when it changes.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `multiple` | `boolean` | `false` |
+| `value` | `string`, or `{ start: string; end: string }` with `multiple` | — |
+| `defaultValue` | same as `value` | — |
+| `onChange` | `(value) => void` | — |
+| `min` | `string` | — |
+| `label` | `string` | — |
+| `placeholder` | `string` | — |
+| `required` | `boolean` | `false` |
+| `variant` | same as [Input](/docs/react-native/components/form/input) | `"outlined"` |
+| `color` | [`Color`](/docs/react-native#shared-types) (focus color) | `"gray"` |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"` | `"md"` |
+| `border.radius` | [`BorderRadiuses`](/docs/react-native#shared-types) | `"4"` |
+| `validation` | `{ text?: string }` | — |
+| `readOnly` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `config.isClock` | `boolean` | `false` |
+| `config.isOnlyClock` | `boolean` | `false` |
+| `config.isShortcutButtons` | `boolean` | `true` |
+| `config.step.minutes` | `number` | `1` |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+| `style` | `StyleProp<ViewStyle>` | — |

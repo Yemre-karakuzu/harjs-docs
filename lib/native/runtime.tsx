@@ -24,7 +24,11 @@ export default function NativeRuntime({ code, theme }: { code: string; theme: "l
   return (
     <HarProvider theme={theme}>
       <DocsBrand>
-        <Demo />
+        <NativeUI.LoadingProvider>
+          <NativeUI.NotificationProvider locale="en">
+            <Demo />
+          </NativeUI.NotificationProvider>
+        </NativeUI.LoadingProvider>
       </DocsBrand>
     </HarProvider>
   );
