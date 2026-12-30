@@ -40,6 +40,7 @@ export function ExampleView({
 }: {
   children: ReactNode;
   code: string;
+  /** React'te derlenen örneğin adı, React Native'de telefonun ekran başlığı. */
   name?: string;
   lang?: string;
   /** Code sekmesindeki değişikliğin nasıl derleneceğini belirler. */
@@ -68,6 +69,8 @@ export function ExampleView({
 
   // variables
   const open = view === "code";
+  // Telefon az yer kapladığı için kod yanında durur; dar ekranda sekmelere döner (ds.css → data-split)
+  const split = framework === "react-native";
   const setSource = setSourceState;
 
   // methods
@@ -119,7 +122,7 @@ export function ExampleView({
         framework === "vue"
           ? compileLiveVueDemo(source)
           : framework === "react-native"
-            ? compileLiveNativeDemo(source)
+            ? compileLiveNativeDemo(source, name)
             : // React örneklerinin kapsamı tüm kütüphaneyi içerir; Vue sayfaları indirmesin diye ayrı yüklenir
             import("@/lib/live-demo").then(({ compileLiveDemo }) => compileLiveDemo(source, name));
 
@@ -142,7 +145,7 @@ export function ExampleView({
   }, [source, initial, name, framework]);
 
   return (
-    <div className="example ds-example" data-open={open}>
+    <div className="example ds-example" data-open={open} data-split={split || undefined}>
       <div className="ds-toolbar">
         <Segmented<"preview" | "code">
           role="tablist"
@@ -217,16 +220,7 @@ export function ExampleView({
         data-view={view}
         aria-label={label}
       >
-        <div ref={_preview} className="preview" hidden={view !== "preview"} data-xray={xray}>
-          <PreviewBoundary resetKey={source} key={instance}>
-            <PreviewThemeContext.Provider value={previewTheme}>
-              {Preview ? <Preview /> : children}
-            </PreviewThemeContext.Provider>
-          </PreviewBoundary>
-          {error ? <div className="example-live-error">{error}</div> : null}
-        </div>
-
-        {view === "code" ? (
+        {split || view === "code" ? (
           <div className="example-code-panel">
             <div className="example-code-header">
               <span className="example-lang">{lang}</span>
@@ -252,6 +246,15 @@ export function ExampleView({
             <LiveEditor value={source} lang={lang} onChange={setSource} />
           </div>
         ) : null}
+
+        <div ref={_preview} className="preview" hidden={!split && view !== "preview"} data-xray={xray}>
+          <PreviewBoundary resetKey={source} key={instance}>
+            <PreviewThemeContext.Provider value={previewTheme}>
+              {Preview ? <Preview /> : children}
+            </PreviewThemeContext.Provider>
+          </PreviewBoundary>
+          {error ? <div className="example-live-error">{error}</div> : null}
+        </div>
       </section>
       {xray && view === "preview" && _preview.current ? (
         <XrayInspector target={_preview.current} onClose={() => setXray(false)} />
