@@ -1,0 +1,68 @@
+---
+title: Switch
+description: Toggle a setting on or off.
+---
+
+Switch is a binary toggle. Bind it with `v-model`, or set `default-value` and let it keep its own state.
+
+## Import
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { Switch } from "@harjs/vue-ui";
+
+const enabled = ref(false);
+</script>
+
+<template>
+  <Switch v-model="enabled" label="Notifications" />
+</template>
+```
+
+## Usage
+
+<Example file="form/switch/basic" />
+
+## Examples
+
+### Label
+
+`label` sits beside the track.
+
+<Example file="form/switch/label" />
+
+### Icons
+
+Pass your own SVGs, created with `h()`, through `icon.checked` and `icon.unchecked`. They sit in the track, opposite the handle: moon and sun, yes and no, or anything else.
+
+<Example file="form/switch/icons" />
+
+### Disabled
+
+<Example file="form/switch/disabled" />
+
+### Validation
+
+`validation.text` shows an error message and paints the control red. Clear it when the value is valid.
+
+<Example file="form/switch/validation" />
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `v-model` (`model-value`) | `boolean` | — |
+| `default-value` | `boolean` | `false` |
+| `label` | `string` | — |
+| `description` | `string` (shown under the label, aligned with it) | — |
+| `variant` | `"filled" \| "surface" \| "surface-borderless"` | `"filled"` |
+| `color` | `"primary" \| "blue" \| "purple" \| "pink" \| "red" \| "orange" \| "yellow" \| "green" \| "teal" \| "cyan" \| "gray" \| "white"` | `"primary"` |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"` | — |
+| `border.radius` | `"0" \| "2" \| "4" \| "6" \| "8" \| "12" \| "16" \| "20" \| "40" \| "full"` | `"full"` |
+| `icon` | `{ checked?: VNodeChild; unchecked?: VNodeChild }` | — |
+| `upper-case` | `boolean` | `false` |
+| `validation` | `{ text?: string; scrollTo?: boolean }` | — |
+| `disabled` | `boolean` | `false` |
+
+Other `input` attributes and listeners, such as `id`, `name` and `aria-*`, go to the native checkbox. `class` and `style` go to the visible switch.
