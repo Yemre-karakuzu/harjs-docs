@@ -1,0 +1,73 @@
+---
+title: Kanban Board
+description: Drag cards between named columns. Track each item with a stable id.
+---
+
+Each column has a `key`, `title`, `items`, and `columnProperties`. Draw the cards in the `item` slot. `track-by` must return a unique id. Dragging a card within a column or to another column updates internal state and emits `@change`. The slot receives the item, its index, and the column.
+
+## Import
+
+```vue
+<script setup lang="ts">
+import { KanbanBoard } from "@harjs/vue-ui";
+
+const columns = [
+  { key: "todo", title: "To do", items: [{ id: "1", title: "Draft the API" }], columnProperties: {} },
+  { key: "done", title: "Done", items: [], columnProperties: {} },
+];
+</script>
+
+<template>
+  <KanbanBoard :track-by="(item) => item.id" :columns="columns">
+    <template #item="{ item }">{{ item.title }}</template>
+  </KanbanBoard>
+</template>
+```
+
+## Usage
+
+Headers sit on the column. Cards use the board surface; drop a card on a column to move it, or reorder inside the same list. Empty columns show a placeholder.
+
+<Example file="data-display/kanban-board/basic" />
+
+## Examples
+
+### Filters
+
+`config.filter.keys` builds the filter bar from each item. Search, tag, assignee, and due date changes emit `@lazy-load` with the query so you can filter the columns.
+
+<Example file="data-display/kanban-board/filter" />
+
+### Lazy loading
+
+`@lazy-load` runs when the board mounts and again when a column is scrolled to the bottom. Append the next page from `currentPage` and `config.perPage`. Set `loading` while the request is in flight so empty columns show skeletons and filled columns show a spinner.
+
+<Example file="data-display/kanban-board/lazy-load" />
+
+### Loading
+
+`loading` replaces empty columns with skeletons. Columns that already have cards show a spinner at the bottom.
+
+<Example file="data-display/kanban-board/loading" />
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `track-by` | `(item: T) => string` | — |
+| `columns` | `{ key; title; items; columnProperties; renderItem?; description?; titleColor? }[]` | — |
+| `@change` | `(item, columnKey, columnProperties, hoverIndex) => void` | — |
+| `@lazy-load` | `(query, perPage, currentPage) => void` | — |
+| `loading` | `boolean` | `false` |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+| `config.perPage` | `number` | `10` |
+| `config.safeAreaOffset` | `{ top?; right?; bottom?; left? }` | — |
+| `config.filter.keys` | `(item: T) => { key; name; value; type }[]` | — |
+
+`track-by` and `columns` are required. Define `columns` in `<script setup>`, not in the template, so drag state is not reset on every render. Pass `config.safeAreaOffset` when the board should fill the remaining viewport.
+
+### Slots
+
+| Slot | Scope | Content |
+| --- | --- | --- |
+| `item` | `{ item, index, column }` | The card. It wins over the `renderItem` of the column |
