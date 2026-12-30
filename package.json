@@ -13,6 +13,9 @@
     "test": "node --test \"lib/**/*.test.ts\""
   },
   "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
+    "@fontsource-variable/source-sans-3": "^6.0.1",
     "@harjs/react-ui": "^3.2.0",
     "@harjs/translation": "^1.0.1",
     "@harjs/vue-ui": "^1.0.0",

@@ -1,0 +1,34 @@
+/*
+ * Yazı tipleri npm paketlerinden gelir; site derlenirken Google Fonts'a bağlanılmaz.
+ * Aşağıdaki "Fallback" aileleri, yazı tipi yüklenene kadar Arial'ı aynı ölçüye getirir ve satır kaymasını önler.
+ */
+@import "@fontsource-variable/plus-jakarta-sans/index.css";
+@import "@fontsource-variable/source-sans-3/index.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
+
+@font-face {
+  font-family: "Plus Jakarta Sans Fallback";
+  src: local("Arial");
+  ascent-override: 98.88%;
+  descent-override: 21.15%;
+  line-gap-override: 0%;
+  size-adjust: 104.98%;
+}
+
+@font-face {
+  font-family: "Source Sans 3 Fallback";
+  src: local("Arial");
+  ascent-override: 109.21%;
+  descent-override: 42.66%;
+  line-gap-override: 0%;
+  size-adjust: 93.76%;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Arial");
+  ascent-override: 75.79%;
+  descent-override: 22.29%;
+  line-gap-override: 0%;
+  size-adjust: 134.59%;
+}
