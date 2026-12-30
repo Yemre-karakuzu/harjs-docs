@@ -10,5 +10,13 @@ const PERIODS = [
 export default function Demo() {
   const [period, setPeriod] = useState("week");
 
-  return <SegmentedControl accessibilityLabel="Period" options={PERIODS} value={period} onChange={setPeriod} />;
+  return (
+    <SegmentedControl
+      style={{ width: "100%" }}
+      accessibilityLabel="Period"
+      options={PERIODS}
+      value={period}
+      onChange={setPeriod}
+    />
+  );
 }

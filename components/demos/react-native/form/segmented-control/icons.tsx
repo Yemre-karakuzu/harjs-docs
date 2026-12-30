@@ -3,8 +3,9 @@ import { Icon, SegmentedControl } from "@harjs/react-native-ui";
 
 export default function Demo() {
   return (
-    <View style={{ alignItems: "center", gap: 16 }}>
+    <View style={{ width: "100%", alignItems: "center", gap: 16 }}>
       <SegmentedControl
+        style={{ width: "100%" }}
         accessibilityLabel="Layout"
         options={[
           { value: "list", icon: <Icon icon="ListBullets" />, label: "List" },

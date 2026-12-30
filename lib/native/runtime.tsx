@@ -6,9 +6,13 @@ import * as ReactNative from "react-native";
 import * as NativeUI from "@harjs/react-native-ui";
 import { HarContext, HarProvider } from "@harjs/react-native-ui/config";
 import { evaluateNative } from "@/lib/native/evaluate";
-import { nativeBrand } from "@/lib/native/brand";
+import { nativeBrand, nativeBrandPalette } from "@/lib/native/brand";
+// Paket paleti dışa açmıyor; yalnız docs'un Brand rengi için dosyasından alınır
+import { palette } from "../../node_modules/@harjs/react-native-ui/dist/assets/tokens/primitives.js";
 
 const MODULES = { "react-native": ReactNative, "@harjs/react-native-ui": NativeUI };
+
+Object.assign(palette, nativeBrandPalette);
 
 // brand.css'in karşılığı: Brand rengi docs'ta turuncudur, paketin varsayılanı değişmez
 function DocsBrand({ children }: { children: ReactNode }) {

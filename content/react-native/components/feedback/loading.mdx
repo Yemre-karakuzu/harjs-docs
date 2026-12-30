@@ -1,0 +1,46 @@
+---
+title: Loading
+description: Covers the screen while work that blocks the user finishes.
+---
+
+Loading dims the screen and stops touches, including the Android back button. For work that does not block the user, use a [Spinner](/docs/react-native/components/feedback/spinner), or [Progress](/docs/react-native/components/feedback/progress) when the remaining part is known.
+
+## Import
+
+Wrap the app once with `LoadingProvider`, inside `HarProvider`:
+
+```tsx
+import { HarProvider, LoadingProvider } from "@harjs/react-native-ui";
+
+<HarProvider>
+  <LoadingProvider>
+    <App />
+  </LoadingProvider>
+</HarProvider>
+```
+
+Then call the hook in any component below it:
+
+```tsx
+import { useLoading } from "@harjs/react-native-ui";
+
+const { isLoading, setIsLoading } = useLoading();
+```
+
+## Usage
+
+Turn it off in `finally`, so the screen does not stay covered when the request fails.
+
+<Example file="feedback/loading/basic" />
+
+It opens above modals and drawers too. You can also render `<Loading />` yourself; it fills its parent and takes no props.
+
+## Accessibility
+
+The layer is announced as busy and screen readers cannot reach the content behind it.
+
+## Best practices
+
+- Keep it short. Long work belongs to Progress.
+- There is one state for the whole app: the last `setIsLoading(false)` closes it.
+- Without the provider, `setIsLoading` does nothing.

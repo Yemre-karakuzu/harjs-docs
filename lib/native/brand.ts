@@ -22,3 +22,8 @@ const brandOf = (index: 0 | 1) =>
 
 /** brand.css ile aynı eşleme: primary tonuna bağlı her semantic renk aynı turuncu tonu alır. */
 export const nativeBrand = { light: brandOf(0), dark: brandOf(1) };
+
+/** Paketin temadan bağımsız Brand tonları ("primary-300" gibi) */
+export const nativeBrandPalette = Object.fromEntries(
+  Object.entries(ORANGE).map(([step, value]) => [`primary-${step}`, value]),
+);

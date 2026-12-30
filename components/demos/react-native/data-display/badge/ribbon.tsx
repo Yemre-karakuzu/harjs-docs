@@ -8,7 +8,7 @@ export default function Demo() {
         <Card title="Team">Up to 20 people.</Card>
       </Badge.Ribbon>
       <Badge.Ribbon text="Sold out" placement="start">
-        <Card title="Workshop">Starts on Monday.</Card>
+        <Card title="Workshop" style={{ paddingTop: 20 }}>Starts on Monday.</Card>
       </Badge.Ribbon>
     </View>
   );

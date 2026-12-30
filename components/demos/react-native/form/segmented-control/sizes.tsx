@@ -9,9 +9,9 @@ const OPTIONS = [
 
 export default function Demo() {
   return (
-    <View style={{ alignItems: "center", gap: 16 }}>
-      <SegmentedControl size="sm" accessibilityLabel="Small" options={OPTIONS} />
-      <SegmentedControl size="md" accessibilityLabel="Medium" options={OPTIONS} />
+    <View style={{ width: "100%", gap: 16 }}>
+      <SegmentedControl style={{ width: "100%" }} size="sm" accessibilityLabel="Small" options={OPTIONS} />
+      <SegmentedControl style={{ width: "100%" }} size="md" accessibilityLabel="Medium" options={OPTIONS} />
     </View>
   );
 }
