@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { Button, useNotification } from "@harjs/vue-ui";
+import { Button, GridSystem, useNotification } from "@harjs/vue-ui";
+
+const { Flex } = GridSystem;
 
 const notification = useNotification();
 
@@ -12,8 +14,8 @@ function show(seconds: number) {
 </script>
 
 <template>
-  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12)">
+  <Flex flex-wrap="wrap" align-items="center" gap="var(--space-8)">
     <Button variant="outlined" color="primary" @click="show(3)">3 Seconds</Button>
     <Button variant="outlined" color="primary" @click="show(8)">8 Seconds</Button>
-  </div>
+  </Flex>
 </template>

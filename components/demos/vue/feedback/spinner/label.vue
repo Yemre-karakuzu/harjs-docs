@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { Spinner, Typography } from "@harjs/vue-ui";
+import { GridSystem, Spinner, Typography } from "@harjs/vue-ui";
 
+const { Flex } = GridSystem;
 const { Paragraph } = Typography;
 </script>
 
 <template>
-  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12)">
+  <Flex align-items="center" gap="var(--space-8)">
     <Spinner size="sm" label="Checking the pipeline." />
     <Paragraph>Checking the pipeline.</Paragraph>
-  </div>
+  </Flex>
 </template>

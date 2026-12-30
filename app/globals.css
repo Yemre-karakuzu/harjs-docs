@@ -30,9 +30,9 @@ html[data-theme="light"] {
   --toc: 280px;
   --options: 320px;
   --content: 760px;
-  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-body: "Source Sans 3", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans Fallback", system-ui, sans-serif;
+  --font-body: "Source Sans 3 Variable", "Source Sans 3 Fallback", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono Fallback", ui-monospace, monospace;
 }
 
 html[data-theme="dark"] {

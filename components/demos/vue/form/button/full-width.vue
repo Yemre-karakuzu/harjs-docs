@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { Button } from "@harjs/vue-ui";
+import { Button, GridSystem } from "@harjs/vue-ui";
+
+const { Flex } = GridSystem;
 </script>
 
 <template>
-  <div style="display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-12)">
+  <Flex flex-direction="column" gap="var(--space-16)" width="100%">
     <Button color="primary" full-width>Full width</Button>
     <Button variant="outlined" color="primary" full-width>Full width outlined</Button>
-  </div>
+  </Flex>
 </template>
