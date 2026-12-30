@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Button, PopupConfirm, Typography } from "@harjs/vue-ui";
+import { Button, GridSystem, PopupConfirm, Typography } from "@harjs/vue-ui";
 
+const { Flex } = GridSystem;
 const { Paragraph } = Typography;
 
 const open = ref(false);
@@ -14,7 +15,7 @@ function handleConfirm(confirm: boolean) {
 </script>
 
 <template>
-  <div style="display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-12)">
+  <Flex flex-direction="column" gap="var(--space-12)">
     <Button variant="outlined" color="red" @click="open = true">Delete sprint</Button>
     <PopupConfirm
       :is-open="open"
@@ -25,5 +26,5 @@ function handleConfirm(confirm: boolean) {
       @confirm="handleConfirm"
     />
     <Paragraph size="sm" color="gray-600">{{ status }}</Paragraph>
-  </div>
+  </Flex>
 </template>

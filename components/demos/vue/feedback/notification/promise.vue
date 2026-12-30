@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { Button, useNotification } from "@harjs/vue-ui";
+import { Button, GridSystem, useNotification } from "@harjs/vue-ui";
+
+const { Flex } = GridSystem;
 
 const notification = useNotification();
 
@@ -21,8 +23,8 @@ function publish(fails = false) {
 </script>
 
 <template>
-  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12)">
+  <Flex flex-wrap="wrap" align-items="center" gap="var(--space-8)">
     <Button variant="outlined" color="primary" @click="publish()">Publish</Button>
     <Button variant="outlined" color="red" @click="publish(true)">Fail Publish</Button>
-  </div>
+  </Flex>
 </template>
