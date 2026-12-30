@@ -1,0 +1,136 @@
+---
+title: Badge
+description: Small count or status marks on a host. Use a dot when the number does not matter.
+---
+
+Badge wraps the content of its default slot, such as an avatar, an icon or a link, or stands alone as a count. Chip is still the labeled token for tags and filters.
+
+## Import
+
+```vue
+<script setup lang="ts">
+import { Avatar, Badge, Card } from "@harjs/vue-ui";
+</script>
+
+<template>
+  <Badge :count="5"><Avatar name="Kaan Çetin" /></Badge>
+  <Badge status="success" text="Success" />
+  <Badge.Ribbon text="Hippies">
+    <Card title="Release">Ship notes.</Card>
+  </Badge.Ribbon>
+</template>
+```
+
+## Usage
+
+Wrap a host. `:count="0"` hides the mark unless `config.showZero` is set. Values above `99` become `99+`.
+
+<Example file="data-display/badge/basic" />
+
+## Examples
+
+### Overflow
+
+`config.overflowCount` sets the cap. The mark shows `{n}+` once `count` is greater than the cap.
+
+<Example file="data-display/badge/overflow" />
+
+### Dot
+
+`dot` is a red mark with no number. Use it when something is new, not how many.
+
+<Example file="data-display/badge/dot" />
+
+### Status
+
+`status` uses the shared tokens. Error is `danger`. Default/neutral is `secondary`. Processing uses `information` and pulses. A status mark plus a short label. No host.
+
+<Example file="data-display/badge/status" />
+
+### Standalone
+
+A count with an empty slot. Default is `danger`. Pass `status` for the other hues.
+
+<Example file="data-display/badge/standalone" />
+
+### Offset
+
+`config.offset` is `[x, y]` in pixels from the top-end corner.
+
+<Example file="data-display/badge/offset" />
+
+### Size
+
+`sm`, `md`, and `lg` change the mark. The host stays the same.
+
+<Example file="data-display/badge/sizes" />
+
+### Dynamic
+
+The count is just a number. Drive it from a `ref`.
+
+<Example file="data-display/badge/dynamic" />
+
+### Clickable
+
+Wrap `Badge` in a link. The host and the mark click together. With `@click` on the `Badge` itself, it renders as a button.
+
+<Example file="data-display/badge/clickable" />
+
+### Ribbon
+
+`Badge.Ribbon` wraps a card. `placement` is `start` or `end`.
+
+<Example file="data-display/badge/ribbon" />
+
+### Color
+
+`color` is the same palette as Chip. Status rows use it as the dot.
+
+<Example file="data-display/badge/colors" />
+
+### Icon tokens
+
+Pass `icon.element`, created with `h()`, when you need a compact labeled token instead of a count. Chip still covers filters and delete.
+
+<Example file="data-display/badge/icons" />
+
+## Props
+
+### Badge
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `text` | `string` (status label) | — |
+| `count` | `number \| string` | — |
+| `dot` | `boolean` | `false` |
+| `status` | `"secondary" \| "information" \| "success" \| "warning" \| "danger"` | `"danger"` for counts, `"secondary"` for text |
+| `variant` | `"filled" \| "surface" \| "surface-borderless" \| "outlined" \| "dashed" \| "borderless"` | — |
+| `color` | palette color, overrides `status` | — |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` |
+| `border.radius` | radius tokens | `"full"` |
+| `icon` | `{ element: VNode; position?: "start" \| "end" }` | — |
+| `upper-case` | `boolean` | — |
+| `disabled` | `boolean` | — |
+| `config.overflowCount` | `number` | `99` |
+| `config.offset` | `[number, number]` (pixels from the top-end corner) | — |
+| `config.showZero` | `boolean` | `false` |
+
+Other HTML attributes, `class`, `style` and listeners such as `@click` go to the root element.
+
+| Slot | Content |
+| --- | --- |
+| `default` | Host the mark sits on |
+
+### Badge.Ribbon
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `text` | `string` | — |
+| `placement` | `"start" \| "end"` | `"end"` |
+| `status` / `color` | same as `Badge` | — |
+| `disabled` | `boolean` | — |
+
+| Slot | Content |
+| --- | --- |
+| `default` | Host card |

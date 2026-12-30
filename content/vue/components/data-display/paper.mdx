@@ -1,0 +1,49 @@
+---
+title: Paper
+description: A content sheet with an optional header and action slot.
+---
+
+Paper is a quiet content surface. Pass `title` and fill the `action` slot for a header row. Omit both to render only the body. It stays unaccented so Card can carry color, status, and variants.
+
+## Import
+
+```vue
+<script setup lang="ts">
+import { Paper } from "@harjs/vue-ui";
+</script>
+
+<template>
+  <Paper title="Overview">Paper is a content surface.</Paper>
+</template>
+```
+
+## Usage
+
+<Example file="data-display/paper/basic" />
+
+## Examples
+
+### Actions
+
+The `action` slot sits on the right of the header. Fill it with one control or a short group.
+
+<Example file="data-display/paper/actions" />
+
+### Elevation
+
+`elevation` lifts the sheet. Allowed values are `0`, `1`, `2`, `3`, `4`, `6`, `8`, `12`, `16`, and `24`. The default is `1`.
+
+<Example file="data-display/paper/elevation" />
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `title` | `string` | — |
+| `action` | `VNodeChild`. The `action` slot does the same and wins when both are given. | — |
+| `elevation` | `0 \| 1 \| 2 \| 3 \| 4 \| 6 \| 8 \| 12 \| 16 \| 24` | `1` |
+
+| Slot | Content |
+| --- | --- |
+| `default` | Body |
+| `action` | Controls at the end of the header |
