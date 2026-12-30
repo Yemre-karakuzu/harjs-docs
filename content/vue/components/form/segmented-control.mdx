@@ -1,0 +1,60 @@
+---
+title: Segmented Control
+description: Chooses one value from a small group of related options.
+---
+
+Segmented Control is a single-select radio group. Use it for two to five mutually exclusive values that change a setting in the same context. Use Tabs for navigation between panels. Default `size` is `"md"` (44px).
+
+## Import
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { SegmentedControl } from "@harjs/vue-ui";
+
+const period = ref("week");
+const options = [
+  { value: "day", label: "Day" },
+  { value: "week", label: "Week" },
+];
+</script>
+
+<template>
+  <SegmentedControl v-model="period" aria-label="Reporting period" :options="options" />
+</template>
+```
+
+## Usage
+
+The selected surface slides to the new option over 200ms.
+
+<Example file="form/segmented-control/basic" />
+
+## Examples
+
+### Icons
+
+Options can hold text, an icon or a leading icon with text. Create the icons with `h()`. Give icon-only options an `aria-label`.
+
+<Example file="form/segmented-control/icons" />
+
+### Sizes and disabled
+
+Sm is 36px and Md is 44px high. A disabled option is skipped by the arrow keys.
+
+<Example file="form/segmented-control/sizes" />
+
+## Accessibility
+
+The group has `role="radiogroup"`; give it an `aria-label`. Arrow keys, Home and End move the selection and skip disabled options. Reduced motion moves the surface immediately.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `options` | `{ value: string; label?: VNodeChild; icon?: VNodeChild; disabled?: boolean; "aria-label"?: string }[]` | |
+| `v-model` (`model-value`) | `string` | |
+| `default-value` | `string` | first enabled option |
+| `size` | `"sm" \| "md"` | `"md"` |
+| `name` | `string` | auto |
+| `disabled` | `boolean` | `false` |

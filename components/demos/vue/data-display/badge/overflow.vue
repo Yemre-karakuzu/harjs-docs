@@ -1,0 +1,42 @@
+<script setup lang="ts">
+import { Badge, GridSystem } from "@harjs/vue-ui";
+
+const { Flex } = GridSystem;
+
+const host = {
+  display: "block",
+  width: "40px",
+  height: "40px",
+  borderRadius: "var(--radius-8)",
+  background: "light-dark(var(--gray-200), var(--gray-800))",
+};
+</script>
+
+<template>
+  <Flex flex-wrap="wrap" align-items="flex-end" gap="var(--space-24)">
+    <figure class="ds-demo-item">
+      <div class="ds-demo-item-body">
+        <Badge :count="99"><span :style="host" /></Badge>
+      </div>
+      <figcaption>99</figcaption>
+    </figure>
+    <figure class="ds-demo-item">
+      <div class="ds-demo-item-body">
+        <Badge :count="100"><span :style="host" /></Badge>
+      </div>
+      <figcaption>100 → 99+</figcaption>
+    </figure>
+    <figure class="ds-demo-item">
+      <div class="ds-demo-item-body">
+        <Badge :count="99" :config="{ overflowCount: 10 }"><span :style="host" /></Badge>
+      </div>
+      <figcaption>overflowCount 10</figcaption>
+    </figure>
+    <figure class="ds-demo-item">
+      <div class="ds-demo-item-body">
+        <Badge :count="1000" :config="{ overflowCount: 999 }"><span :style="host" /></Badge>
+      </div>
+      <figcaption>overflowCount 999</figcaption>
+    </figure>
+  </Flex>
+</template>

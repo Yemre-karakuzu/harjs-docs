@@ -1,0 +1,54 @@
+---
+title: Empty State
+description: Explains an empty collection or a search with no results and suggests the next step.
+---
+
+Empty State centers an illustration, a title, a description and an optional action. Use `illustration="inbox"` for an empty collection and `"search"` for a search with no results, or fill the `illustration` slot with your own.
+
+## Import
+
+```vue
+<script setup lang="ts">
+import { Button, EmptyState } from "@harjs/vue-ui";
+</script>
+
+<template>
+  <EmptyState title="No records yet" description="Records you create will appear here.">
+    <template #action><Button size="sm">Create record</Button></template>
+  </EmptyState>
+</template>
+```
+
+## Usage
+
+Keep the title short and the description helpful. Fill the `action` slot only when it resolves the situation.
+
+<Example file="data-display/empty-state/basic" />
+
+## Examples
+
+### No results
+
+<Example file="data-display/empty-state/search" />
+
+## Accessibility
+
+The illustration is decorative. Use a real button or link with an action-specific name for `action`.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `illustration` | `"inbox" \| "search" \| VNodeChild` | `"inbox"` |
+| `title` | `VNodeChild` | |
+| `description` | `VNodeChild` | |
+| `action` | `VNodeChild` | |
+
+| Slot | Content |
+| --- | --- |
+| `illustration` | Replaces the drawing |
+| `title` | Title |
+| `description` | Description |
+| `action` | Button or link under the text |
+
+Each slot replaces the prop with the same name.
