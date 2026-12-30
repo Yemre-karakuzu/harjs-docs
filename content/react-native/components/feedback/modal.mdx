@@ -54,3 +54,7 @@ On phones every size fills the width; `full` fills the height too. The other siz
 | `config.freeContent` | `boolean` (no padding and scrolling) | `false` |
 | `config.locale` | `Intl.LocalesArgument` | `"tr"` |
 | `style` | `StyleProp<ViewStyle>` | — |
+
+## Not supported
+
+`config.keepMounted` of the React package is not supported. The content is removed when the modal closes, so keep the state you need outside of it.

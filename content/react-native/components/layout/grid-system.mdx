@@ -29,7 +29,7 @@ import { GridSystem } from "@harjs/react-native-ui";
 
 ### Grid
 
-`columns` is a number, or shares such as `"1fr 2fr"`. `Grid.Item` spans several columns with `colSpan`; `"full"` takes the whole row. There is no `rowSpan` in React Native.
+`columns` is a number, or shares such as `"1fr 2fr"`. `Grid.Item` spans several columns with `colSpan`; `"full"` takes the whole row.
 
 <Example file="layout/grid-system/grid" />
 
@@ -86,3 +86,7 @@ Every part also takes `style` and the other `View` props.
 | --- | --- | --- |
 | `direction` | `"flex-start" \| "center" \| "flex-end"` | `"flex-start"` |
 | `gap` | `number \| string` | `8` |
+
+## Not supported
+
+These props of the React `Grid` are not supported: `rows`, `autoFlow`, `justifyItems`, and `rowSpan` of `Grid.Item`.
