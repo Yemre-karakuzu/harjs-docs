@@ -3,7 +3,7 @@ title: Button
 description: Trigger an action. Styles, sizes, icons, and loading state match the React package.
 ---
 
-Button triggers a single action. The label goes in the default slot and clicks arrive through `@click`. `Button.Group`, `Button.Action` and `Button.Split` are not in the Vue package yet.
+Button triggers a single action. The label goes in the default slot and clicks arrive through `@click`. Join related buttons with `Button.Group`, attach a menu with `Button.Action`, or keep a primary click next to a menu with `Button.Split`.
 
 ## Import
 
@@ -87,7 +87,33 @@ Pass a VNode as `spinner` to replace the default ring. It inherits the button co
 
 <Example file="form/button/position" />
 
+## Button.Group
+
+`Button.Group` joins related `Button` elements into one connected control: neighbours share a border and only the outer corners are rounded. Shared props are passed to each button, and a button keeps its own value when both are set. Defaults to outlined gray buttons. Only `Button` elements are allowed.
+
+<Example file="form/button/group/basic" />
+
+### Shared variant and color
+
+<Example file="form/button/group/variants" />
+
+## Button.Action
+
+`Button.Action` renders a trigger and a menu of the `Button` elements in its slot. The menu supports arrow keys, Home/End and Escape, and closes after an item is chosen. `_color` and `_icon` style the trigger; `color`, `size`, `upper-case` and `icon` are forwarded to each item. Omit `title` for an icon-only trigger.
+
+<Example file="form/button/action/basic" />
+
+## Button.Split
+
+`Button.Split` is a normal button with a chevron on the right. The main control fires `@click`. The chevron opens and closes the menu and does not run the primary action. `Button` elements in the slot become menu items.
+
+Use `Button.Action` when the whole control should open a menu. Use `Button.Split` when the label should still perform an action.
+
+<Example file="form/button/split/basic" />
+
 ## Props
+
+### Button
 
 | Prop | Type | Default |
 | --- | --- | --- |
@@ -111,3 +137,43 @@ Pass a VNode as `spinner` to replace the default ring. It inherits the button co
 | `default` | Button label |
 
 `class`, `style`, `type`, `aria-*` and listeners such as `@click` fall through to the native `button`. `type` is `"button"` unless you set it.
+
+### Button.Group
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | Button `variant` | `"outlined"` |
+| `color` | Button `color` | `"gray"` |
+
+| Slot | Content |
+| --- | --- |
+| `default` | `Button` elements |
+
+Other `Button` props, such as `size`, `border` and `disabled`, are passed to each button. `class`, `style` and `aria-*` go to the group.
+
+### Button.Action
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `title` | `string` | — |
+| `variant` | Button `variant` | `"outlined"` |
+| `_color` | Button `color` | `"gray"` |
+| `_icon` | Button `icon` | `DotsThree` icon |
+| `color` | Button `color` (menu items) | `"gray"` |
+| `size` | Button `size` (menu items) | `"md"` |
+| `upper-case` | `boolean` (menu items) | `false` |
+| `icon` | Button `icon` (menu items) | — |
+
+| Slot | Content |
+| --- | --- |
+| `default` | `Button` elements |
+
+### Button.Split
+
+Accepts the same props as `Button`, except `shape` and `position`. `variant` defaults to `"outlined"` and `color` to `"gray"`.
+
+| Slot | Content |
+| --- | --- |
+| `default` | Primary label, and `Button` elements for the menu |
+
+`class` goes to the wrapper. Other attributes and listeners such as `@click` go to the main button.

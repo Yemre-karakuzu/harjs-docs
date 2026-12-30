@@ -1,0 +1,152 @@
+---
+title: Radio
+description: Select a single option, group related choices, or pick a card.
+---
+
+Radios pick one option from a set. `v-model` holds the selected `value`, on `Radio.Group` or on each `Radio`. A `Radio` without a `value` sets it to `true`. Compose related options with `Radio.Group`, or a selectable surface with `Radio.Card`. Import `Radio` once; `Radio.Group` and `Radio.Card` come with it.
+
+## Import
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { Radio } from "@harjs/vue-ui";
+
+const plan = ref("starter");
+</script>
+
+<template>
+  <Radio.Group v-model="plan" title="Plan">
+    <Radio label="Starter" value="starter" />
+    <Radio label="Pro" value="pro" />
+  </Radio.Group>
+</template>
+```
+
+## Usage
+
+<Example file="form/radio/basic" />
+
+## Examples
+
+### Sizes
+
+<Example file="form/radio/sizes" />
+
+### Disabled
+
+<Example file="form/radio/disabled" />
+
+### Validation
+
+`validation.text` shows an error message and paints the control red. Clear it when the value is valid.
+
+<Example file="form/radio/validation" />
+
+On `Radio.Group`, the same prop paints every child red and shows one message under the group.
+
+<Example file="form/radio/validation-group" />
+
+## Radio.Card
+
+`Radio.Card` is a selectable surface. Click anywhere on the card to select it. Pass `title` and `description`, and fill the `icon` slot when you need a graphic. By default the card is neutral (`variant="outlined"`, `color="white"`) with the radio on the left, as in the design system; the selected card gets a light neutral background.
+
+<Example file="form/radio/card/basic" />
+
+### Variants
+
+Like the Button examples, each card names its style. The neutral outlined card is the default; colored styles are available when a choice needs emphasis.
+
+<Example file="form/radio/card/variants" />
+
+### Orientation
+
+`orientation` lays out title and description in a column or a row. Both cards use the same neutral style so only the layout differs.
+
+<Example file="form/radio/card/orientation" />
+
+### Icons
+
+The `icon` slot places a graphic above the title. The radio sits in the top-right corner.
+
+<Example file="form/radio/card/icons" />
+
+## Radio.Group
+
+`Radio.Group` arranges `Radio` or `Radio.Card` elements and passes shared props such as `color` and `size` to each of them. Bind the selected value with `v-model`, or set `default-value` and let the group keep it. The group creates a `name` when you leave it out.
+
+<Example file="form/radio/group/basic" />
+
+### Orientation
+
+`orientation="horizontal"` places options in a row.
+
+<Example file="form/radio/group/orientation" />
+
+The same layout works with `Radio.Card` children; cards keep one neutral color so only the layout changes.
+
+<Example file="form/radio/group/cards" />
+
+## Props
+
+### Radio
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `v-model` (`model-value`) | `string \| number \| boolean`, the selected value | — |
+| `default-value` | `string \| number \| boolean` | — |
+| `value` | `string \| number \| boolean` | `true` |
+| `name` | `string` | from the group |
+| `label` | `string` | — |
+| `description` | `string` (shown under the label, aligned with it) | — |
+| `variant` | `"filled" \| "surface" \| "surface-borderless" \| "outlined" \| "dashed"` | `"filled"` |
+| `color` | `"primary" \| "blue" \| "purple" \| "pink" \| "red" \| "orange" \| "yellow" \| "green" \| "teal" \| "cyan" \| "gray" \| "white"` | `"primary"` |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"` | `"sm"` |
+| `upper-case` | `boolean` | `false` |
+| `validation` | `{ text?: string; scrollTo?: boolean }` | — |
+| `disabled` | `boolean` | `false` |
+| `trace` | `{ color: Color }` | — |
+| `past-trace` | `{ color: Color }` | — |
+
+Other `input` attributes and listeners go to the native input. `class` goes to the visible circle. A template ref exposes `focus()` and `input`.
+
+### Radio.Card
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `v-model` (`model-value`) | `string \| number \| boolean`, the selected value | — |
+| `default-value` | `string \| number \| boolean` | — |
+| `value` | `string \| number \| boolean` | `true` |
+| `name` | `string` | from the group |
+| `title` | `string` | — |
+| `description` | `string` | — |
+| `icon` | `VNodeChild` | — |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` |
+| `variant` | Radio `variant` | `"outlined"` |
+| `color` | Radio `color` | `"white"` (neutral) |
+| `size` | Radio `size` | `"sm"` |
+| `border.radius` | border radius tokens | `"6"` |
+| `validation` | `{ text?: string; scrollTo?: boolean }` | — |
+| `disabled` | `boolean` | `false` |
+
+| Slot | Content |
+| --- | --- |
+| `icon` | Graphic above the title. Replaces the `icon` prop. |
+
+### Radio.Group
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `v-model` (`model-value`) | `string \| number \| boolean`, the selected value | — |
+| `default-value` | `string \| number \| boolean` | — |
+| `name` | `string` | generated |
+| `title` | `string` | — |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` |
+| `columns` | `number` | — |
+| `validation` | `{ text?: string; scrollTo?: boolean }` | — |
+
+| Slot | Content |
+| --- | --- |
+| `default` | `Radio` or `Radio.Card` elements |
+
+`color`, `size`, `variant`, `disabled` and other props are passed to each child. `class`, `style` and `aria-*` go to the group.
