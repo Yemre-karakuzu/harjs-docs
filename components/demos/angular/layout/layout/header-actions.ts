@@ -1,8 +1,10 @@
-import { Component, signal } from "@angular/core";
+import { Component } from "@angular/core";
 import {
   HarButton,
   HarFlex,
   HarIcon,
+  HarInput,
+  HarInputIcon,
   HarLayout,
   HarLayoutContent,
   HarLayoutFooter,
@@ -12,7 +14,6 @@ import {
   HarMenu,
   HarParagraph,
   HarPopover,
-  HarSearchField,
 } from "@harjs/angular-ui";
 
 const data = [
@@ -30,8 +31,10 @@ const NOTIFICATIONS = [
 @Component({
   imports: [
     HarButton,
-      HarFlex,
+    HarFlex,
     HarIcon,
+    HarInput,
+    HarInputIcon,
     HarLayout,
     HarLayoutContent,
     HarLayoutFooter,
@@ -41,8 +44,7 @@ const NOTIFICATIONS = [
     HarMenu,
     HarParagraph,
     HarPopover,
-    HarSearchField,
-  ],
+    ],
   template: `
     <ng-template #magnifyingGlassIcon>
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -65,13 +67,14 @@ const NOTIFICATIONS = [
             <div class="layout-header-toolbar">
               <div class="layout-header-search-button">
                 <ng-template #content>
-                  <har-search-field
-                    [(value)]="query"
-                    size="sm"
-                    style="width: 100%; min-width: 0"
-                    placeholder="Search projects…"
-                    aria-label="Search projects"
-                  />
+                  <har-input size="sm" placeholder="Search projects…" aria-label="Search projects">
+<har-input-icon position="start">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+<circle cx="7" cy="7" r="4.25" stroke="currentColor" stroke-width="1.5" />
+<path d="M10.5 10.5 13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+</svg>
+</har-input-icon>
+</har-input>
                 </ng-template>
                 <har-popover title="Search" [content]="content">
                   <button
@@ -160,13 +163,14 @@ const NOTIFICATIONS = [
           <header harLayoutHeader [actions]="actions">
             <strong style="font-size: 14px">Workspace</strong>
             <div class="layout-header-search">
-              <har-search-field
-                [(value)]="query"
-                size="sm"
-                style="width: 100%; min-width: 0"
-                placeholder="Search projects…"
-                aria-label="Search projects"
-              />
+              <har-input size="sm" placeholder="Search projects…" aria-label="Search projects">
+<har-input-icon position="start">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+<circle cx="7" cy="7" r="4.25" stroke="currentColor" stroke-width="1.5" />
+<path d="M10.5 10.5 13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+</svg>
+</har-input-icon>
+</har-input>
             </div>
           </header>
           <section harLayoutSection>
@@ -182,6 +186,5 @@ const NOTIFICATIONS = [
 })
 export class LayoutHeaderActions {
   readonly data = data;
-  readonly query = signal("");
   readonly notifications = NOTIFICATIONS;
 }
