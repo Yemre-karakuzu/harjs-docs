@@ -1,19 +1,20 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import { GridSystem, Switch, ToggleTip } from "@harjs/vue-ui";
+import { GridSystem, Input, ToggleTip, Typography } from "@harjs/vue-ui";
 
 const { Flex } = GridSystem;
-
-const isPublic = ref(true);
+const { Paragraph } = Typography;
 </script>
 
 <template>
-  <Flex align-items="center" gap="var(--space-4)">
-    <Switch v-model="isPublic" label="Public workspace" />
-    <ToggleTip
-      size="xs"
-      content="Anyone with the link can view a public workspace."
-      :config="{ direction: 'right', texts: { trigger: 'About public workspaces' }, locale: 'en' }"
-    />
+  <Flex flex-direction="column" gap="var(--space-4)" width="22rem">
+    <Flex align-items="center" gap="var(--space-4)">
+      <Paragraph size="sm">Workspace slug</Paragraph>
+      <ToggleTip
+        size="xs"
+        content="Lowercase letters, numbers and hyphens. Used in the public URL."
+        :config="{ direction: 'right', texts: { trigger: 'About workspace slug' }, locale: 'en' }"
+      />
+    </Flex>
+    <Input placeholder="my-workspace" aria-label="Workspace slug" />
   </Flex>
 </template>
