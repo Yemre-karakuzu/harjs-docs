@@ -49,6 +49,12 @@ const config = {
         destination: "/docs/vue",
         permanent: false,
       },
+      {
+        source: "/docs",
+        has: [{ type: "cookie", key: "harjs-framework", value: "angular" }],
+        destination: "/docs/angular",
+        permanent: false,
+      },
       { source: "/docs", destination: "/docs/react", permanent: false },
     ];
   },

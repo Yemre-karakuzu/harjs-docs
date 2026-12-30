@@ -1074,12 +1074,19 @@
 
 /* Kapsayıcılar kutu oluşturmaz: örnek, React'teki gibi doğrudan .preview grid'ine yerleşir. */
 .vue-preview,
-.vue-preview-root {
+.vue-preview-root,
+.angular-preview,
+.angular-preview-root {
   display: contents;
 }
 
 @media (max-width: 420px) {
   .framework-switch.har-segmented-control > .option > .content > .icon {
+    display: none;
+  }
+
+  /* Üç seçenek dar ekranda logonun yazısına yer bırakmaz */
+  .docs-header .docs-logo-text {
     display: none;
   }
 }

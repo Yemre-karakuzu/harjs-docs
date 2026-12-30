@@ -2,7 +2,7 @@
  * Docs content loader. Frontmatter and heading ids are local helpers
  * (`frontmatter.ts`, `slug.ts`) so we do not depend on gray-matter / github-slugger.
  *
- * content/<framework>/ yalnız o framework'ün, content/shared/ ikisinin de sayfalarıdır.
+ * content/<framework>/ yalnız o framework'ün, content/shared/ hepsinin ortak sayfalarıdır.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -18,9 +18,9 @@ export type Doc = {
   description?: string;
   href: string;
   content: string;
-  /** Sayfa yalnızca React'te var; bileşen Vue paketine henüz eklenmedi. */
+  /** Sayfa yalnızca React'te var; bileşen bu framework'ün paketine henüz eklenmedi. */
   comingSoon: boolean;
-  /** İki framework'te aynı dosyadan gelir (content/shared). */
+  /** Bütün framework'lerde aynı dosyadan gelir (content/shared). */
   shared: boolean;
 };
 
@@ -36,7 +36,7 @@ function walk(dir: string, base: string[] = []): string[] {
 
 const slugsOf = (folder: Framework | "shared") => walk(path.join(CONTENT_DIR, folder));
 
-/** React'te olup Vue'da henüz sayfası olmayan bileşenler. */
+/** React'te olup bu framework'te henüz sayfası olmayan bileşenler. */
 export function getComingSoonSlugs(framework: Framework): string[] {
   if (framework === "react") return [];
   const own = new Set(slugsOf(framework));

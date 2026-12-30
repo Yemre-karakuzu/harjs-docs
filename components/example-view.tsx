@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { highlightDocument } from "@/lib/highlight";
+import { compileLiveAngularDemo } from "@/lib/angular/live-demo";
 import { compileLiveVueDemo } from "@/lib/vue/live-demo";
 import { Segmented } from "@/components/ds/segmented";
 import { XrayInspector } from "@/components/ds/xray";
@@ -112,8 +113,10 @@ export function ExampleView({
       const compiled =
         lang === "vue"
           ? compileLiveVueDemo(source)
-          : // React örneklerinin kapsamı tüm kütüphaneyi içerir; Vue sayfaları indirmesin diye ayrı yüklenir
-            import("@/lib/live-demo").then(({ compileLiveDemo }) => compileLiveDemo(source, name));
+          : lang === "ts"
+            ? compileLiveAngularDemo(source)
+            : // React örneklerinin kapsamı tüm kütüphaneyi içerir; diğer sayfalar indirmesin diye ayrı yüklenir
+              import("@/lib/live-demo").then(({ compileLiveDemo }) => compileLiveDemo(source, name));
 
       compiled
         .then((NextPreview) => {
