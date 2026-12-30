@@ -3,6 +3,8 @@ import * as Vue from "vue";
 import * as VueUI from "@harjs/vue-ui";
 import { evaluateVue } from "@/lib/vue/evaluate";
 
+let mounted = 0;
+
 export function mountVue(target: HTMLElement, code: string, onError: (error: unknown) => void) {
   const Demo = evaluateVue(code, { vue: Vue, "@harjs/vue-ui": VueUI });
 
@@ -15,6 +17,8 @@ export function mountVue(target: HTMLElement, code: string, onError: (error: unk
   });
 
   app.config.errorHandler = onError;
+  // Her örnek ayrı bir uygulamadır: önek olmazsa useId değerleri çakışır ve radyo grupları birbirine bağlanır
+  app.config.idPrefix = `demo-${++mounted}`;
   app.mount(target);
   return () => app.unmount();
 }

@@ -15,7 +15,7 @@
   "dependencies": {
     "@harjs/react-ui": "^3.2.0",
     "@harjs/translation": "^1.0.1",
-    "@harjs/vue-ui": "^0.1.1",
+    "@harjs/vue-ui": "^1.0.0",
     "@vue/compiler-sfc": "^3.5.48",
     "next": "^16.3.1",
     "next-mdx-remote": "^6.0.0",
