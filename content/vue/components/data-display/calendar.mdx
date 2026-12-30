@@ -1,0 +1,70 @@
+---
+title: Calendar
+description: Day, week, month, and year views for timed events. Navigate the range, switch views, and render each event yourself.
+---
+
+Calendar takes a typed `data` array. Every item must include `start` and `end` as `Date` values. `tracked-by` is the field used as a stable id for keys, overlap columns, and event colors in the day and week grids. The `item` slot paints the event body in the grid and in the hover tooltip.
+
+The header owns Today, previous / next, and the view switcher. Day and week scroll a 24-hour grid and mark the current time. Month lists events on each day. Year is a twelve-month overview; a day opens Day view, a month title opens Month view.
+
+## Import
+
+```vue
+<script setup lang="ts">
+import { Calendar } from "@harjs/vue-ui";
+
+const events = [
+  { id: 1, title: "Design review", start: new Date(2026, 9, 5, 10), end: new Date(2026, 9, 5, 11) },
+];
+</script>
+
+<template>
+  <Calendar tracked-by="id" :data="events" height="100vh" :config="{ locale: 'en' }">
+    <template #item="{ item }">{{ item.title }}</template>
+  </Calendar>
+</template>
+```
+
+## Usage
+
+The default view is `Week`; the example below opens on `Month`, the view designed in Figma (Brand/Weakest events, today badge, Neutral/Weaker days outside the month). Date and view are uncontrolled unless you bind `v-model:current-date` or `v-model:view`. `config.locale` drives chrome copy and date labels (`"tr"` by default). `config.weekStartsOn` is `1` (Monday); pass `0` for Sunday. `height` sizes the whole calendar — use `"100vh"` or `"100%"` to fill the page.
+
+<Example file="data-display/calendar/basic" />
+
+## Examples
+
+### Overlapping events
+
+Events that share a time window split into columns. `default-view="Day"` opens on a single day so the stack is easy to see.
+
+<Example file="data-display/calendar/overlapping" />
+
+### Locale
+
+`config.locale: "tr"` switches Today, view names, and month labels to Turkish. `default-view="Month"` opens the month grid.
+
+<Example file="data-display/calendar/locale" />
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `tracked-by` | `keyof (T & { start; end })` | — |
+| `data` | `(T & { start: Date; end: Date })[]` | — |
+| `render-item` | `(item: T, index: number) => VNodeChild` | — |
+| `v-model:current-date` | `Date` | — |
+| `default-date` | `Date` | `new Date()` |
+| `v-model:view` | `"Day" \| "Week" \| "Month" \| "Year"` | — |
+| `default-view` | `"Day" \| "Week" \| "Month" \| "Year"` | `"Week"` |
+| `@event-click` | `(item, index) => void` | — |
+| `height` | `string \| number` | `36rem` |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+| `config.weekStartsOn` | `number` | `1` |
+
+`tracked-by` and `data` are required. Bind `v-model:current-date` to own the visible range, and `v-model:view` to own the active view. `height` defaults to `36rem`; `"100vh"` or `"100%"` fills the page. Hover an event for the tooltip. In month view, a day cell opens Day view.
+
+### Slots
+
+| Slot | Scope | Content |
+| --- | --- | --- |
+| `item` | `{ item, index }` | The event. It wins over `render-item` |
