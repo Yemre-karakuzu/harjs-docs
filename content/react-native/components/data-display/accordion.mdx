@@ -1,0 +1,59 @@
+---
+title: Accordion
+description: Stacks sections whose content opens and closes under a header.
+---
+
+Accordion shows a list of headers, and each header opens its content below it. Pass the sections as `items`. It works controlled (`value` and `onChange`) or uncontrolled (`defaultValue`); both hold the keys of the open items.
+
+## Import
+
+```tsx
+import { Accordion } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+Several items can stay open at once.
+
+<Example file="data-display/accordion/basic" />
+
+## Examples
+
+### Indicators
+
+`chevron` rotates, `plus` turns into a close icon and `plus-minus` loses its vertical line. `chevron-close` turns into a close icon while a divider appears under the header.
+
+<Example file="data-display/accordion/indicators" />
+
+### One at a time
+
+With `multiple={false}`, opening an item closes the others. A `disabled` item cannot be opened.
+
+<Example file="data-display/accordion/single" />
+
+## Accessibility
+
+- Each header is a button that tells whether its content is open.
+- Closed content is hidden from screen readers.
+- When the device reduces motion, items open and close at once.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `items` | `IAccordionItem[]` | — |
+| `multiple` | `boolean` | `true` |
+| `value` | `string[]` | — |
+| `defaultValue` | `string[]` | `[]` |
+| `onChange` | `(value: string[]) => void` | — |
+| `config.indicator` | `"chevron" \| "plus" \| "plus-minus" \| "chevron-close"` | `"chevron"` |
+| `style` | `StyleProp<ViewStyle>` | — |
+
+### Item
+
+| Field | Type |
+| --- | --- |
+| `key` | `string` |
+| `title` | `ReactNode` |
+| `content` | `ReactNode` |
+| `disabled` | `boolean` |

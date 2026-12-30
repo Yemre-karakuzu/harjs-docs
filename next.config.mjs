@@ -19,16 +19,35 @@ const config = {
   outputFileTracingRoot: __dirname,
   // Vue örnekleri sayfa üretilirken derlenir; derleyici sunucu paketine katılmaz.
   serverExternalPackages: ["@vue/compiler-sfc"],
-  webpack: (config, { webpack }) => {
+  webpack: (config, { webpack, dev }) => {
     config.plugins.push(
       new webpack.DefinePlugin({
         __VUE_OPTIONS_API__: "true",
         __VUE_PROD_DEVTOOLS__: "false",
         __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: "false",
+        // React Native paketleri bu iki değişkeni Metro'dan bekler
+        __DEV__: JSON.stringify(dev),
+        global: "globalThis",
       }),
     );
+    // Paket ikonları üç boyutta verir; tarayıcı yalnız adı yazılanı alır, bu yüzden en keskin olanı seçilir
+    config.plugins.push(
+      new webpack.NormalModuleReplacementPlugin(/^\.\/[\w/-]+\.png$/, (resource) => {
+        if (/@harjs[\\/]react-native-ui[\\/]/.test(resource.context)) {
+          resource.request = resource.request.replace(/\.png$/, "@3x.png");
+        }
+      }),
+    );
+    // React Native önizlemeleri tarayıcıda react-native-web ile çalışır
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      "react-native$": path.join(import.meta.dirname, "lib/native/react-native.tsx"),
+    };
     // Tarayıcı derlemesi, yolu önceden bilinemeyen bir require içerir; örneklerde bu yola girilmez
-    config.ignoreWarnings = [...(config.ignoreWarnings ?? []), { module: /compiler-sfc\.esm-browser/ }];
+    config.ignoreWarnings = [
+      ...(config.ignoreWarnings ?? []),
+      { module: /compiler-sfc\.esm-browser/ },
+    ];
     return config;
   },
   async redirects() {
@@ -53,6 +72,12 @@ const config = {
         source: "/docs",
         has: [{ type: "cookie", key: "harjs-framework", value: "angular" }],
         destination: "/docs/angular",
+        permanent: false,
+      },
+      {
+        source: "/docs",
+        has: [{ type: "cookie", key: "harjs-framework", value: "react-native" }],
+        destination: "/docs/react-native",
         permanent: false,
       },
       { source: "/docs", destination: "/docs/react", permanent: false },

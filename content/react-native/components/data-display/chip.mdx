@@ -1,0 +1,71 @@
+---
+title: Chip
+description: Compact labels for tags, filters, and removable selections.
+---
+
+Chip is a small labeled token. Add an icon or a photo on either side, or a button that removes it.
+
+## Import
+
+```tsx
+import { Chip } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+<Example file="data-display/chip/basic" />
+
+## Examples
+
+### Variants and colors
+
+Use `filled` for a selected state and `surface` for a quiet tint.
+
+<Example file="data-display/chip/variants" />
+
+### Sizes
+
+<Example file="data-display/chip/sizes" />
+
+### Icons and radius
+
+`icon.position` is `start` by default.
+
+<Example file="data-display/chip/icons" />
+
+### Remove
+
+`onDelete` adds a remove button. Update your own list in it.
+
+<Example file="data-display/chip/delete" />
+
+### Image
+
+Pass an array to put a photo on both sides.
+
+```tsx
+<Chip text="Ada Lovelace" image={{ src: "https://example.com/ada.jpg", alt: "" }} />
+```
+
+## Accessibility
+
+The remove button is named with the text of the chip and accepts touches in a larger area. Change its name with `config.delete.label`.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `text` | `string` | — |
+| `variant` | `"outlined" \| "filled" \| "surface" \| "surface-borderless" \| "dashed" \| "borderless"` | `"outlined"` |
+| `color` | [`Color`](/docs/react-native#shared-types) | `"primary"` |
+| `customColor` | `string` (background outside the palette) | — |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"` | `"md"` |
+| `border.radius` | [`BorderRadiuses`](/docs/react-native#shared-types) | `"full"` |
+| `icon` | `{ element: ReactElement; position?: "start" \| "end" }` | — |
+| `image` | `{ src; alt?; position?: "start" \| "end"; fit?: "cover" \| "contain" }`, or an array | — |
+| `onDelete` | `(event) => void` | — |
+| `upperCase` | `boolean` | `false` |
+| `fontWeight` | `"100"` to `"900"` | — |
+| `config.delete.label` | `string` | from locale |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+| `style` | `StyleProp<ViewStyle>` | — |

@@ -1,0 +1,70 @@
+---
+title: Card
+description: A titled surface for grouping related content, metrics, and actions.
+---
+
+Card is a content panel with an optional `title` and `actions`. `variant`, `color` and `status` are independent of each other. Plain text children are drawn with the body style.
+
+## Import
+
+```tsx
+import { Card } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+`actions` sits at the end of the title row.
+
+<Example file="data-display/card/basic" />
+
+## Examples
+
+### Variants
+
+<Example file="data-display/card/variants" />
+
+### Status
+
+`status` adds a colored line on the leading edge.
+
+<Example file="data-display/card/status" />
+
+### Metrics
+
+Leave out `title` and lead with a label and a value.
+
+<Example file="data-display/card/metrics" />
+
+### Image
+
+`image.position` is `top` by default. `overlay` puts the text on the photo, `start` and `end` place it beside the text.
+
+```tsx
+<Card
+  title="Studio North"
+  image={{ src: require("./studio.jpg"), alt: "Studio interior", height: 160, position: "top" }}
+>
+  Open workspace by the river.
+</Card>
+```
+
+## Accessibility
+
+The title is announced as a heading. Describe the photo with `image.alt`.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `title` | `string` | — |
+| `actions` | `ReactNode` | — |
+| `variant` | `"outlined" \| "surface" \| "surface-borderless" \| "filled" \| "dashed" \| "borderless"` | `"outlined"` |
+| `color` | [`Color`](/docs/react-native#shared-types), or a gray tone such as `"gray-100"` | `"gray"` |
+| `status` | `"primary" \| "success" \| "warning" \| "danger"` | — |
+| `border.radius` | [`BorderRadiuses`](/docs/react-native#shared-types) | `"12"` |
+| `image.src` | image address, or the result of `require` | — |
+| `image.alt` | `string` | — |
+| `image.position` | `"top" \| "overlay" \| "start" \| "end"` | `"top"` |
+| `image.width`, `image.height` | `DimensionValue` | — |
+| `image.fit` | `"cover" \| "contain"` | `"cover"` |
+| `style` | `StyleProp<ViewStyle>` | — |

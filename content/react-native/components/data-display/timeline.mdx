@@ -1,0 +1,83 @@
+---
+title: Timeline
+description: List events in chronological order along a line.
+---
+
+Put `Timeline.Item` elements inside a `Timeline`. Each item takes a `title`, a `description` and an `indicator`, and its children go below them.
+
+## Import
+
+```tsx
+import { Timeline } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+<Example file="data-display/timeline/basic" />
+
+## Examples
+
+### Indicators
+
+`indicator` accepts an icon, a number or an Avatar. Without it, a dot is drawn.
+
+<Example file="data-display/timeline/indicators" />
+
+### Variants
+
+<Example file="data-display/timeline/variants" />
+
+### Content before the line
+
+`opposite` goes on the other side of the line, and the line stays aligned to the widest one.
+
+<Example file="data-display/timeline/opposite" />
+
+### Sides
+
+`config.side` is `start`, `end` or `alternate`. An item can set its own side.
+
+<Example file="data-display/timeline/alternate" />
+
+### Line
+
+`config.connector.type` sets the line; on an item, it changes the line that leads to the next one. `config.connector.last` keeps the line going when there is more to load.
+
+<Example file="data-display/timeline/connector" />
+
+## Accessibility
+
+The items form a list. The line and the default dot are hidden from screen readers, so say what happened in the `title` and do not rely on the icon or the color alone.
+
+## Best practices
+
+- Keep one order, oldest first or newest first, in the whole list.
+- On phones `end` reads better than `alternate`, unless the texts are very short.
+
+## Props
+
+### Timeline
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"filled" \| "surface" \| "outlined" \| "borderless"` | `"filled"` |
+| `color` | [`Color`](/docs/react-native#shared-types) | `"primary"` |
+| `size` | `"sm" \| "md" \| "lg" \| "xl"` | `"md"` |
+| `border.radius` | [`BorderRadiuses`](/docs/react-native#shared-types) | `"full"` |
+| `config.side` | `"start" \| "end" \| "alternate"` | `"end"` |
+| `config.connector.type` | `"solid" \| "dashed" \| "dotted"` | `"solid"` |
+| `config.connector.last` | `boolean` | `false` |
+| `style` | `StyleProp<ViewStyle>` | — |
+
+### Timeline.Item
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `title` | `ReactNode` | — |
+| `description` | `ReactNode` | — |
+| `opposite` | `ReactNode` | — |
+| `indicator` | `ReactNode` | dot |
+| `color` | [`Color`](/docs/react-native#shared-types) | color of the Timeline |
+| `config.side` | `"start" \| "end"` | from the Timeline |
+| `config.connector.type` | `"solid" \| "dashed" \| "dotted"` | from the Timeline |
+| `style` | `StyleProp<ViewStyle>` | — |
