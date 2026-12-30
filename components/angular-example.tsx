@@ -11,7 +11,7 @@ export function AngularExample({ file }: { file: string }) {
   const source = fs.readFileSync(path.join(DEMOS_DIR, `${file}.ts`), "utf8").trim();
 
   return (
-    <ExampleView code={source} lang="ts">
+    <ExampleView code={source} lang="ts" framework="angular">
       <AngularPreview code={compileAngular(source)} />
     </ExampleView>
   );

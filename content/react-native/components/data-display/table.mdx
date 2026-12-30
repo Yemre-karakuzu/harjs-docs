@@ -1,0 +1,127 @@
+---
+title: Table
+description: Rows and columns that scroll sideways, with sorting, search, paging and selection.
+---
+
+Table takes a typed `data` array and a list of `columns`. Columns that do not fit are reached by scrolling sideways. `trackBy` returns a stable id of a row and is needed for selection.
+
+It is a simple table for small screens. The desktop tools of the React package are [not supported](#not-supported).
+
+## Import
+
+```tsx
+import { Table } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+Columns without `config.width` are at least 150 points wide and share the free space.
+
+<Example file="data-display/table/basic" />
+
+## Examples
+
+### Custom cells
+
+`render` replaces the text of a cell. `key` can also read a field inside an object: `{ field: "address", nestedKey: "city" }`.
+
+<Example file="data-display/table/cells" />
+
+### Sorting and search
+
+`config.isProperties` makes the titles sort the rows: ascending, descending, off. `config.globalSearch` adds a field that searches all visible columns.
+
+<Example file="data-display/table/sorting" />
+
+### Pagination
+
+<Example file="data-display/table/pagination" />
+
+### Selection
+
+`selections` adds a checkbox to the rows and is called with all selected items, on other pages too. `extra` is shown above the rows.
+
+<Example file="data-display/table/selection" />
+
+### Row press
+
+`rowBackgroundColor` tints a row.
+
+<Example file="data-display/table/row-press" />
+
+### Server side
+
+With `config.isServerSide` the rows are shown as they come. Load the new rows when one of these is called, and give the total with `pagination.totalRecords`:
+
+```tsx
+<Table
+  data={page.rows}
+  columns={columns}
+  sortedParams={(params, query) => load({ query })}
+  pagination={{ totalRecords: page.total, perPage: 20, currentPage, onChange: (current, perPage) => load({ current, perPage }) }}
+  config={{ isServerSide: true, isProperties: true, globalSearch: { onChange: (text) => load({ text }) } }}
+/>
+```
+
+## Not supported
+
+These features of the React table are not supported in React Native:
+
+| Feature | React props |
+| --- | --- |
+| Column search and filters | `config.isSearchable`, `searchedParams`, `filterDataType`, `filters` |
+| Inline editing | `editable`, `onEditable`, `config.validation` |
+| Subrows and tree view | `config.subrow`, `config.isTreeView` |
+| Drag and drop | `onDnD`, `config.dnd` |
+| Column groups | `group` |
+| Sticky columns | `config.sticky` |
+| Column manager and PDF export | `config.columnManagement`, `pdfExport`, `onPdfColumnsChange` |
+| Header actions | `actions` (use `extra` for your own buttons) |
+
+## Accessibility
+
+- Sortable titles are buttons that tell the current direction.
+- Row checkboxes are named with the first cell of the row.
+
+## Best practices
+
+- Put the most important column first, because the others may be off screen.
+- For a short list of records, consider a list of [Cards](/docs/react-native/components/data-display/card) instead.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `data` | `T[]` | — |
+| `columns` | `TableColumnProps<T>[]` | — |
+| `trackBy` | `(item: T) => string` | position of the row |
+| `title` | `string` | — |
+| `description` | `string` | — |
+| `extra` | `ReactNode` | — |
+| `selections` | `(items: T[]) => void` | — |
+| `selectionDisabled` | `(item: T) => boolean` | — |
+| `previousSelections` | `T[]` | — |
+| `onRowPress` | `(item: T) => void` | — |
+| `rowBackgroundColor` | `(item: T) => string \| undefined` | — |
+| `sortedParams` | `(params: Sort<T>[], query: string) => void` | — |
+| `pagination` | `{ totalRecords: number; perPage: number; currentPage?: number; onChange?: (currentPage, perPage) => void }` | — |
+| `config.isProperties` | `boolean` | `false` |
+| `config.globalSearch` | `boolean \| { placeholder?: string; onChange?: (text: string) => void }` | `false` |
+| `config.isStriped` | `boolean` | `false` |
+| `config.isServerSide` | `boolean` | `false` |
+| `config.scroll.maxHeight` | `number` | — |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+| `style` | `StyleProp<ViewStyle>` | — |
+
+### Column
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `title` | `string` | — |
+| `key` | `keyof T`, or `{ field: keyof T; nestedKey: string }` | — |
+| `render` | `(item: T) => ReactNode` | — |
+| `isShow` | `boolean` | `true` |
+| `config.width` | `number` | — |
+| `config.alignContent` | `"left" \| "center" \| "right"` | `"left"` |
+| `config.textWrap` | `"wrap" \| "nowrap"` | `"wrap"` |
+| `config.isProperties` | `boolean` (`false` turns off sorting) | `true` |
