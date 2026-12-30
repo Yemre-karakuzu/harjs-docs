@@ -1,0 +1,119 @@
+---
+title: Popover
+description: Contextual panel anchored to a trigger. Use it for a short note, custom content, or a confirm/cancel action.
+---
+
+Popover is a floating panel, not a Modal. The element in the default slot is the trigger. Click to open, click again or outside to close. Escape dismisses. The panel portals to `document.body` and stays inside the viewport. Default confirm labels are `Evet` / `Hayır` — pass `config.buttons` for your own copy.
+
+## Import
+
+```vue
+<script setup lang="ts">
+import { Button, Popover } from "@harjs/vue-ui";
+</script>
+
+<template>
+  <Popover title="Sprint 24" message="Design is signed off. API review is next.">
+    <Button>Sprint status</Button>
+  </Popover>
+  <Popover
+    title="Delete sprint?"
+    message="Sprint 24 will be removed from the board."
+    :config="{ buttons: { okay: 'Delete', cancel: 'Cancel' } }"
+    @confirm="(confirm) => confirm && removeSprint()"
+  >
+    <Button color="red">Delete sprint</Button>
+  </Popover>
+</template>
+```
+
+## Usage
+
+The default slot holds the trigger. `title`, `message`, and the `content` slot can be combined. The panel only renders after mount so it is safe with server rendering, such as Nuxt.
+
+<Example file="feedback/popover/basic" />
+
+## Examples
+
+### Title
+
+`title` sits in the header. `message` is the supporting line.
+
+<Example file="feedback/popover/title" />
+
+### Custom content
+
+The `content` slot takes anything, such as a list or fields. Long content scrolls inside the panel.
+
+<Example file="feedback/popover/content" />
+
+### Confirmation
+
+Listening to `@confirm` adds the footer. It fires with `true` for OK and `false` for Cancel. Cancel is outlined on the left. OK is filled on the right. The panel closes after either action.
+
+<Example file="feedback/popover/confirmation" />
+
+### Full width
+
+`full-width` stretches the trigger wrapper to the row. The floating panel keeps its own width.
+
+<Example file="feedback/popover/full-width" />
+
+### Long content
+
+The body scrolls. The header and footer stay put.
+
+<Example file="feedback/popover/long-content" />
+
+### Keyboard
+
+Escape closes. Tab cycles the actions. Focus returns to the trigger.
+
+<Example file="feedback/popover/keyboard" />
+
+### Responsive
+
+The panel uses `max-width: calc(100vw - gutter)` and clamps to the viewport on resize and scroll.
+
+<Example file="feedback/popover/responsive" />
+
+### Delete item
+
+A destructive confirm. Cancel leaves the record. OK runs the action.
+
+<Example file="feedback/popover/delete" />
+
+`window-blur` keeps the panel open when the window loses focus. Set it when the content includes a file picker so the OS dialog does not dismiss the popover.
+
+## Accessibility
+
+The panel is `role="dialog"` with `aria-modal="true"`. The trigger receives `aria-expanded`, `aria-haspopup`, and `aria-controls`. Focus moves into the panel on open and back to the trigger on close. `prefers-reduced-motion: reduce` skips the enter/exit transform.
+
+## Best practices
+
+- Keep the copy short and tied to the trigger.
+- Use Modal or Drawer when the body needs a form, a table, or page-level navigation.
+- Use `@confirm` for destructive or irreversible actions.
+- Set `window-blur` when a file picker or other OS dialog can steal focus.
+- Do not replace primary navigation with a stack of popovers.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `title` | `string` | — |
+| `message` | `string` | — |
+| `content` | `VNodeChild` | — |
+| `@confirm` | `(confirm: boolean) => void` | — |
+| `window-blur` | `boolean` | `false` |
+| `full-width` | `boolean` | `false` |
+| `config.buttons.okay` | `string` | `"Evet"` (`"Yes"` in `en`) |
+| `config.buttons.cancel` | `string` | `"Hayır"` (`"No"` in `en`) |
+| `config.locale` | `Intl.LocalesArgument` (default button texts: `tr`, `en`) | `"tr"` |
+
+| Slot | Content |
+| --- | --- |
+| `default` | Trigger |
+| `content` | Panel content. Replaces the `content` prop. |
+
+`window-blur` disables close-on-blur. `full-width` applies to the trigger wrapper. The panel is portaled to `document.body`.
