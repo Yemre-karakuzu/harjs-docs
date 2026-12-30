@@ -10,10 +10,13 @@ import {
   type ReactNode,
 } from "react";
 import { highlightDocument } from "@/lib/highlight";
+import { compileLiveNativeDemo } from "@/lib/native/live-demo";
 import { compileLiveVueDemo } from "@/lib/vue/live-demo";
 import { Segmented } from "@/components/ds/segmented";
 import { XrayInspector } from "@/components/ds/xray";
 import { useDocsLayout } from "@/components/shell";
+import { PreviewThemeContext } from "@/components/ds/preview-theme";
+import type { Framework } from "@/lib/framework";
 import {
   CodeIcon,
   EyeIcon,
@@ -30,6 +33,7 @@ export function ExampleView({
   code,
   name,
   lang = "tsx",
+  framework = "react",
   label = "Component preview",
   onReset,
   hasOptions = false,
@@ -38,6 +42,8 @@ export function ExampleView({
   code: string;
   name?: string;
   lang?: string;
+  /** Code sekmesindeki değişikliğin nasıl derleneceğini belirler. */
+  framework?: Framework;
   label?: string;
   onReset?: () => void;
   hasOptions?: boolean;
@@ -110,9 +116,11 @@ export function ExampleView({
     let cancelled = false;
     const timer = window.setTimeout(() => {
       const compiled =
-        lang === "vue"
+        framework === "vue"
           ? compileLiveVueDemo(source)
-          : // React örneklerinin kapsamı tüm kütüphaneyi içerir; Vue sayfaları indirmesin diye ayrı yüklenir
+          : framework === "react-native"
+            ? compileLiveNativeDemo(source)
+            : // React örneklerinin kapsamı tüm kütüphaneyi içerir; Vue sayfaları indirmesin diye ayrı yüklenir
             import("@/lib/live-demo").then(({ compileLiveDemo }) => compileLiveDemo(source, name));
 
       compiled
@@ -131,7 +139,7 @@ export function ExampleView({
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [source, initial, name, lang]);
+  }, [source, initial, name, framework]);
 
   return (
     <div className="example ds-example" data-open={open}>
@@ -162,17 +170,20 @@ export function ExampleView({
           <button type="button" className="ds-icon-button" aria-label="Reset" title="Reset" onClick={reset}>
             <ResetIcon />
           </button>
-          <button
-            type="button"
-            className="ds-icon-button"
-            aria-label="X-ray"
-            title="X-ray"
-            aria-pressed={xray}
-            disabled={view !== "preview"}
-            onClick={() => setXray((value) => !value)}
-          >
-            <XrayIcon />
-          </button>
+          {/* X-ray CSS değişkenlerini okur; React Native stillerinde değişken yoktur */}
+          {framework === "react-native" ? null : (
+            <button
+              type="button"
+              className="ds-icon-button"
+              aria-label="X-ray"
+              title="X-ray"
+              aria-pressed={xray}
+              disabled={view !== "preview"}
+              onClick={() => setXray((value) => !value)}
+            >
+              <XrayIcon />
+            </button>
+          )}
           {figma ? (
             <>
               <span className="ds-separator" />
@@ -208,7 +219,9 @@ export function ExampleView({
       >
         <div ref={_preview} className="preview" hidden={view !== "preview"} data-xray={xray}>
           <PreviewBoundary resetKey={source} key={instance}>
-            {Preview ? <Preview /> : children}
+            <PreviewThemeContext.Provider value={previewTheme}>
+              {Preview ? <Preview /> : children}
+            </PreviewThemeContext.Provider>
           </PreviewBoundary>
           {error ? <div className="example-live-error">{error}</div> : null}
         </div>

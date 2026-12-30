@@ -3,13 +3,13 @@
 import { useOptimistic, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { SegmentedControl } from "@harjs/react-ui";
-import { docHref, FRAMEWORK_COOKIE, FRAMEWORK_INFO, FRAMEWORKS, type Framework } from "@/lib/framework";
+import { docHref, FRAMEWORK_COOKIE, FRAMEWORK_INFO, FRAMEWORKS, isInScope, type Framework } from "@/lib/framework";
 
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
-const MARKS: Record<Framework, () => React.JSX.Element> = { react: ReactMark, vue: VueMark };
+const MARKS: Record<Framework, () => React.JSX.Element> = { react: ReactMark, vue: VueMark, "react-native": NativeMark };
 
-/** Üst çubuktaki React | Vue seçici: aynı sayfanın diğer framework'teki adresine gider. */
+/** Üst çubuktaki framework seçici: aynı sayfanın diğer framework'teki adresine, sayfa orada yoksa girişe gider. */
 export function FrameworkSwitch({ framework, slug }: { framework: Framework; slug: string }) {
   // states
   const [, startTransition] = useTransition();
@@ -26,7 +26,7 @@ export function FrameworkSwitch({ framework, slug }: { framework: Framework; slu
     document.cookie = `${FRAMEWORK_COOKIE}=${next}; path=/; max-age=${ONE_YEAR}; samesite=lax`;
     startTransition(() => {
       setSelected(next);
-      router.push(docHref(next, slug));
+      router.push(docHref(next, isInScope(next, slug) ? slug : ""));
     });
   }
 
@@ -39,7 +39,18 @@ export function FrameworkSwitch({ framework, slug }: { framework: Framework; slu
       onChange={select}
       options={FRAMEWORKS.map((item) => {
         const Mark = MARKS[item];
-        return { value: item, label: FRAMEWORK_INFO[item].label, icon: <Mark /> };
+        const { label, shortLabel = label } = FRAMEWORK_INFO[item];
+        return {
+          value: item,
+          "aria-label": label,
+          label: (
+            <>
+              <span className="label-full">{label}</span>
+              <span className="label-short">{shortLabel}</span>
+            </>
+          ),
+          icon: <Mark />,
+        };
       })}
     />
   );
@@ -63,6 +74,15 @@ function VueMark() {
     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
       <path d="M1 3h4.6L12 14.1 18.4 3H23L12 22 1 3Z" />
       <path d="M8 3h2.6L12 5.5 13.4 3H16l-4 7-4-7Z" opacity="0.55" />
+    </svg>
+  );
+}
+
+function NativeMark() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+      <rect x="6" y="2" width="12" height="20" rx="3" />
+      <path d="M10.5 18.5h3" strokeLinecap="round" />
     </svg>
   );
 }

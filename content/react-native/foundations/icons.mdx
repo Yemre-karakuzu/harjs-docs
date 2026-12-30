@@ -1,0 +1,26 @@
+---
+title: Icons
+description: The Phosphor icon set used by every HARJS component.
+---
+
+HARJS uses [Phosphor](https://phosphoricons.com) icons in the **regular** weight, the same set as the Figma library.
+
+## Usage
+
+Render an icon by name with `Icon`. Inside a `Button` it takes the color and size of the button; elsewhere it uses the primary icon color.
+
+```tsx
+import { Button, Icon } from "@harjs/react-native-ui";
+
+<Icon icon="MagnifyingGlass" size={20} />
+<Button icon={{ element: <Icon icon="ArrowLeft" /> }}>Back</Button>
+```
+
+- Set `color` with a value from `useTheme`, for example `color.iconSecondary`.
+- Give icon-only buttons an `accessibilityLabel`; screen readers skip the icon itself.
+
+## Library
+
+Search the set and click an icon to copy its code.
+
+<IconGallery />

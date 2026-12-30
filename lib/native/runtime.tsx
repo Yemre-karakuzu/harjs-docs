@@ -1,0 +1,31 @@
+"use client";
+
+/** React Native örneklerinin çalışma ortamı. Büyük olduğu için yalnız önizleme açılınca yüklenir. */
+import { useMemo, type ReactNode } from "react";
+import * as ReactNative from "react-native";
+import * as NativeUI from "@harjs/react-native-ui";
+import { HarContext, HarProvider } from "@harjs/react-native-ui/config";
+import { evaluateNative } from "@/lib/native/evaluate";
+import { nativeBrand } from "@/lib/native/brand";
+
+const MODULES = { "react-native": ReactNative, "@harjs/react-native-ui": NativeUI };
+
+// brand.css'in karşılığı: Brand rengi docs'ta turuncudur, paketin varsayılanı değişmez
+function DocsBrand({ children }: { children: ReactNode }) {
+  const theme = NativeUI.useTheme();
+  const branded = useMemo(() => ({ ...theme, color: { ...theme.color, ...nativeBrand[theme.mode] } }), [theme]);
+
+  return <HarContext.Provider value={branded}>{children}</HarContext.Provider>;
+}
+
+export default function NativeRuntime({ code, theme }: { code: string; theme: "light" | "dark" }) {
+  const Demo = useMemo(() => evaluateNative(code, MODULES), [code]);
+
+  return (
+    <HarProvider theme={theme}>
+      <DocsBrand>
+        <Demo />
+      </DocsBrand>
+    </HarProvider>
+  );
+}

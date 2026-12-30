@@ -17,10 +17,17 @@ Site arayüzü ve sayfa metinleri İngilizce, kod açıklamaları Türkçe yazı
 3. Örnekler yalnız `vue` ve `@harjs/vue-ui` import eder. `NotificationProvider` ve `LoadingProvider` önizlemede hazırdır.
 4. Metinde Vue karşılıkları kullanılır: slot, `@event`, kebab-case prop. Pakette olmayan prop ya da alt bileşen yazılmaz.
 
+## Yeni React Native bileşeni
+
+1. `content/react-native/components/<kategori>/<ad>.mdx`. React sayfasıyla aynı yolu kullanır; dosya eklenince menüdeki "Soon" etiketi kendiliğinden kalkar.
+2. Her örnek için `components/demos/react-native/<kategori>/<ad>/<örnek>.tsx` (`export default`). Kayıt gerekmez, MDX'te `<Example file="<kategori>/<ad>/<örnek>" />` yazılır.
+3. Örnekler yalnız `react`, `react-native` ve `@harjs/react-native-ui` import eder. Önizleme telefon çerçevesinde, `react-native-web` ile çalışır; `HarProvider` hazırdır.
+4. Metinde React Native karşılıkları kullanılır: `onPress`, `style`, `accessibilityLabel`. Mobilde yeri olmayan bileşenler `lib/framework.ts` içindeki `NOT_ON_NATIVE` listesindedir ve menüde görünmez.
+
 ## Kurallar
 
 - Docs yalnız npm'de yayınlanmış sürümü anlatır.
-- İç bağlantılar framework'ü içerir: `/docs/react/...` ya da `/docs/vue/...`.
+- İç bağlantılar framework'ü içerir: `/docs/react/...`, `/docs/vue/...` ya da `/docs/react-native/...`.
 - `styles/` üretilir (`npm run styles`), elle düzenlenmez.
 - `lib/tokens.json`, React reposundaki `src/scripts/tokens/tokens.json` dosyasının kopyasıdır; token değişince güncellenir.
 - PR öncesi `npm run typecheck`, `npm test` ve `npm run build` geçmelidir.

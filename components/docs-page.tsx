@@ -13,7 +13,7 @@ import { getDocCategory } from "@/lib/navigation";
 import { remarkExampleDemoName } from "@/lib/remark-example-demo";
 import { rehypeHeadingIds } from "@/lib/slug";
 
-/** app/docs/react ve app/docs/vue sayfalarının ortak gövdesi. */
+/** app/docs/<framework> sayfalarının ortak gövdesi. */
 export type DocsPageProps = {
   params: Promise<{ slug?: string[] }>;
 };
@@ -30,7 +30,7 @@ export async function docsMetadata(framework: Framework, { params }: DocsPagePro
     title: `${doc.title} · ${FRAMEWORK_INFO[framework].label}`,
     description: doc.description,
     robots: doc.comingSoon ? { index: false } : undefined,
-    // Ortak sayfaların iki adresi var; arama motoruna React adresi bildirilir
+    // Ortak sayfaların birden fazla adresi var; arama motoruna React adresi bildirilir
     alternates: { canonical: doc.shared ? docHref("react", doc.slug) : doc.href },
   };
 }
@@ -85,7 +85,7 @@ export async function DocsPage({
 
       {doc.comingSoon ? (
         <div className="doc-coming-soon">
-          <strong>{doc.title} is not in the Vue package yet.</strong>
+          <strong>{doc.title} is not in the {FRAMEWORK_INFO[framework].label} package yet.</strong>
           <p>
             <code>{FRAMEWORK_INFO[framework].package}</code> follows the React package component by component. Until
             this one ships, the React page shows how it looks and behaves.
