@@ -3,7 +3,7 @@ title: Pagination
 description: Moves through the pages of a list and sets how many records a page has.
 ---
 
-Pagination is controlled: pass `currentPage` and `totalRecords`, and store what `onChange(currentPage, perPage)` gives. In a narrow space it shows the current page between two arrows; from 576 points on, it lists the page numbers.
+Pagination needs only `totalRecords` and keeps the current page itself. To control it, pass `currentPage` and store what `onChange(currentPage, perPage)` gives. In a narrow space it shows the current page between two arrows; from 576 points on, it lists the page numbers.
 
 For long lists on phones, loading more while scrolling often feels better. [Table](/docs/react-native/components/data-display/table) has its own `pagination` prop.
 
@@ -23,7 +23,7 @@ Changing the page size returns to the first page.
 
 ### Go to page
 
-`showQuickJumper` adds a field for the page number.
+`showQuickJumper` adds a field for the page number. `defaultCurrent` is the page it starts on.
 
 <Example file="navigation/pagination/jump" />
 
@@ -41,6 +41,7 @@ Changing the page size returns to the first page.
 | Prop | Type | Default |
 | --- | --- | --- |
 | `currentPage` | `number` | — |
+| `defaultCurrent` | `number` | `1` |
 | `totalRecords` | `number` | — |
 | `onChange` | `(currentPage: number, perPage: number) => void` | — |
 | `perPage` | `number` | `10` |

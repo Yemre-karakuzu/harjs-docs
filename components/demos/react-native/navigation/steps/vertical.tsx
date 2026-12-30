@@ -7,9 +7,9 @@ export default function Demo() {
       <Steps
         variant="vertical"
         steps={[
-          { key: "folder", title: "Project", description: "Name and team", icon: "Folder", content: "Name the project." },
-          { key: "files", title: "Files", description: "Optional", icon: "Document", content: "Add the first files." },
-          { key: "plan", title: "Plan", description: "Monthly or yearly", icon: "CreditCard", content: "Choose a plan." },
+          { key: "folder", title: "Project", description: "Name and team", icon: "Floppy-Fill", content: "Name the project." },
+          { key: "files", title: "Files", description: "Optional", icon: "File", content: "Add the first files." },
+          { key: "plan", title: "Plan", description: "Monthly or yearly", icon: "Calendar", content: "Choose a plan." },
         ]}
         config={{ locale: "en", theme: { completed: "green" } }}
       />

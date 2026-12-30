@@ -1,7 +1,7 @@
 import { View } from "react-native";
 import { Accordion } from "@harjs/react-native-ui";
 
-const INDICATORS = ["chevron", "plus", "plus-minus"] as const;
+const INDICATORS = ["chevron", "plus", "plus-minus", "chevron-close"] as const;
 
 export default function Demo() {
   return (

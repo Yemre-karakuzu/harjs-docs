@@ -13,7 +13,7 @@ Wrap the app once with `LoadingProvider`, inside `HarProvider`:
 import { HarProvider, LoadingProvider } from "@harjs/react-native-ui";
 
 <HarProvider>
-  <LoadingProvider>
+  <LoadingProvider locale="en">
     <App />
   </LoadingProvider>
 </HarProvider>
@@ -33,11 +33,11 @@ Turn it off in `finally`, so the screen does not stay covered when the request f
 
 <Example file="feedback/loading/basic" />
 
-It opens above modals and drawers too. You can also render `<Loading />` yourself; it fills its parent and takes no props.
+It opens above modals and drawers too. You can also render `<Loading />` yourself; it fills its parent.
 
 ## Accessibility
 
-The layer is announced as busy and screen readers cannot reach the content behind it.
+The layer is announced as busy and screen readers cannot reach the content behind it. `locale` of `LoadingProvider` sets the language of the announcement, `"tr"` by default.
 
 ## Best practices
 

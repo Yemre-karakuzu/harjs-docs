@@ -12,7 +12,6 @@ export default function Demo() {
 
   return (
     <SegmentedControl
-      style={{ width: "100%" }}
       accessibilityLabel="Period"
       options={PERIODS}
       value={period}

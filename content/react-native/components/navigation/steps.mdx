@@ -19,7 +19,7 @@ import { Steps } from "@harjs/react-native-ui";
 
 ### Vertical, icons and colors
 
-`icon` of a step is an icon name. `config.theme` takes a palette color or any color value.
+`icon` of a step is an [icon name](/docs/react-native/foundations/icons) or your own element. `config.theme` takes a palette color or any color value.
 
 <Example file="navigation/steps/vertical" />
 
@@ -51,7 +51,7 @@ Each step is a button that reads its number, title and state, for example "Step 
 
 | Prop | Type | Default |
 | --- | --- | --- |
-| `steps` | `{ key: string; title: string; content: ReactNode; description?: string; icon?: Icons }[]` | — |
+| `steps` | `{ key: string; title: string; content: ReactNode; description?: string; icon?: Icons \| ReactElement }[]` | — |
 | `currentStep` | `number` | — |
 | `onChange` | `(currentStep: number) => void` | — |
 | `validation` | `{ data: T; rules: ValidationProps<T>[] }` | — |

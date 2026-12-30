@@ -10,7 +10,7 @@ export default function Demo() {
         icon={{ checked: <Icon icon="Check" />, unchecked: <Icon icon="X" /> }}
         defaultChecked
       />
-      <Switch size="md" label="Private" icon={{ checked: <Icon icon="Lock" />, unchecked: <Icon icon="Eye" /> }} />
+      <Switch size="md" label="Private" icon={{ checked: <Icon icon="EyeSlash" />, unchecked: <Icon icon="Eye" /> }} />
     </View>
   );
 }

@@ -10,6 +10,9 @@ import { nativeBrand, nativeBrandPalette } from "@/lib/native/brand";
 // Paket paleti dışa açmıyor; yalnız docs'un Brand rengi için dosyasından alınır
 import { palette } from "../../node_modules/@harjs/react-native-ui/dist/assets/tokens/primitives.js";
 
+// Telefon çerçevesindeki durum çubuğunun (.phone-status) ve ana ekran çizgisinin (.phone-home) yüksekliği
+const INSETS = { top: 48, bottom: 20 };
+
 const MODULES = { "react-native": ReactNative, "@harjs/react-native-ui": NativeUI };
 
 Object.assign(palette, nativeBrandPalette);
@@ -26,9 +29,9 @@ export default function NativeRuntime({ code, theme }: { code: string; theme: "l
   const Demo = useMemo(() => evaluateNative(code, MODULES), [code]);
 
   return (
-    <HarProvider theme={theme}>
+    <HarProvider theme={theme} insets={INSETS}>
       <DocsBrand>
-        <NativeUI.LoadingProvider>
+        <NativeUI.LoadingProvider locale="en">
           <NativeUI.NotificationProvider locale="en">
             <Demo />
           </NativeUI.NotificationProvider>

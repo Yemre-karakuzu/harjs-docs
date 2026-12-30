@@ -1,5 +1,5 @@
-import { View } from "react-native";
-import { Alert, Button, Icon, Typography } from "@harjs/react-native-ui";
+import { Text, View } from "react-native";
+import { Alert, Button, Typography } from "@harjs/react-native-ui";
 
 export default function Demo() {
   return (
@@ -10,7 +10,7 @@ export default function Demo() {
         message={["Enter your name.", ["At least two letters."], "Choose a date."]}
       />
       <Alert status="success" message="Order 1042 is ready to ship." emphasize={["1042"]} />
-      <Alert icon={{ element: <Icon icon="Bell" /> }}>
+      <Alert icon={{ element: <Text>🔔</Text> }}>
         <Typography.Paragraph>Turn on notifications?</Typography.Paragraph>
         <Button size="sm">Turn on</Button>
       </Alert>

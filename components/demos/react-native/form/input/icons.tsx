@@ -6,18 +6,18 @@ export default function Demo() {
 
   return (
     <View style={{ width: "100%", gap: 16 }}>
-      <Input placeholder="Email">
+      <Input placeholder="Username">
         <Input.Icon position="start">
-          <Icon icon="Envelope" />
+          <Icon icon="User" />
         </Input.Icon>
       </Input>
       <Input placeholder="Invite link" defaultValue="harjs.design/i/4f2">
         <Input.Icon
           position="end"
-          accessibilityLabel="Copy the link"
-          onPress={() => notification.success("Link copied")}
+          accessibilityLabel="Share the link"
+          onPress={() => notification.success("Link shared")}
         >
-          <Icon icon="Copy" />
+          <Icon icon="Upload" />
         </Input.Icon>
       </Input>
     </View>
