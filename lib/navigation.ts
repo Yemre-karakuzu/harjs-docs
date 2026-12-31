@@ -1,4 +1,4 @@
-/** Menü iki framework için ortaktır; `slug` alanı `/docs/<framework>/` sonrasını taşır. */
+/** Menü bütün framework'ler için ortaktır; `slug` alanı `/docs/<framework>/` sonrasını taşır. */
 export type NavItem =
   | { type: "link"; title: string; slug: string }
   | { type: "group"; title: string; items: { title: string; slug: string }[] };

@@ -1,0 +1,86 @@
+---
+title: Tree View
+description: Show nested items that open, select, load and filter.
+---
+
+Tree View draws nested data. Children of an item are in its `subitems` field, `itemKey` returns a unique key and `renderItem` the content of a row. What it returns is laid out in a row, so an icon and a text need no wrapper.
+
+## Import
+
+```tsx
+import { TreeView } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+Tapping a row selects it, and tapping a group opens it.
+
+<Example file="data-display/tree-view/basic" />
+
+## Examples
+
+### Checkboxes
+
+With `multiple` and `config.checkbox`, checking a group checks its subitems. `value` then holds only the items at the ends of the tree.
+
+<Example file="data-display/tree-view/checkbox" />
+
+### Search and expand all
+
+Matches keep their parents. `searchText` decides what is searched.
+
+<Example file="data-display/tree-view/search" />
+
+### Loading later
+
+`itemLazy` marks the groups whose subitems arrive later, and `loadItems` runs when one is first opened. If it fails, the group shows an error with a retry button.
+
+<Example file="data-display/tree-view/lazy" />
+
+### Look and selecting groups
+
+With `config.expandOn: "icon"`, tapping a row only selects it and the arrow opens the group. `itemDisabled` blocks the selection of an item.
+
+<Example file="data-display/tree-view/looks" />
+
+## Accessibility
+
+- Rows are announced as buttons, or as checkboxes, with their state.
+- The arrow is named with the item, for example "Expand Photos".
+- The result of loading is announced.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `data` | `T[]` | — |
+| `itemKey` | `(item: T) => string \| number` | — |
+| `renderItem` | `(item: T, info) => ReactNode` | — |
+| `variant` | `"surface" \| "filled"` | `"surface"` |
+| `color` | [`Color`](/docs/react-native#shared-types) | `"primary"` |
+| `size` | `"xs" \| "sm" \| "md" \| "lg"` | `"md"` |
+| `border.radius` | [`BorderRadiuses`](/docs/react-native#shared-types) | `"6"` |
+| `multiple` | `boolean` | `false` |
+| `value` | `string \| number \| null`, an array with `multiple` | — |
+| `defaultValue` | same as `value` | — |
+| `onChange` | `(value, item) => void`, `(value[], items[]) => void` with `multiple` | — |
+| `expanded` | `(string \| number)[]` | — |
+| `defaultExpanded` | `boolean \| (string \| number)[]` | `false` |
+| `onExpand` | `(expanded) => void` | — |
+| `itemLazy` | `(item: T) => boolean` | — |
+| `loadItems` | `(item: T) => Promise<T[]>` | — |
+| `itemDisabled` | `(item: T) => boolean` | — |
+| `searchText` | `(item: T) => string` | text and number fields |
+| `disabled` | `boolean` | `false` |
+| `config.title` | `ReactNode` | — |
+| `config.checkbox` | `boolean` (with `multiple`) | `false` |
+| `config.search` | `boolean` | `false` |
+| `config.expandAll` | `boolean \| { variant, color, border, size }` | `false` |
+| `config.expandOn` | `"row" \| "icon"` | `"row"` |
+| `config.indent` | `boolean` | `true` |
+| `config.guide` | `boolean` | `true` |
+| `config.animation` | `boolean` | `true` |
+| `config.icons` | `{ expand, collapse, search }` | built-in icons |
+| `config.texts` | `{ search, expandAll, collapseAll, empty, noResults, groupEmpty, loadError, retry }` | from locale |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+| `style` | `StyleProp<ViewStyle>` | — |

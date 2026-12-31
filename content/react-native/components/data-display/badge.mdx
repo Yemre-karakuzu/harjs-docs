@@ -1,0 +1,88 @@
+---
+title: Badge
+description: Small count or status marks on a host. Use a dot when the number does not matter.
+---
+
+Badge sits on a child, such as an avatar or a button, or stands alone as a status. For tags and filters, use [Chip](/docs/react-native/components/data-display/chip).
+
+## Import
+
+```tsx
+import { Badge } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+`count={0}` hides the mark unless `config.showZero` is set. Values above `99` become `99+`.
+
+<Example file="data-display/badge/basic" />
+
+## Examples
+
+### Dot
+
+Use `dot` when something is new, not to tell how many.
+
+<Example file="data-display/badge/dot" />
+
+### Status
+
+Without a child, `status` draws a colored mark with a short `text`. `information` pulses.
+
+<Example file="data-display/badge/status" />
+
+### Overflow
+
+`config.overflowCount` sets the highest number that is shown.
+
+<Example file="data-display/badge/count" />
+
+### Icon
+
+With `icon`, the badge becomes a compact label. Add `onPress` to make it a button.
+
+<Example file="data-display/badge/icon" />
+
+### Ribbon
+
+`Badge.Ribbon` wraps a card. `placement` is `start` or `end`.
+
+<Example file="data-display/badge/ribbon" />
+
+## Accessibility
+
+Color alone does not say what a dot means. Tell it in the name of the host, for example `accessibilityLabel="Inbox, new messages"`.
+
+## Props
+
+### Badge
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `count` | `number \| string` | — |
+| `dot` | `boolean` | `false` |
+| `text` | `string` | — |
+| `status` | `"primary" \| "secondary" \| "success" \| "warning" \| "danger" \| "information"` | `"danger"` for counts, `"secondary"` for labels |
+| `color` | [`Color`](/docs/react-native#shared-types) (takes precedence over `status`) | — |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"` | `"md"` |
+| `icon` | `{ element: ReactElement; position?: "start" \| "end" }` | — |
+| `variant` | look of the badge with an icon, same as Button | `"surface"` |
+| `border.radius` | [`BorderRadiuses`](/docs/react-native#shared-types) | `"full"` |
+| `upperCase` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `onPress` | `(event) => void` (with `icon`) | — |
+| `config.overflowCount` | `number` | `99` |
+| `config.offset` | `[x: number, y: number]` | `[0, 0]` |
+| `config.showZero` | `boolean` | `false` |
+| `style` | `StyleProp<ViewStyle>` | — |
+
+### Badge.Ribbon
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `text` | `string` | — |
+| `placement` | `"start" \| "end"` | `"end"` |
+| `status` | same as Badge | `"danger"` |
+| `color` | [`Color`](/docs/react-native#shared-types) | — |
+| `disabled` | `boolean` | `false` |
+| `style` | `StyleProp<ViewStyle>` | — |

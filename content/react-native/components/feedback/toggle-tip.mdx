@@ -1,0 +1,61 @@
+---
+title: Toggle Tip
+description: A short explanation that opens with a tap.
+---
+
+There is no hover on a touch screen, so help texts open with a tap. Toggle Tip shows `content` in a small panel. Without `children` it draws its own info button.
+
+## Import
+
+```tsx
+import { ToggleTip } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+Tap again, touch outside or press the Android back button to close it.
+
+<Example file="feedback/toggle-tip/basic" />
+
+## Examples
+
+### Direction and arrow
+
+`config.direction` is the preferred side. The panel opens on another side when it does not fit.
+
+<Example file="feedback/toggle-tip/direction" />
+
+### Sizes
+
+<Example file="feedback/toggle-tip/sizes" />
+
+### Controlled
+
+Use `open`, or `defaultOpen` with `onOpenChange`. `config.icon` replaces the icon of the info button.
+
+<Example file="feedback/toggle-tip/controlled" />
+
+## Accessibility
+
+- The info button is named in the language of `config.locale`; say what it explains with `config.texts.trigger`.
+- Screen readers move into the panel when it opens.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `content` | `ReactNode` | — |
+| `children` | `ReactNode` (the trigger) | info button |
+| `size` | `"xs" \| "sm" \| "md" \| "lg"` | `"md"` |
+| `open` | `{ get: boolean; set: Dispatch<SetStateAction<boolean>> }` | — |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open: boolean) => void` | — |
+| `config.direction` | `"top" \| "right" \| "bottom" \| "left"` | `"top"` |
+| `config.arrow` | `boolean` | `false` |
+| `config.gap` | `number` | `8` |
+| `config.close.back` | `boolean` | `true` |
+| `config.close.outside` | `boolean` | `true` |
+| `config.icon` | `ReactElement` | info icon |
+| `config.texts` | `{ trigger?: string; panel?: string }` | from locale |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+| `style` | `StyleProp<ViewStyle>` (the panel) | — |

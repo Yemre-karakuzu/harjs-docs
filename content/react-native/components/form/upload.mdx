@@ -1,0 +1,91 @@
+---
+title: Upload
+description: List chosen files, show their progress, and point out type or size errors.
+---
+
+Upload draws the button and the list of files. Choosing a file is up to your app: `onPick` opens the picker you use and returns what was chosen. Keep `files` in state with the second argument of `onChange`.
+
+## Import
+
+```tsx
+import { Upload } from "@harjs/react-native-ui";
+```
+
+With `expo-document-picker`:
+
+```tsx
+import * as DocumentPicker from "expo-document-picker";
+
+const pick = async () => {
+  const { assets } = await DocumentPicker.getDocumentAsync({ multiple: true });
+  return assets?.map(({ uri, name, size, mimeType }) => ({ uri, name, size, type: mimeType }));
+};
+
+<Upload multiple text="Add file" files={files} onPick={pick} onChange={(_formData, next) => setFiles(next)} />
+```
+
+## Usage
+
+The examples on this page use a stand-in picker. A different file with a name that is already in the list is added as `report (1).pdf`.
+
+<Example file="form/upload/basic" />
+
+## Examples
+
+### Grid
+
+`type="grid"` lays the files out as cards in rows.
+
+<Example file="form/upload/grid" />
+
+### Dropzone
+
+`type="dropzone"` is a large touch area that lists the accepted types and size. The chosen files are previewed in its place.
+
+<Example file="form/upload/dropzone" />
+
+### Types and size
+
+`allowedTypes` and `maxSize` (in MB) mark other files with an error. They stay in the list so the user can remove them, and are left out of `formData`.
+
+<Example file="form/upload/limits" />
+
+### Progress
+
+`onRequest` runs for each valid file. Call `onProgress`, then `onSuccess` or `onError`. When the app runs the request itself, pass `progress` instead.
+
+<Example file="form/upload/progress" />
+
+### Validation and disabled
+
+<Example file="form/upload/states" />
+
+## Accessibility
+
+- The remove and preview buttons are named with the file, for example "Remove report.pdf".
+- File errors are announced when they appear.
+- When `onPick` fails, a message appears under the field.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `text` | `string` | — |
+| `files` | `UploadFile[]` (`{ uri; name; type?; size? }`) | — |
+| `onPick` | `() => Promise<UploadFile \| UploadFile[] \| undefined>` | — |
+| `onChange` | `(formData: FormData, files: UploadFile[], isInvalidFileExist: boolean) => void` | — |
+| `type` | `"list" \| "grid" \| "dropzone"` | `"list"` |
+| `direction` | `"row" \| "column"` | `"column"` (`"row"` for `grid`) |
+| `multiple` | `boolean` | `false` |
+| `allowedTypes` | `MimeTypes[]` | — |
+| `maxSize` | `number` (MB) | — |
+| `onRequest` | `({ file, onProgress, onSuccess, onError }) => void \| Promise<void>` | — |
+| `progress` | `Record<fileName, { percent: number; status?: "ready" \| "uploading" \| "success" \| "error" }>` | — |
+| `onPreview` | `(file: UploadFile) => void` | — |
+| `fullWidth` | `boolean` | `false` |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"` | `"md"` |
+| `color` | [`Color`](/docs/react-native#shared-types) | `"primary"` |
+| `validation` | `{ text?: string }` | — |
+| `disabled` | `boolean` | `false` |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+| `style` | `StyleProp<ViewStyle>` | — |

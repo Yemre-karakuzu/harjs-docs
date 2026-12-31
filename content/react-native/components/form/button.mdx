@@ -1,0 +1,134 @@
+---
+title: Button
+description: Trigger an action. Styles, sizes, icons, and loading state match the React package.
+---
+
+Button triggers a single action through `onPress`. `Button.Group`, `Button.Action` and `Button.Split` come with the same import.
+
+## Import
+
+```tsx
+import { Button } from "@harjs/react-native-ui";
+```
+
+## Usage
+
+<Example file="form/button/basic" />
+
+## Examples
+
+### Styles
+
+`filled` is for the primary action, `outlined` for secondary actions, `borderless` (Ghost) and `surface-borderless` (Subtle) for quiet controls. Each is shown in Brand (`color="primary"`), Neutral (`gray`) and Danger (`red`).
+
+<Example file="form/button/variants" />
+
+### Sizes
+
+Buttons shorter than 44 points keep their size on screen but accept touches in a taller area.
+
+<Example file="form/button/sizes" />
+
+### Radius
+
+Set `border.radius` to any radius token.
+
+<Example file="form/button/radius" />
+
+### Icons
+
+Pass an `Icon` as `icon.element` with `position: "start"` or `"end"`. To show a leading and a trailing icon together, add the second one as `config.endIcon`.
+
+<Example file="form/button/icons" />
+
+### Shapes
+
+`shape` renders an icon-only circle or square. Always add an `accessibilityLabel`.
+
+<Example file="form/button/shapes" />
+
+### Full width
+
+`fullWidth` fills the width of the parent.
+
+<Example file="form/button/full-width" />
+
+### Loading and disabled
+
+`loading` shows a spinner, keeps the color and blocks presses. `disabled` fades the button.
+
+<Example file="form/button/states" />
+
+## Button.Group
+
+`Button.Group` joins related buttons and passes the props it is given to all of them. A button keeps its own value when both are set. Default is `variant="outlined"` with `color="gray"`.
+
+<Example file="form/button/group" />
+
+## Button.Action
+
+`Button.Action` collects less used actions in a menu behind one button. Its children are `Button` elements. Without a `title`, screen readers read "More actions" in the language of `config.locale`; `accessibilityLabel` replaces it.
+
+<Example file="form/button/action" />
+
+## Button.Split
+
+`Button.Split` pairs a main action with a menu of related ones. Text children label the main button, `Button` children become the menu items. `config.menuLabel` replaces the name of the arrow for screen readers.
+
+<Example file="form/button/split" />
+
+## Accessibility
+
+- The button is announced with its text, or with `accessibilityLabel` when it has no text.
+- `disabled` and `loading` are announced as disabled and busy.
+- The press animation is off when the device reduces motion.
+
+## Props
+
+### Button
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"filled" \| "outlined" \| "dashed" \| "borderless" \| "surface" \| "surface-borderless"` | `"filled"` |
+| `color` | `"primary"` (Brand) `\| "gray"` (Neutral) `\| "red"` (Danger), or another palette color | `"primary"` |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"` | `"md"` |
+| `border.radius` | `"0" \| "2" \| "4" \| "6" \| "8" \| "12" \| "16" \| "20" \| "40" \| "full"` | `"4"` |
+| `shape` | `"circle" \| "square"` | — |
+| `icon` | `{ element: ReactElement; position?: "start" \| "end" }` | — |
+| `config.endIcon` | `ReactNode` | — |
+| `align` | `"left" \| "center" \| "right"` | `"center"` |
+| `fullWidth` | `boolean` | `false` |
+| `upperCase` | `boolean` | `false` |
+| `position` | `{ type: "absolute"; inset: ("top" \| "right" \| "bottom" \| "left")[] }` | — |
+| `disabled` | `boolean` | `false` |
+| `loading` | `boolean` | `false` |
+| `spinner` | `ReactNode` | default ring |
+| `style` | `StyleProp<ViewStyle>` | — |
+
+Other props, such as `onPress`, `onLongPress` and `testID`, go to the underlying `Pressable`.
+
+### Button.Group
+
+Takes the props of Button and passes them to its children. `variant` is `"outlined"` and `color` is `"gray"` by default.
+
+### Button.Action
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `title` | `string` | — |
+| `variant` | Button `variant` (look of the trigger) | `"outlined"` |
+| `_color` | [`Color`](/docs/react-native#shared-types) (color of the trigger) | `"gray"` |
+| `_icon` | `{ element: ReactElement; position?: "start" \| "end" }` (icon of the trigger) | three dots |
+| `size` | Button `size` | `"md"` |
+| `color`, `icon`, `upperCase` | defaults for the menu items | — |
+| `accessibilityLabel` | `string` | from locale, without a `title` |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
+
+### Button.Split
+
+Takes the props of Button except `shape` and `position`. `variant` is `"outlined"` and `color` is `"gray"` by default.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `config.menuLabel` | `string` | from locale |
+| `config.locale` | `Intl.LocalesArgument` | `"tr"` |
