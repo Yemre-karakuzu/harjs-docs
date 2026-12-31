@@ -21,7 +21,7 @@
     "@fontsource-variable/jetbrains-mono": "^6.0.1",
     "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
     "@fontsource-variable/source-sans-3": "^6.0.1",
-    "@harjs/angular-ui": "^0.1.0",
+    "@harjs/angular-ui": "^1.0.0",
     "@harjs/react-native-ui": "^2.0.0",
     "@harjs/react-ui": "^3.2.0",
     "@harjs/translation": "^1.0.1",
